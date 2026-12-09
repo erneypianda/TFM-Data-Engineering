@@ -485,7 +485,7 @@ Pendiente operativo: crear `git remote`, push y compartir URL con Cristian.
 ### 10.3 Reproducibilidad práctica
 
 ```powershell
-cd C:\Users\G6143\Desktop\TFM-Data-Engineering
+cd ruta/al/proyecto
 .\.venv\Scripts\Activate.ps1
 pip install -r requirements.txt
 # Configurar .env (USDA_API_KEY, PG*, NEO4J_*)

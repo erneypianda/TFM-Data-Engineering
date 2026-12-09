@@ -1,7 +1,7 @@
 # Auditoría de limpieza — TFM-Data-Engineering
 
 Fecha: 2026-11-18  
-Copia de seguridad: `C:\Users\G6143\Desktop\TFM-Data-Engineering_BACKUP_2026-11-18`  
+Copia de seguridad: `backup local (fuera del repo)`  
 (Nota: el `.env` con secretos **no** se guardó en el backup.)
 
 ## Clasificación

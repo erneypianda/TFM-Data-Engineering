@@ -21,7 +21,7 @@ USDA y OFF **no se fusionan**: aunque compartan GTIN, hay dos filas en `producto
 En PowerShell, desde la carpeta del proyecto:
 
 ```powershell
-cd C:\Users\G6143\Desktop\TFM-Data-Engineering
+cd ruta/al/proyecto
 .\.venv\Scripts\Activate.ps1
 pip install -r requirements.txt
 ```

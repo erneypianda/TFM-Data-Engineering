@@ -355,7 +355,7 @@ Estas filas muestran que **compartir GTIN no garantiza** la misma ficha comercia
 ## 9. Cómo reproducir las cifras (sin redescarga masiva)
 
 ```powershell
-cd C:\Users\G6143\Desktop\TFM-Data-Engineering
+cd ruta/al/proyecto
 .\.venv\Scripts\Activate.ps1
 python src/resumen_estudio.py
 # Opcional (usa el progreso ya guardado; no debe repetir las 1.617 si ya están resueltas):

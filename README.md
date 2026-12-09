@@ -107,7 +107,8 @@ python src/cargar_neo4j.py cargar
 
 `.gitignore` excluye: `.env`, `.venv/`, `__pycache__/`, `.vscode/`, `*.csv.gz`, `*.pbix`.
 
-## Licencias
+## Licencias y atribución de datos
 
-- USDA FoodData Central: CC0.
-- Open Food Facts: ODbL (citar la fuente).
+- **USDA FoodData Central:** dominio público ([CC0 1.0](https://fdc.nal.usda.gov/data-documentation.html)).
+- **Open Food Facts:** datos bajo [Open Database License (ODbL)](https://opendatacommons.org/licenses/odbl/); al reutilizar o redistribuir, citar *© Open Food Facts contributors* y respetar share-alike.
+- Este repositorio publica **muestras y resultados de análisis** del TFM, no un volcado completo de ninguna de las dos bases.

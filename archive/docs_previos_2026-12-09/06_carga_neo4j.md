@@ -3,7 +3,7 @@
 ## Ejecutar la carga
 
 ```powershell
-cd C:\Users\G6143\Desktop\TFM-Data-Engineering
+cd ruta/al/proyecto
 .\.venv\Scripts\Activate.ps1
 python src/cargar_neo4j.py
 # Segunda vez (idempotencia):

@@ -99,7 +99,7 @@ Comando:
 ### 1.5 Cómo ejecutar de principio a fin
 
 ```powershell
-cd C:\Users\G6143\Desktop\TFM-Data-Engineering
+cd ruta/al/proyecto
 .\.venv\Scripts\Activate.ps1
 pip install -r requirements.txt
 
@@ -581,7 +581,7 @@ Nota de selección: sustituye al GTIN `00000003422007`, donde OFF tenía 2880 kc
 ## Cómo reproducir cada cifra
 
 ```powershell
-cd C:\Users\G6143\Desktop\TFM-Data-Engineering
+cd ruta/al/proyecto
 .\.venv\Scripts\Activate.ps1
 
 # Inventario filas/columnas y resumen rápido
