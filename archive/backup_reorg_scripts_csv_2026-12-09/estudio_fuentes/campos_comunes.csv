@@ -1,0 +1,26 @@
+campo_proyecto,origen_usda,origen_openfoodfacts,tipo_equivalencia,comentario
+codigo_barras,codigo_barras / gtinUpc,code,comparable,Identificador comercial GTIN; comparable si es válido
+nombre,description,product_name,comparable,Nombre comercial del producto
+marca,brandName,brands,comparable,Marca comercial
+propietario_marca,brandOwner,brand_owner,comparable_parcial,Propietario de marca; en OFF a menudo vacío
+ingredientes,ingredients,ingredients_text,comparable,Lista de ingredientes en texto libre
+grasas,nutrient 204,fat_100g,comparable,Grasas por 100 g/ml (si la base coincide)
+proteinas,nutrient 203,proteins_100g,comparable,Proteínas por 100 g/ml
+azucares,nutrient 269,sugars_100g,comparable,Azúcares por 100 g/ml
+energia_kcal,nutrient 208,energy-kcal_100g,comparable,Energía en kcal por 100 g/ml
+energia_kj,nutrient 268,energy-kj_100g,comparable_parcial,USDA Branded casi nunca trae kJ; OFF sí con frecuencia
+fecha_actualizacion,modifiedDate,last_modified_t,comparable_parcial,Fechas con formatos distintos
+categoria,foodCategory,compared_to_category / categories,parecido_no_equivalente,Taxonomías distintas; no se pueden igualar automáticamente
+termino_busqueda,nuestro query de búsqueda,categories_tags_en usada al extraer,parecido_no_equivalente,"Es metadato de extracción, no un campo de la ficha"
+racion_tamano,servingSize,(no pedido en nuestra extracción OFF),solo_usda,Tamaño de ración numérico
+racion_unidad,servingSizeUnit,nutrition_data_per / serving_size (distinto),solo_usda_parcial,En OFF pedimos base_declarada y racion_texto
+fecha_publicacion,publishedDate,-,solo_usda,Fecha de publicación en FoodData Central
+id_fuente (fdcId),fdcId,code (mismo que GTIN),solo_usda,Identificador interno USDA; no es el GTIN
+categorias_todas,-,categories,solo_off,Jerarquía completa de categorías OFF
+base_declarada,-,nutrition_data_per,solo_off,Indica si los nutrientes son por 100g o 100ml
+cantidad_envase,-,quantity,solo_off,Texto de cantidad/envase
+fecha_creacion,-,created_t,solo_off,Fecha de alta en Open Food Facts
+alergenos,no solicitado,allergens / allergens_tags,no_solicitado_en_extraccion,Existe en OFF; nuestro script no lo pidió
+nutriscore / nova / ecoscore,no aplica igual,"nutriscore_grade, nova_group...",no_solicitado_en_extraccion,Disponibles en OFF; no extraídos
+mas nutrientes,"calcium, fiber, sodium...",otros nutriments,no_solicitado_en_extraccion,Las APIs tienen más nutrientes de los que pedimos
+imagenes,no usado,image_url...,no_solicitado_en_extraccion,OFF ofrece imágenes; fuera del alcance de este estudio

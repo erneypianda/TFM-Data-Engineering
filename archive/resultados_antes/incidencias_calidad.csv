@@ -1,0 +1,681 @@
+fuente,id_fuente,codigo_barras,nombre,campo,valor_observado,regla,tipo,motivo
+USDA,2504025,075239004655,"YOGURT PRETZELS, YOGURT",racion_unidad,IU,base_referencia_desconocida,anomalia_revision,No se puede saber si los nutrientes son por 100 g o por 100 ml
+USDA,2508298,727915261455,"YOGURT RAISINS, YOGURT",energia,,informacion_nutricional_incompleta,dato_faltante,Faltan: energia
+USDA,2538584,722839104385,"YOGURT COATED RAISINS, YOGURT",codigo_barras,722839104385,codigo_digito_control,error_verificable,El dígito de control GS1 no coincide
+USDA,2538584,722839104385,"YOGURT COATED RAISINS, YOGURT",racion_unidad,MG,base_referencia_desconocida,anomalia_revision,No se puede saber si los nutrientes son por 100 g o por 100 ml
+USDA,2313820,651433601342,"YOGURT PEANUT CLUSTERS, YOGURT","proteinas, energia",,informacion_nutricional_incompleta,dato_faltante,"Faltan: proteinas, energia"
+USDA,2499931,041415090866,"YOGURT COVERED PRETZELS, YOGURT",racion_unidad,IU,base_referencia_desconocida,anomalia_revision,No se puede saber si los nutrientes son por 100 g o por 100 ml
+USDA,2009474,819753000683,CHEESE,energia_kcal,250.0,energia_baja_vs_macros,anomalia_revision,"Energía declarada 250 kcal; solo grasas, proteínas y azúcares ya suman 360 kcal"
+USDA,1986609,070872198921,CHEESE,azucares,,informacion_nutricional_incompleta,dato_faltante,Faltan: azucares
+USDA,2511005,855922006339,CHEESE,racion_unidad,MG,base_referencia_desconocida,anomalia_revision,No se puede saber si los nutrientes son por 100 g o por 100 ml
+USDA,2089626,8007559204240,CHEESE,azucares,,informacion_nutricional_incompleta,dato_faltante,Faltan: azucares
+USDA,1975692,07203671928,"CHEESE ON CHEESE CRACKERS WITH A CHEDDAR CHEESE FILLING, CHEESE",codigo_barras,07203671928,codigo_longitud_invalida,error_verificable,"Tiene 11 dígitos; un GTIN tiene 8, 12, 13 o 14 (posible pérdida de ceros o del dígito de control)"
+USDA,2078244,02114029705,MILK,codigo_barras,02114029705,codigo_longitud_invalida,error_verificable,"Tiene 11 dígitos; un GTIN tiene 8, 12, 13 o 14 (posible pérdida de ceros o del dígito de control)"
+USDA,2168446,043268090956,"MILK CHOCOLATE, MILK",proteinas,,informacion_nutricional_incompleta,dato_faltante,Faltan: proteinas
+USDA,2494802,012937703183,"MILK CHOCOLATE, MILK",racion_unidad,IU,base_referencia_desconocida,anomalia_revision,No se puede saber si los nutrientes son por 100 g o por 100 ml
+USDA,2157209,670541352120,BREAD,grasas,150.0,macronutriente_mayor_100,error_verificable,Más de 100 g por 100 g
+USDA,2157209,670541352120,BREAD,proteinas,270.0,macronutriente_mayor_100,error_verificable,Más de 100 g por 100 g
+USDA,2157209,670541352120,BREAD,azucares,250.0,macronutriente_mayor_100,error_verificable,Más de 100 g por 100 g
+USDA,2157209,670541352120,BREAD,grasas+proteinas+azucares,670.0,suma_macronutrientes_mayor_100,error_verificable,La suma supera 100 g por 100 g
+USDA,2157209,670541352120,BREAD,energia_kcal,8600.0,energia_mayor_900_kcal,error_verificable,Ningún alimento supera 900 kcal por 100 g (grasa pura)
+USDA,2290788,076793401003,"THE BREAD GARDEN, ARABIC PITA BREAD","grasas, proteinas, energia",,informacion_nutricional_incompleta,dato_faltante,"Faltan: grasas, proteinas, energia"
+USDA,769904,07622210072733,BELVITA BISCUITS-BREAKFAST CEREALS AND MILK,energia,,informacion_nutricional_incompleta,dato_faltante,Faltan: energia
+USDA,770738,07622210072719,BELVITA BISCUITS-BREAKFAST CEREALS AND MILK,energia,,informacion_nutricional_incompleta,dato_faltante,Faltan: energia
+USDA,2042488,659422236492,COOKIES,codigo_barras,659422236492,codigo_digito_control,error_verificable,El dígito de control GS1 no coincide
+USDA,2291692,021788506065,COOKIES,nutrientes,,sin_informacion_nutricional,dato_faltante,"No hay grasas, proteínas, azúcares ni energía"
+USDA,2072587,6078803531,COOKIES,codigo_barras,6078803531,codigo_longitud_invalida,error_verificable,"Tiene 10 dígitos; un GTIN tiene 8, 12, 13 o 14 (posible pérdida de ceros o del dígito de control)"
+USDA,419881,07078400402,COOKIES,codigo_barras,07078400402,codigo_longitud_invalida,error_verificable,"Tiene 11 dígitos; un GTIN tiene 8, 12, 13 o 14 (posible pérdida de ceros o del dígito de control)"
+USDA,2504229,077330339940,COOKIES,racion_unidad,MG,base_referencia_desconocida,anomalia_revision,No se puede saber si los nutrientes son por 100 g o por 100 ml
+USDA,2293462,044000063719,COOKIES,nutrientes,,sin_informacion_nutricional,dato_faltante,"No hay grasas, proteínas, azúcares ni energía"
+USDA,2504230,077330339957,COOKIES,racion_unidad,MG,base_referencia_desconocida,anomalia_revision,No se puede saber si los nutrientes son por 100 g o por 100 ml
+USDA,1137727,0217880161317,COOKIES,codigo_barras,0217880161317,codigo_digito_control,error_verificable,El dígito de control GS1 no coincide
+USDA,2673377,040000583547,"COOKIE DOUGH COOKIE BARS, COOKIE DOUGH",energia,,informacion_nutricional_incompleta,dato_faltante,Faltan: energia
+USDA,2292090,071629305012,CHOCOLATE,"grasas, azucares, energia",,informacion_nutricional_incompleta,dato_faltante,"Faltan: grasas, azucares, energia"
+USDA,452654,6543678520116,CHOCOLATE,codigo_barras,6543678520116,codigo_digito_control,error_verificable,El dígito de control GS1 no coincide
+USDA,2291274,081331001904,"CHOCOLATE CHOCOLATE CHOCOLATE, DARK CHOCOLATE NOUPAREILS","grasas, azucares, energia",,informacion_nutricional_incompleta,dato_faltante,"Faltan: grasas, azucares, energia"
+USDA,2498770,040000505372,"CHOCOLATE-ON-CHOCOLATE WHIPPED FLUFFY BAR, CHOCOLATE-ON-CHOCOLATE",racion_unidad,MG,base_referencia_desconocida,anomalia_revision,No se puede saber si los nutrientes son por 100 g o por 100 ml
+USDA,2498448,040000151425,"CHOCOLATE-ON-CHOCOLATE WHIPPED FLUFFY BARS, CHOCOLATE-ON-CHOCOLATE",racion_unidad,IU,base_referencia_desconocida,anomalia_revision,No se puede saber si los nutrientes son por 100 g o por 100 ml
+USDA,2498577,040000443285,"CHOCOLATE-ON-CHOCOLATE WHIPPED FLUFFY BARS, CHOCOLATE-ON-CHOCOLATE",racion_unidad,IU,base_referencia_desconocida,anomalia_revision,No se puede saber si los nutrientes son por 100 g o por 100 ml
+USDA,2498435,040000016038,"CHOCOLATE-ON-CHOCOLATE WHIPPED FLUFFY BARS, CHOCOLATE-ON-CHOCOLATE",racion_unidad,IU,base_referencia_desconocida,anomalia_revision,No se puede saber si los nutrientes son por 100 g o por 100 ml
+USDA,2498469,040000234500,"CHOCOLATE-ON-CHOCOLATE WHIPPED FLUFFY BARS, CHOCOLATE-ON-CHOCOLATE",racion_unidad,IU,base_referencia_desconocida,anomalia_revision,No se puede saber si los nutrientes son por 100 g o por 100 ml
+USDA,2498453,040000164708,"CHOCOLATE-ON-CHOCOLATE WHIPPED FLUFFY MINIS, CHOCOLATE-ON-CHOCOLATE",racion_unidad,IU,base_referencia_desconocida,anomalia_revision,No se puede saber si los nutrientes son por 100 g o por 100 ml
+USDA,2673477,04060309,"CHOCOLATE-ON-CHOCOLATE WHIPPED FLUFFY BARS, CHOCOLATE-ON-CHOCOLATE",codigo_barras,04060309,codigo_digito_control,error_verificable,El dígito de control GS1 no coincide
+USDA,2040970,03003409432,POTATO CHIPS,codigo_barras,03003409432,codigo_longitud_invalida,error_verificable,"Tiene 11 dígitos; un GTIN tiene 8, 12, 13 o 14 (posible pérdida de ceros o del dígito de control)"
+USDA,2110113,04656701794,POTATO CHIPS,codigo_barras,04656701794,codigo_longitud_invalida,error_verificable,"Tiene 11 dígitos; un GTIN tiene 8, 12, 13 o 14 (posible pérdida de ceros o del dígito de control)"
+USDA,2422639,023000293081,POTATO CHIPS,azucares,,informacion_nutricional_incompleta,dato_faltante,Faltan: azucares
+USDA,2430713,07789032723,POTATO CHIPS,codigo_barras,07789032723,codigo_longitud_invalida,error_verificable,"Tiene 11 dígitos; un GTIN tiene 8, 12, 13 o 14 (posible pérdida de ceros o del dígito de control)"
+USDA,583734,12345678,POTATO CHIPS,codigo_barras,12345678,codigo_digito_control,error_verificable,El dígito de control GS1 no coincide
+USDA,2195275,079011000255,"PASTA SALAD, PASTA",azucares,,informacion_nutricional_incompleta,dato_faltante,Faltan: azucares
+USDA,2384479,687051743089,"CAPRESE PASTA SALAD, CAPRESE PASTA",energia,,informacion_nutricional_incompleta,dato_faltante,Faltan: energia
+USDA,2508641,754721282206,"PASTA CAESAR SALAD, PASTA CAESAR",racion_unidad,IU,base_referencia_desconocida,anomalia_revision,No se puede saber si los nutrientes son por 100 g o por 100 ml
+USDA,2538669,754721261515,"PASTA VEGETABLE SALAD, PASTA VEGETABLE",racion_unidad,IU,base_referencia_desconocida,anomalia_revision,No se puede saber si los nutrientes son por 100 g o por 100 ml
+USDA,2170055,017609331121,"SEAFOOD PASTA SEASONING, SEAFOOD PASTA",azucares,,informacion_nutricional_incompleta,dato_faltante,Faltan: azucares
+USDA,2544278,071758057066,"SICILIAN PASTA SEASONING, SICILIAN PASTA",azucares,,informacion_nutricional_incompleta,dato_faltante,Faltan: azucares
+USDA,2116789,074401630630,RICE,azucares,,informacion_nutricional_incompleta,dato_faltante,Faltan: azucares
+USDA,2418956,076606598210,"RICE VINEGAR, RICE",azucares,,informacion_nutricional_incompleta,dato_faltante,Faltan: azucares
+USDA,1904383,085239835708,"RICE VINEGAR, RICE",azucares,,informacion_nutricional_incompleta,dato_faltante,Faltan: azucares
+USDA,2268218,085239057247,"RICE VINEGAR, RICE",azucares,,informacion_nutricional_incompleta,dato_faltante,Faltan: azucares
+USDA,2655382,07003866825,"CRISP RICE TOASTED RICE CEREAL, CRISP RICE",codigo_barras,07003866825,codigo_longitud_invalida,error_verificable,"Tiene 11 dígitos; un GTIN tiene 8, 12, 13 o 14 (posible pérdida de ceros o del dígito de control)"
+USDA,2533659,021333060707,"CRISPY RICE TOASTED RICE CEREAL, CRISPY RICE",racion_unidad,MG,base_referencia_desconocida,anomalia_revision,No se puede saber si los nutrientes son por 100 g o por 100 ml
+USDA,2501963,051933151307,"CRISPY RICE TOASTED RICE CEREAL, CRISPY RICE",racion_unidad,MG,base_referencia_desconocida,anomalia_revision,No se puede saber si los nutrientes son por 100 g o por 100 ml
+USDA,2136937,074175004613,"CRISPY RICE TOASTED RICE CEREAL, CRISPY RICE",grasas,,informacion_nutricional_incompleta,dato_faltante,Faltan: grasas
+USDA,2472698,07203697850,"CRISPY RICE TOASTED RICE CEREAL, CRISPY RICE",codigo_barras,07203697850,codigo_longitud_invalida,error_verificable,"Tiene 11 dígitos; un GTIN tiene 8, 12, 13 o 14 (posible pérdida de ceros o del dígito de control)"
+USDA,2524404,078742122090,"RICE CRISPS TOASTED RICE CEREAL, RICE CRISPS",racion_unidad,MG,base_referencia_desconocida,anomalia_revision,No se puede saber si los nutrientes son por 100 g o por 100 ml
+USDA,2524472,078742181530,"RICE CRISPS TOASTED RICE CEREAL, RICE CRISPS",racion_unidad,MG,base_referencia_desconocida,anomalia_revision,No se puede saber si los nutrientes son por 100 g o por 100 ml
+USDA,2472699,07203672685,"RICE SQUARES TOASTED RICE CEREAL, RICE SQUARES",codigo_barras,07203672685,codigo_longitud_invalida,error_verificable,"Tiene 11 dígitos; un GTIN tiene 8, 12, 13 o 14 (posible pérdida de ceros o del dígito de control)"
+USDA,2418147,070787510054,"JASMINE RICE THAI HOM MALI RICE, JASMINE RICE",azucares,,informacion_nutricional_incompleta,dato_faltante,Faltan: azucares
+USDA,2405197,07203608120,"NOODLE SOUP MIX, NOODLE SOUP",codigo_barras,07203608120,codigo_longitud_invalida,error_verificable,"Tiene 11 dígitos; un GTIN tiene 8, 12, 13 o 14 (posible pérdida de ceros o del dígito de control)"
+USDA,2369098,074235284511,"NOODLE SOUP MIX, NOODLE SOUP",proteinas,,informacion_nutricional_incompleta,dato_faltante,Faltan: proteinas
+USDA,1970779,07203698297,"SOUP & OYSTER CRACKERS, SOUP & OYSTER",codigo_barras,07203698297,codigo_longitud_invalida,error_verificable,"Tiene 11 dígitos; un GTIN tiene 8, 12, 13 o 14 (posible pérdida de ceros o del dígito de control)"
+USDA,2422522,032251637469,"SOUP & OYSTER CRACKERS, SOUP & OYSTER",energia,,informacion_nutricional_incompleta,dato_faltante,Faltan: energia
+USDA,2504040,075450021745,CHUNKY SOUP,racion_unidad,MG,base_referencia_desconocida,anomalia_revision,No se puede saber si los nutrientes son por 100 g o por 100 ml
+USDA,2501884,051000227959,CONDENSED SOUP,racion_unidad,MG,base_referencia_desconocida,anomalia_revision,No se puede saber si los nutrientes son por 100 g o por 100 ml
+USDA,2099019,04131802041,TOMATO SAUCE,codigo_barras,04131802041,codigo_longitud_invalida,error_verificable,"Tiene 11 dígitos; un GTIN tiene 8, 12, 13 o 14 (posible pérdida de ceros o del dígito de control)"
+USDA,2101355,04131802039,TOMATO SAUCE,codigo_barras,04131802039,codigo_longitud_invalida,error_verificable,"Tiene 11 dígitos; un GTIN tiene 8, 12, 13 o 14 (posible pérdida de ceros o del dígito de control)"
+USDA,2067314,60788003949,TOMATO SAUCE,codigo_barras,60788003949,codigo_longitud_invalida,error_verificable,"Tiene 11 dígitos; un GTIN tiene 8, 12, 13 o 14 (posible pérdida de ceros o del dígito de control)"
+USDA,2120157,04656700369,TOMATO SAUCE,codigo_barras,04656700369,codigo_longitud_invalida,error_verificable,"Tiene 11 dígitos; un GTIN tiene 8, 12, 13 o 14 (posible pérdida de ceros o del dígito de control)"
+USDA,2101114,07078423969,TOMATO SAUCE,codigo_barras,07078423969,codigo_longitud_invalida,error_verificable,"Tiene 11 dígitos; un GTIN tiene 8, 12, 13 o 14 (posible pérdida de ceros o del dígito de control)"
+USDA,2101815,04131802064,TOMATO SAUCE,codigo_barras,04131802064,codigo_longitud_invalida,error_verificable,"Tiene 11 dígitos; un GTIN tiene 8, 12, 13 o 14 (posible pérdida de ceros o del dígito de control)"
+USDA,2120145,04656700367,TOMATO SAUCE,codigo_barras,04656700367,codigo_longitud_invalida,error_verificable,"Tiene 11 dígitos; un GTIN tiene 8, 12, 13 o 14 (posible pérdida de ceros o del dígito de control)"
+USDA,2120150,04656700370,TOMATO SAUCE,codigo_barras,04656700370,codigo_longitud_invalida,error_verificable,"Tiene 11 dígitos; un GTIN tiene 8, 12, 13 o 14 (posible pérdida de ceros o del dígito de control)"
+USDA,2100721,04131802085,TOMATO SAUCE,codigo_barras,04131802085,codigo_longitud_invalida,error_verificable,"Tiene 11 dígitos; un GTIN tiene 8, 12, 13 o 14 (posible pérdida de ceros o del dígito de control)"
+USDA,2040759,70882039371,TOMATO SAUCE,codigo_barras,70882039371,codigo_longitud_invalida,error_verificable,"Tiene 11 dígitos; un GTIN tiene 8, 12, 13 o 14 (posible pérdida de ceros o del dígito de control)"
+USDA,2120139,04656702728,TOMATO SAUCE,codigo_barras,04656702728,codigo_longitud_invalida,error_verificable,"Tiene 11 dígitos; un GTIN tiene 8, 12, 13 o 14 (posible pérdida de ceros o del dígito de control)"
+USDA,2121048,4656702742,FRUIT JUICE,codigo_barras,4656702742,codigo_longitud_invalida,error_verificable,"Tiene 10 dígitos; un GTIN tiene 8, 12, 13 o 14 (posible pérdida de ceros o del dígito de control)"
+USDA,2118057,4656702743,FRUIT JUICE,codigo_barras,4656702743,codigo_longitud_invalida,error_verificable,"Tiene 10 dígitos; un GTIN tiene 8, 12, 13 o 14 (posible pérdida de ceros o del dígito de control)"
+USDA,2118071,4656702739,FRUIT JUICE,codigo_barras,4656702739,codigo_longitud_invalida,error_verificable,"Tiene 10 dígitos; un GTIN tiene 8, 12, 13 o 14 (posible pérdida de ceros o del dígito de control)"
+USDA,2121049,4656702740,FRUIT JUICE,codigo_barras,4656702740,codigo_longitud_invalida,error_verificable,"Tiene 10 dígitos; un GTIN tiene 8, 12, 13 o 14 (posible pérdida de ceros o del dígito de control)"
+USDA,2121047,4656702741,FRUIT JUICE,codigo_barras,4656702741,codigo_longitud_invalida,error_verificable,"Tiene 10 dígitos; un GTIN tiene 8, 12, 13 o 14 (posible pérdida de ceros o del dígito de control)"
+USDA,2118055,4656702738,FRUIT JUICE,codigo_barras,4656702738,codigo_longitud_invalida,error_verificable,"Tiene 10 dígitos; un GTIN tiene 8, 12, 13 o 14 (posible pérdida de ceros o del dígito de control)"
+USDA,2498098,038900030445,"MIXED FRUIT IN FRUIT JUICE, FRUIT JUICE",racion_unidad,MG,base_referencia_desconocida,anomalia_revision,No se puede saber si los nutrientes son por 100 g o por 100 ml
+USDA,2498142,038900040000,"MIXED FRUIT IN FRUIT JUICE, FRUIT JUICE",racion_unidad,MG,base_referencia_desconocida,anomalia_revision,No se puede saber si los nutrientes son por 100 g o por 100 ml
+USDA,2498158,038900044015,"MELON MEDLEY IN FRUIT JUICE, FRUIT JUICE",racion_unidad,MG,base_referencia_desconocida,anomalia_revision,No se puede saber si los nutrientes son por 100 g o por 100 ml
+USDA,2498189,038900772208,"CHERRY MIXED FRUIT IN FRUIT JUICE, CHERRY IN FRUIT JUICE",racion_unidad,MG,base_referencia_desconocida,anomalia_revision,No se puede saber si los nutrientes son por 100 g o por 100 ml
+USDA,2498150,038900042264,"MANDARIN ORANGES IN FRUIT JUICE, MANDARIN IN FRUIT JUICE",racion_unidad,MG,base_referencia_desconocida,anomalia_revision,No se puede saber si los nutrientes son por 100 g o por 100 ml
+USDA,2498147,038900042103,"MANDARIN ORANGES IN FRUIT JUICE, MANDARIN IN FRUIT JUICE",racion_unidad,MG,base_referencia_desconocida,anomalia_revision,No se puede saber si los nutrientes son por 100 g o por 100 ml
+USDA,2498188,038900772079,"MANDARIN ORANGES IN FRUIT JUICE, MANDARIN IN FRUIT JUICE",racion_unidad,MG,base_referencia_desconocida,anomalia_revision,No se puede saber si los nutrientes son por 100 g o por 100 ml
+USDA,2447792,07203614995,"MIXED FRUIT IN JUICE, MIXED IN JUICE",codigo_barras,07203614995,codigo_longitud_invalida,error_verificable,"Tiene 11 dígitos; un GTIN tiene 8, 12, 13 o 14 (posible pérdida de ceros o del dígito de control)"
+USDA,1871958,01115016442,SODA,codigo_barras,01115016442,codigo_longitud_invalida,error_verificable,"Tiene 11 dígitos; un GTIN tiene 8, 12, 13 o 14 (posible pérdida de ceros o del dígito de control)"
+USDA,2494772,01284908,SODA,codigo_barras,01284908,codigo_digito_control,error_verificable,El dígito de control GS1 no coincide
+USDA,2539432,869649000044,COFFEE,racion_unidad,MG,base_referencia_desconocida,anomalia_revision,No se puede saber si los nutrientes son por 100 g o por 100 ml
+USDA,2364877,855994004486,"BLACK COFFEE COLD BREW COFFEE, BLACK COFFEE",azucares,,informacion_nutricional_incompleta,dato_faltante,Faltan: azucares
+USDA,2539304,855616007901,"COFFEE GREEK YOGURT, COFFEE",racion_unidad,IU,base_referencia_desconocida,anomalia_revision,No se puede saber si los nutrientes son por 100 g o por 100 ml
+USDA,2538935,818617025336,"COFFEE ENERGY SHOT, COFFEE",racion_unidad,MG,base_referencia_desconocida,anomalia_revision,No se puede saber si los nutrientes son por 100 g o por 100 ml
+USDA,2472317,07203698176,"COFFEE ICE CREAM, COFFEE",codigo_barras,07203698176,codigo_longitud_invalida,error_verificable,"Tiene 11 dígitos; un GTIN tiene 8, 12, 13 o 14 (posible pérdida de ceros o del dígito de control)"
+USDA,2481157,070910812604,"COFFEE ICE CREAM, COFFEE",proteinas,,informacion_nutricional_incompleta,dato_faltante,Faltan: proteinas
+USDA,2106496,07203651152,"COFFEE ICE CREAM, COFFEE",codigo_barras,07203651152,codigo_longitud_invalida,error_verificable,"Tiene 11 dígitos; un GTIN tiene 8, 12, 13 o 14 (posible pérdida de ceros o del dígito de control)"
+USDA,421868,845890019257,TEA,azucares,,informacion_nutricional_incompleta,dato_faltante,Faltan: azucares
+USDA,794351,634924321028,TEA,azucares,,informacion_nutricional_incompleta,dato_faltante,Faltan: azucares
+USDA,2243921,076183202111,"TEA, TEA",azucares,,informacion_nutricional_incompleta,dato_faltante,Faltan: azucares
+USDA,2560144,0011156058050,"ICED TEA TEA BAGS, ICED TEA",azucares,,informacion_nutricional_incompleta,dato_faltante,Faltan: azucares
+USDA,2535058,070552800359,"ICED TEA BREW TEA BAGS, ICED TEA BREW",azucares,,informacion_nutricional_incompleta,dato_faltante,Faltan: azucares
+USDA,2143617,072310028609,"GREEN TEA WITH GINGER TEA BAGS, GREEN TEA WITH GINGER",azucares,,informacion_nutricional_incompleta,dato_faltante,Faltan: azucares
+USDA,2482584,814910010079,"GREEN TEA WITH MINT TEA TEMPLES, GREEN TEA WITH MINT",azucares,,informacion_nutricional_incompleta,dato_faltante,Faltan: azucares
+USDA,2542719,814910010895,"GREEN TEA WITH PEACH TEA TEMPLES, GREEN TEA WITH PEACH",azucares,,informacion_nutricional_incompleta,dato_faltante,Faltan: azucares
+USDA,1041449,0723100023571,"ICED TEA& LEMONADE TEA BAGS, ICED TEA & LEMONADE",codigo_barras,0723100023571,codigo_digito_control,error_verificable,El dígito de control GS1 no coincide
+USDA,357153,4335939635655,"CARRINGTON TEA, GREEN TEA, LEMON",azucares,,informacion_nutricional_incompleta,dato_faltante,Faltan: azucares
+USDA,2777150,00019600044000,"Celeste Zesty 4 Cheese Pizza for One, Individual Microwavable Frozen Pizza, 5.22 oz.",energia,,informacion_nutricional_incompleta,dato_faltante,Faltan: energia
+USDA,2111933,83715200950,ICE CREAM,codigo_barras,83715200950,codigo_longitud_invalida,error_verificable,"Tiene 11 dígitos; un GTIN tiene 8, 12, 13 o 14 (posible pérdida de ceros o del dígito de control)"
+USDA,505010,193573612342,ICE CREAM,codigo_barras,193573612342,codigo_digito_control,error_verificable,El dígito de control GS1 no coincide
+USDA,2080186,03003400225,"ICE CREAM, COOKIES AND CREAM",codigo_barras,03003400225,codigo_longitud_invalida,error_verificable,"Tiene 11 dígitos; un GTIN tiene 8, 12, 13 o 14 (posible pérdida de ceros o del dígito de control)"
+USDA,480762,048737002276,PEANUT BUTTER,codigo_barras,048737002276,codigo_digito_control,error_verificable,El dígito de control GS1 no coincide
+USDA,2099081,04656700414,PEANUT BUTTER,codigo_barras,04656700414,codigo_longitud_invalida,error_verificable,"Tiene 11 dígitos; un GTIN tiene 8, 12, 13 o 14 (posible pérdida de ceros o del dígito de control)"
+USDA,2100566,04656700418,PEANUT BUTTER,codigo_barras,04656700418,codigo_longitud_invalida,error_verificable,"Tiene 11 dígitos; un GTIN tiene 8, 12, 13 o 14 (posible pérdida de ceros o del dígito de control)"
+USDA,2101270,04656700417,PEANUT BUTTER,codigo_barras,04656700417,codigo_longitud_invalida,error_verificable,"Tiene 11 dígitos; un GTIN tiene 8, 12, 13 o 14 (posible pérdida de ceros o del dígito de control)"
+USDA,2504906,078742111728,"PEANUT BUTTER BARS, PEANUT BUTTER",racion_unidad,MG,base_referencia_desconocida,anomalia_revision,No se puede saber si los nutrientes son por 100 g o por 100 ml
+USDA,2504679,078742055718,"PEANUT BUTTER BROWNIES, PEANUT BUTTER",racion_unidad,MG,base_referencia_desconocida,anomalia_revision,No se puede saber si los nutrientes son por 100 g o por 100 ml
+USDA,2600940,03414406,"PEANUT BUTTER CHIPS, PEANUT BUTTER",codigo_barras,03414406,codigo_digito_control,error_verificable,El dígito de control GS1 no coincide
+USDA,2450818,041735056900,"PEANUT BUTTER CHUNKY, PEANUT BUTTER",energia,,informacion_nutricional_incompleta,dato_faltante,Faltan: energia
+USDA,2593379,850011118092,"PEANUT BUTTER COOKIE, PEANUT BUTTER",grasas+proteinas+azucares,139.2,suma_macronutrientes_mayor_100,error_verificable,La suma supera 100 g por 100 g
+USDA,2593379,850011118092,"PEANUT BUTTER COOKIE, PEANUT BUTTER",energia_kcal,464.0,energia_baja_vs_macros,anomalia_revision,"Energía declarada 464 kcal; solo grasas, proteínas y azúcares ya suman 682 kcal"
+USDA,447187,50973194,JAM,azucares,,informacion_nutricional_incompleta,dato_faltante,Faltan: azucares
+USDA,2290836,648194500359,"JAM, JALAPENO","grasas, azucares, energia",,informacion_nutricional_incompleta,dato_faltante,"Faltan: grasas, azucares, energia"
+USDA,779364,8027772100235,ELDERBERRY JAM,azucares,118.0,macronutriente_mayor_100,error_verificable,Más de 100 g por 100 g
+USDA,779364,8027772100235,ELDERBERRY JAM,grasas+proteinas+azucares,118.0,suma_macronutrientes_mayor_100,error_verificable,La suma supera 100 g por 100 g
+USDA,779364,8027772100235,ELDERBERRY JAM,energia_kcal,247.0,energia_baja_vs_macros,anomalia_revision,"Energía declarada 247 kcal; solo grasas, proteínas y azúcares ya suman 472 kcal"
+USDA,2525523,850341006656,HOLIDAY JAM,racion_unidad,IU,base_referencia_desconocida,anomalia_revision,No se puede saber si los nutrientes son por 100 g o por 100 ml
+USDA,664276,5150000090,"JAM, BLACKBERRY",codigo_barras,5150000090,codigo_longitud_invalida,error_verificable,"Tiene 10 dígitos; un GTIN tiene 8, 12, 13 o 14 (posible pérdida de ceros o del dígito de control)"
+USDA,2288213,66622900022,"JAM, BLACKCURRANT",codigo_barras,66622900022,codigo_longitud_invalida,error_verificable,"Tiene 11 dígitos; un GTIN tiene 8, 12, 13 o 14 (posible pérdida de ceros o del dígito de control)"
+USDA,2776004,00052000012903,"Van Camp's Chili, No Beans, 25g Protein Per Serving, Canned Beans, 15 oz. Can",energia,,informacion_nutricional_incompleta,dato_faltante,Faltan: energia
+USDA,2135976,072058601713,"DILLED GREEN BEANS REFRIGERATOR OR CANNING MIX, DILLED GREEN BEANS",azucares,,informacion_nutricional_incompleta,dato_faltante,Faltan: azucares
+USDA,2752730,00046900002652,"Ranch Style Beans With Chopped Sweet Onions, Canned Beans, 26 OZ",energia,,informacion_nutricional_incompleta,dato_faltante,Faltan: energia
+USDA,2777719,00046900002959,"Ranch Style Beans With Zesty Red Pepper, Canned Beans, 15 OZ",energia,,informacion_nutricional_incompleta,dato_faltante,Faltan: energia
+USDA,2512161,00070222073878,Hart Low Sodium Vegetarian Beans 110oz cans,proteinas,1400.0,macronutriente_mayor_100,error_verificable,Más de 100 g por 100 g
+USDA,2512161,00070222073878,Hart Low Sodium Vegetarian Beans 110oz cans,azucares,1400.0,macronutriente_mayor_100,error_verificable,Más de 100 g por 100 g
+USDA,2512161,00070222073878,Hart Low Sodium Vegetarian Beans 110oz cans,grasas+proteinas+azucares,2900.0,suma_macronutrientes_mayor_100,error_verificable,La suma supera 100 g por 100 g
+USDA,2512161,00070222073878,Hart Low Sodium Vegetarian Beans 110oz cans,energia_kcal,26000.0,energia_mayor_900_kcal,error_verificable,Ningún alimento supera 900 kcal por 100 g (grasa pura)
+USDA,2776003,00052000012927,"Van Camp's Chili with Beans, 23g Protein Per Serving, Canned Chili,15 oz. Can",energia,,informacion_nutricional_incompleta,dato_faltante,Faltan: energia
+USDA,2757075,21130341122,Signature SELECT Beans Refried Vegetarian Can - 16 Oz,codigo_barras,21130341122,codigo_longitud_invalida,error_verificable,"Tiene 11 dígitos; un GTIN tiene 8, 12, 13 o 14 (posible pérdida de ceros o del dígito de control)"
+USDA,2757075,21130341122,Signature SELECT Beans Refried Vegetarian Can - 16 Oz,grasas,400.0,macronutriente_mayor_100,error_verificable,Más de 100 g por 100 g
+USDA,2757075,21130341122,Signature SELECT Beans Refried Vegetarian Can - 16 Oz,proteinas,1400.0,macronutriente_mayor_100,error_verificable,Más de 100 g por 100 g
+USDA,2757075,21130341122,Signature SELECT Beans Refried Vegetarian Can - 16 Oz,azucares,200.0,macronutriente_mayor_100,error_verificable,Más de 100 g por 100 g
+USDA,2757075,21130341122,Signature SELECT Beans Refried Vegetarian Can - 16 Oz,grasas+proteinas+azucares,2000.0,suma_macronutrientes_mayor_100,error_verificable,La suma supera 100 g por 100 g
+USDA,2757075,21130341122,Signature SELECT Beans Refried Vegetarian Can - 16 Oz,energia_kcal,24000.0,energia_mayor_900_kcal,error_verificable,Ningún alimento supera 900 kcal por 100 g (grasa pura)
+USDA,2525486,840031405098,"TUNA POKE, TUNA",racion_unidad,MG,base_referencia_desconocida,anomalia_revision,No se puede saber si los nutrientes son por 100 g o por 100 ml
+USDA,2196012,735424982396,"TUNA ROLL, TUNA",proteinas,,informacion_nutricional_incompleta,dato_faltante,Faltan: proteinas
+USDA,2271757,850014420055,"TUNA LOVER COMBO, TUNA",azucares,,informacion_nutricional_incompleta,dato_faltante,Faltan: azucares
+USDA,2419353,071536900508,"TUNA SALAD WEDGE, TUNA",energia_kcal,150.0,energia_baja_vs_macros,anomalia_revision,"Energía declarada 150 kcal; solo grasas, proteínas y azúcares ya suman 253 kcal"
+USDA,2482440,829696001531,"TUNA CHORIZO WILD TUNA WITH SPICES, TUNA CHORIZO","azucares, energia",,informacion_nutricional_incompleta,dato_faltante,"Faltan: azucares, energia"
+USDA,2406052,07789048147,"TUNA SALAD MADE WITH YELLOWFIN TUNA WILD CAUGHT, TUNA",codigo_barras,07789048147,codigo_longitud_invalida,error_verificable,"Tiene 11 dígitos; un GTIN tiene 8, 12, 13 o 14 (posible pérdida de ceros o del dígito de control)"
+USDA,2150539,800005155824,"CHUNK LIGHT TUNA IN WATER, TUNA",azucares,,informacion_nutricional_incompleta,dato_faltante,Faltan: azucares
+USDA,2160384,020601000841,"ALBACORE TUNA SALAD, ALBACORE TUNA",proteinas,,informacion_nutricional_incompleta,dato_faltante,Faltan: proteinas
+USDA,2275881,041268219209,"ORIGINAL TUNA SALAD, ORIGINAL TUNA",energia,,informacion_nutricional_incompleta,dato_faltante,Faltan: energia
+USDA,2419373,854698007120,"SEARED TUNA ROLL, SEARED TUNA",azucares,,informacion_nutricional_incompleta,dato_faltante,Faltan: azucares
+USDA,2301531,856942008365,"TUNA POKE BOWL, TUNA POKE",azucares,,informacion_nutricional_incompleta,dato_faltante,Faltan: azucares
+USDA,2486528,726191184274,"TUNA SALAD CROISSANT, TUNA SALAD",azucares,,informacion_nutricional_incompleta,dato_faltante,Faltan: azucares
+USDA,2294452,840031404633,"TUNA SUSHI SAMPLER QBR, TUNA",nutrientes,,sin_informacion_nutricional,dato_faltante,"No hay grasas, proteínas, azúcares ni energía"
+USDA,2254902,617389840877,"BALSAMIC CHICKEN, CHICKEN",proteinas,,informacion_nutricional_incompleta,dato_faltante,Faltan: proteinas
+USDA,2265971,070038385691,"CHICKEN WINGS, CHICKEN",azucares,,informacion_nutricional_incompleta,dato_faltante,Faltan: azucares
+USDA,1826494,686443178614,"CHICKEN BURGERS, CHICKEN",azucares,,informacion_nutricional_incompleta,dato_faltante,Faltan: azucares
+USDA,2620254,041190082391,"CHICKEN GRAVY, CHICKEN",azucares,,informacion_nutricional_incompleta,dato_faltante,Faltan: azucares
+USDA,1961217,84279810309,"CHICKEN BROTH, CHICKEN",codigo_barras,84279810309,codigo_longitud_invalida,error_verificable,"Tiene 11 dígitos; un GTIN tiene 8, 12, 13 o 14 (posible pérdida de ceros o del dígito de control)"
+USDA,2447237,074826113114,"CHICKEN BASE, CHICKEN",azucares,,informacion_nutricional_incompleta,dato_faltante,Faltan: azucares
+USDA,2451675,075175054226,"COUNTRY SAUSAGE PATTIES, COUNTRY SAUSAGE",grasas,,informacion_nutricional_incompleta,dato_faltante,Faltan: grasas
+USDA,578760,03011702,GRANOLA BAR,codigo_barras,03011702,codigo_digito_control,error_verificable,El dígito de control GS1 no coincide
+USDA,2098757,07078447465,"CHEWY GRANOLA BARS, S'MORES",codigo_barras,07078447465,codigo_longitud_invalida,error_verificable,"Tiene 11 dígitos; un GTIN tiene 8, 12, 13 o 14 (posible pérdida de ceros o del dígito de control)"
+USDA,1957347,05088702,"GRANOLA + YOGURT BAR, VANILLA",codigo_barras,05088702,codigo_digito_control,error_verificable,El dígito de control GS1 no coincide
+USDA,2102006,03003405651,"GRANOLA BARS, OATS & CHOCOLATE",codigo_barras,03003405651,codigo_longitud_invalida,error_verificable,"Tiene 11 dígitos; un GTIN tiene 8, 12, 13 o 14 (posible pérdida de ceros o del dígito de control)"
+USDA,2523172,030000574201,"STRAWBERRY GRANOLA BAR, STRAWBERRY",racion_unidad,IU,base_referencia_desconocida,anomalia_revision,No se puede saber si los nutrientes son por 100 g o por 100 ml
+USDA,2524266,078742039299,TRAIL MIX GRANOLA BARS,racion_unidad,MG,base_referencia_desconocida,anomalia_revision,No se puede saber si los nutrientes son por 100 g o por 100 ml
+USDA,2497718,035600055341,"CRACKER BOLOGNA, CRACKER",racion_unidad,MG,base_referencia_desconocida,anomalia_revision,No se puede saber si los nutrientes son por 100 g o por 100 ml
+USDA,2500855,044000048334,"GRAHAM CRACKER CRUST, GRAHAM CRACKER",racion_unidad,IU,base_referencia_desconocida,anomalia_revision,No se puede saber si los nutrientes son por 100 g o por 100 ml
+USDA,2493574,011822584876,ANIMAL CRACKERS,racion_unidad,MG,base_referencia_desconocida,anomalia_revision,No se puede saber si los nutrientes son por 100 g o por 100 ml
+USDA,2118424,049568106403,SALAD DRESSING,energia,,informacion_nutricional_incompleta,dato_faltante,Faltan: energia
+USDA,2128602,04656703830,SALAD DRESSING,codigo_barras,04656703830,codigo_longitud_invalida,error_verificable,"Tiene 11 dígitos; un GTIN tiene 8, 12, 13 o 14 (posible pérdida de ceros o del dígito de control)"
+USDA,2129391,04656703828,CAESAR SALAD DRESSING,codigo_barras,04656703828,codigo_longitud_invalida,error_verificable,"Tiene 11 dígitos; un GTIN tiene 8, 12, 13 o 14 (posible pérdida de ceros o del dígito de control)"
+USDA,2128785,04656703832,RANCH SALAD DRESSING,codigo_barras,04656703832,codigo_longitud_invalida,error_verificable,"Tiene 11 dígitos; un GTIN tiene 8, 12, 13 o 14 (posible pérdida de ceros o del dígito de control)"
+USDA,2626474,60788001786,WHIPPED SALAD DRESSING,codigo_barras,60788001786,codigo_longitud_invalida,error_verificable,"Tiene 11 dígitos; un GTIN tiene 8, 12, 13 o 14 (posible pérdida de ceros o del dígito de control)"
+USDA,2501378,046567038360,BALSAMIC VINAIGRETTE SALAD DRESSING,racion_unidad,IU,base_referencia_desconocida,anomalia_revision,No se puede saber si los nutrientes son por 100 g o por 100 ml
+USDA,2127987,04656703836,BALSAMIC VINAIGRETTE SALAD DRESSING,codigo_barras,04656703836,codigo_longitud_invalida,error_verificable,"Tiene 11 dígitos; un GTIN tiene 8, 12, 13 o 14 (posible pérdida de ceros o del dígito de control)"
+USDA,2375518,842918002857,OLIVE OIL,azucares,,informacion_nutricional_incompleta,dato_faltante,Faltan: azucares
+USDA,2055340,041618501008,OLIVE OIL,azucares,,informacion_nutricional_incompleta,dato_faltante,Faltan: azucares
+USDA,2290656,710069306516,OLIVE OIL,"grasas, azucares",,informacion_nutricional_incompleta,dato_faltante,"Faltan: grasas, azucares"
+USDA,1905976,041331011419,OLIVE OIL,azucares,,informacion_nutricional_incompleta,dato_faltante,Faltan: azucares
+USDA,1908628,688267059360,OLIVE OIL,azucares,,informacion_nutricional_incompleta,dato_faltante,Faltan: azucares
+USDA,2102340,018894343622,OLIVE OIL,azucares,,informacion_nutricional_incompleta,dato_faltante,Faltan: azucares
+USDA,577489,708271510173,OLIVE OIL,ingredientes,,ingredientes_vacios,dato_faltante,El producto no tiene lista de ingredientes
+USDA,577489,708271510173,OLIVE OIL,azucares,,informacion_nutricional_incompleta,dato_faltante,Faltan: azucares
+USDA,2040111,041736000285,OLIVE OIL,azucares,,informacion_nutricional_incompleta,dato_faltante,Faltan: azucares
+USDA,2084295,085239031735,OLIVE OIL,azucares,,informacion_nutricional_incompleta,dato_faltante,Faltan: azucares
+USDA,2084572,041253000379,OLIVE OIL,azucares,,informacion_nutricional_incompleta,dato_faltante,Faltan: azucares
+USDA,2085103,041790001952,OLIVE OIL,azucares,,informacion_nutricional_incompleta,dato_faltante,Faltan: azucares
+USDA,493787,072036980694,OLIVE OIL,azucares,,informacion_nutricional_incompleta,dato_faltante,Faltan: azucares
+USDA,496830,852669003003,OLIVE OIL,ingredientes,,ingredientes_vacios,dato_faltante,El producto no tiene lista de ingredientes
+USDA,496830,852669003003,OLIVE OIL,azucares,,informacion_nutricional_incompleta,dato_faltante,Faltan: azucares
+USDA,500853,8017124511710,OLIVE OIL,ingredientes,,ingredientes_vacios,dato_faltante,El producto no tiene lista de ingredientes
+USDA,500853,8017124511710,OLIVE OIL,azucares,,informacion_nutricional_incompleta,dato_faltante,Faltan: azucares
+USDA,1582039,070404003754,OLIVE OIL,ingredientes,,ingredientes_vacios,dato_faltante,El producto no tiene lista de ingredientes
+USDA,1582039,070404003754,OLIVE OIL,azucares,,informacion_nutricional_incompleta,dato_faltante,Faltan: azucares
+USDA,1582077,070404004706,OLIVE OIL,ingredientes,,ingredientes_vacios,dato_faltante,El producto no tiene lista de ingredientes
+USDA,1582077,070404004706,OLIVE OIL,azucares,,informacion_nutricional_incompleta,dato_faltante,Faltan: azucares
+USDA,1664567,611239100104,OLIVE OIL,ingredientes,,ingredientes_vacios,dato_faltante,El producto no tiene lista de ingredientes
+USDA,1664567,611239100104,OLIVE OIL,azucares,,informacion_nutricional_incompleta,dato_faltante,Faltan: azucares
+USDA,2054201,018894343486,OLIVE OIL,azucares,,informacion_nutricional_incompleta,dato_faltante,Faltan: azucares
+USDA,413450,041736001800,OLIVE OIL,ingredientes,,ingredientes_vacios,dato_faltante,El producto no tiene lista de ingredientes
+USDA,413450,041736001800,OLIVE OIL,azucares,,informacion_nutricional_incompleta,dato_faltante,Faltan: azucares
+USDA,414159,041736001602,OLIVE OIL,ingredientes,,ingredientes_vacios,dato_faltante,El producto no tiene lista de ingredientes
+USDA,414159,041736001602,OLIVE OIL,azucares,,informacion_nutricional_incompleta,dato_faltante,Faltan: azucares
+USDA,2542326,070038337720,OLIVE OIL,azucares,,informacion_nutricional_incompleta,dato_faltante,Faltan: azucares
+USDA,579267,041736010246,OLIVE OIL,ingredientes,,ingredientes_vacios,dato_faltante,El producto no tiene lista de ingredientes
+USDA,579267,041736010246,OLIVE OIL,azucares,,informacion_nutricional_incompleta,dato_faltante,Faltan: azucares
+USDA,2057934,801815400456,OLIVE OIL,azucares,,informacion_nutricional_incompleta,dato_faltante,Faltan: azucares
+USDA,2590888,070404009428,OLIVE OIL,azucares,,informacion_nutricional_incompleta,dato_faltante,Faltan: azucares
+USDA,1921362,688267133145,OLIVE OIL,azucares,,informacion_nutricional_incompleta,dato_faltante,Faltan: azucares
+USDA,2417388,855019000813,OLIVE OIL,azucares,,informacion_nutricional_incompleta,dato_faltante,Faltan: azucares
+USDA,1589038,019521001021,OLIVE OIL,ingredientes,,ingredientes_vacios,dato_faltante,El producto no tiene lista de ingredientes
+USDA,1589038,019521001021,OLIVE OIL,azucares,,informacion_nutricional_incompleta,dato_faltante,Faltan: azucares
+USDA,2084569,041253000300,OLIVE OIL,azucares,,informacion_nutricional_incompleta,dato_faltante,Faltan: azucares
+USDA,2107449,796451191052,OLIVE OIL,azucares,,informacion_nutricional_incompleta,dato_faltante,Faltan: azucares
+USDA,2404869,041190062690,OLIVE OIL,azucares,,informacion_nutricional_incompleta,dato_faltante,Faltan: azucares
+USDA,2124706,603872079169,OLIVE OIL,ingredientes,,ingredientes_vacios,dato_faltante,El producto no tiene lista de ingredientes
+USDA,2124706,603872079169,OLIVE OIL,azucares,,informacion_nutricional_incompleta,dato_faltante,Faltan: azucares
+USDA,410984,5051379004224,OLIVE OIL,azucares,,informacion_nutricional_incompleta,dato_faltante,Faltan: azucares
+USDA,2291193,085917603001,OLIVE OIL,"grasas, azucares, energia",,informacion_nutricional_incompleta,dato_faltante,"Faltan: grasas, azucares, energia"
+USDA,2131816,074175412876,OLIVE OIL,azucares,,informacion_nutricional_incompleta,dato_faltante,Faltan: azucares
+USDA,1587081,041253000409,OLIVE OIL,ingredientes,,ingredientes_vacios,dato_faltante,El producto no tiene lista de ingredientes
+USDA,1587081,041253000409,OLIVE OIL,azucares,,informacion_nutricional_incompleta,dato_faltante,Faltan: azucares
+USDA,2113701,041318280555,OLIVE OIL,azucares,,informacion_nutricional_incompleta,dato_faltante,Faltan: azucares
+USDA,2147736,074175412890,OLIVE OIL,azucares,,informacion_nutricional_incompleta,dato_faltante,Faltan: azucares
+USDA,2072936,7804636880011,OLIVE OIL,azucares,,informacion_nutricional_incompleta,dato_faltante,Faltan: azucares
+USDA,2054181,018894343677,OLIVE OIL,azucares,,informacion_nutricional_incompleta,dato_faltante,Faltan: azucares
+USDA,491444,070404003716,OLIVE OIL,ingredientes,,ingredientes_vacios,dato_faltante,El producto no tiene lista de ingredientes
+USDA,491444,070404003716,OLIVE OIL,azucares,,informacion_nutricional_incompleta,dato_faltante,Faltan: azucares
+USDA,498386,070404000272,OLIVE OIL,ingredientes,,ingredientes_vacios,dato_faltante,El producto no tiene lista de ingredientes
+USDA,498386,070404000272,OLIVE OIL,azucares,,informacion_nutricional_incompleta,dato_faltante,Faltan: azucares
+USDA,1589628,029205016951,OLIVE OIL,ingredientes,,ingredientes_vacios,dato_faltante,El producto no tiene lista de ingredientes
+USDA,1589628,029205016951,OLIVE OIL,azucares,,informacion_nutricional_incompleta,dato_faltante,Faltan: azucares
+USDA,2655172,764549101764,OLIVE OIL,azucares,,informacion_nutricional_incompleta,dato_faltante,Faltan: azucares
+USDA,579271,041736000100,OLIVE OIL,ingredientes,,ingredientes_vacios,dato_faltante,El producto no tiene lista de ingredientes
+USDA,579271,041736000100,OLIVE OIL,azucares,,informacion_nutricional_incompleta,dato_faltante,Faltan: azucares
+USDA,2084567,714096123405,OLIVE OIL,azucares,,informacion_nutricional_incompleta,dato_faltante,Faltan: azucares
+USDA,577939,603872058836,OLIVE OIL,ingredientes,,ingredientes_vacios,dato_faltante,El producto no tiene lista de ingredientes
+USDA,577939,603872058836,OLIVE OIL,azucares,,informacion_nutricional_incompleta,dato_faltante,Faltan: azucares
+USDA,578743,070404004744,OLIVE OIL,ingredientes,,ingredientes_vacios,dato_faltante,El producto no tiene lista de ingredientes
+USDA,578743,070404004744,OLIVE OIL,azucares,,informacion_nutricional_incompleta,dato_faltante,Faltan: azucares
+USDA,2500301,041512155741,OLIVE OIL,azucares,,informacion_nutricional_incompleta,dato_faltante,Faltan: azucares
+USDA,2072940,8423036000158,OLIVE OIL,ingredientes,,ingredientes_vacios,dato_faltante,El producto no tiene lista de ingredientes
+USDA,2072940,8423036000158,OLIVE OIL,azucares,,informacion_nutricional_incompleta,dato_faltante,Faltan: azucares
+USDA,2054180,018894343653,OLIVE OIL,azucares,,informacion_nutricional_incompleta,dato_faltante,Faltan: azucares
+USDA,1582085,070404002504,OLIVE OIL,ingredientes,,ingredientes_vacios,dato_faltante,El producto no tiene lista de ingredientes
+USDA,1582085,070404002504,OLIVE OIL,azucares,,informacion_nutricional_incompleta,dato_faltante,Faltan: azucares
+USDA,1514502,071072001035,OLIVE OIL,ingredientes,,ingredientes_vacios,dato_faltante,El producto no tiene lista de ingredientes
+USDA,1514502,071072001035,OLIVE OIL,azucares,,informacion_nutricional_incompleta,dato_faltante,Faltan: azucares
+USDA,475138,783963000170,OLIVE OIL,ingredientes,,ingredientes_vacios,dato_faltante,El producto no tiene lista de ingredientes
+USDA,475138,783963000170,OLIVE OIL,azucares,,informacion_nutricional_incompleta,dato_faltante,Faltan: azucares
+OpenFoodFacts,6111242100206,6111242100206,Le nature,azucares,,informacion_nutricional_incompleta,dato_faltante,Faltan: azucares
+OpenFoodFacts,6111242102002,6111242102002,غلال القمح,energia_kj,4.0,kj_kcal_inconsistentes,anomalia_revision,"kJ/kcal = 0.04; lo esperado es ~4,18"
+OpenFoodFacts,6111242102781,6111242102781,Tendre nature,energia_kj,4.0,kj_kcal_inconsistentes,anomalia_revision,"kJ/kcal = 0.03; lo esperado es ~4,18"
+OpenFoodFacts,3073781141429,3073781141429,Kiri 7.5g protein creamy cheese with fresh yogurt greek style,energia_kj,0.0,kj_kcal_inconsistentes,anomalia_revision,"kJ/kcal = 0.00; lo esperado es ~4,18"
+OpenFoodFacts,0689544083016,0689544083016,Total 0% Milkfat,energia_kcal,52.9411764705882,energia_baja_vs_macros,anomalia_revision,"Energía declarada 52.9412 kcal; solo grasas, proteínas y azúcares ya suman 94 kcal"
+OpenFoodFacts,0689544083016,0689544083016,Total 0% Milkfat,energia_kj,423.080349593496,kj_kcal_inconsistentes,anomalia_revision,"kJ/kcal = 7.99; lo esperado es ~4,18"
+OpenFoodFacts,0894700010144,0894700010144,Greek Yogurt Vanilla,energia_kj,310.0,kj_kcal_inconsistentes,anomalia_revision,"kJ/kcal = 5.41; lo esperado es ~4,18"
+OpenFoodFacts,0034361729218,0034361729218,HiPro Mangue,ingredientes,,ingredientes_vacios,dato_faltante,El producto no tiene lista de ingredientes
+OpenFoodFacts,0818290018571,0818290018571,Greek Yogurt Vanilla Flavored,energia_kj,293.0,kj_kcal_inconsistentes,anomalia_revision,"kJ/kcal = 7.12; lo esperado es ~4,18"
+OpenFoodFacts,00957328,00957328,Greek Nonfat Yogurt Plain,energia_kj,240.0,kj_kcal_inconsistentes,anomalia_revision,"kJ/kcal = 3.71; lo esperado es ~4,18"
+OpenFoodFacts,0898248001077,0898248001077,Vanilla,energia_kj,459.0,kj_kcal_inconsistentes,anomalia_revision,"kJ/kcal = 6.26; lo esperado es ~4,18"
+OpenFoodFacts,0689544080008,0689544080008,Total 0% Milkfat,energia_kj,266.333333333334,kj_kcal_inconsistentes,anomalia_revision,"kJ/kcal = 4.99; lo esperado es ~4,18"
+OpenFoodFacts,0015000047757,0015000047757,Yogurt blends snack,ingredientes,,ingredientes_vacios,dato_faltante,El producto no tiene lista de ingredientes
+OpenFoodFacts,0894700010052,0894700010052,Greek Yogurt Blueberry on the Bottom,energia_kj,340.2,kj_kcal_inconsistentes,anomalia_revision,"kJ/kcal = 4.64; lo esperado es ~4,18"
+OpenFoodFacts,0034361235375,0034361235375,Probiotiques céréales muesli,ingredientes,,ingredientes_vacios,dato_faltante,El producto no tiene lista de ingredientes
+OpenFoodFacts,0034361953637,0034361953637,Hipro Crème Dessert Chocolat Noisette,ingredientes,,ingredientes_vacios,dato_faltante,El producto no tiene lista de ingredientes
+OpenFoodFacts,0689544080206,0689544080206,Total 2% Milkfat,azucares,,informacion_nutricional_incompleta,dato_faltante,Faltan: azucares
+OpenFoodFacts,0078355550006,0078355550006,Greek Yogurt Plain Traditional,energia_kj,375.882352941175,kj_kcal_inconsistentes,anomalia_revision,"kJ/kcal = 4.56; lo esperado es ~4,18"
+OpenFoodFacts,0846548085280,0846548085280,Probiotic Strawberry Yoggies,energia_kj,1857.5,kj_kcal_inconsistentes,anomalia_revision,"kJ/kcal = 4.64; lo esperado es ~4,18"
+OpenFoodFacts,6111242882263,6111242882263,,nombre,,nombre_vacio,dato_faltante,El producto no tiene nombre
+OpenFoodFacts,8901262200196,8901262200196,Amul Masti Spiced Buttermilk 200ml,energia_kj,7.5,kj_kcal_inconsistentes,anomalia_revision,"kJ/kcal = 0.26; lo esperado es ~4,18"
+OpenFoodFacts,0041570056707,0041570056707,Almondmilk,energia_kj,48.3333333333333,kj_kcal_inconsistentes,anomalia_revision,"kJ/kcal = 4.64; lo esperado es ~4,18"
+OpenFoodFacts,0096619000036,0096619000036,Homogenized Milk,energia_kj,265.0,kj_kcal_inconsistentes,anomalia_revision,"kJ/kcal = 4.50; lo esperado es ~4,18"
+OpenFoodFacts,0028300004054,0028300004054,Rockin Protein Protein Shake,energia_kj,251.96,kj_kcal_inconsistentes,anomalia_revision,"kJ/kcal = 4.67; lo esperado es ~4,18"
+OpenFoodFacts,4099100144604,4099100144604,2% Reduced Fat Milk,energia_kj,162.083333333333,kj_kcal_inconsistentes,anomalia_revision,"kJ/kcal = 3.24; lo esperado es ~4,18"
+OpenFoodFacts,0876063002011,0876063002011,Chocolate Protein Shake,energia_kj,204.27,kj_kcal_inconsistentes,anomalia_revision,"kJ/kcal = 4.98; lo esperado es ~4,18"
+OpenFoodFacts,5025125000129,5025125000129,JASON'S SOURDOUGH,energia_kj,989.265712507778,kj_kcal_inconsistentes,anomalia_revision,"kJ/kcal = 8.48; lo esperado es ~4,18"
+OpenFoodFacts,0013764027053,0013764027053,Organic Bread 21 Whole Grains and Seeds,energia_kj,1252.09888888889,kj_kcal_inconsistentes,anomalia_revision,"kJ/kcal = 5.13; lo esperado es ~4,18"
+OpenFoodFacts,0013764027138,0013764027138,THIN-SLICED,energia_kj,1250.7,kj_kcal_inconsistentes,anomalia_revision,"kJ/kcal = 5.84; lo esperado es ~4,18"
+OpenFoodFacts,0072250037129,0072250037129,100% Whole Wheat Bread,energia_kj,1178.84615384615,kj_kcal_inconsistentes,anomalia_revision,"kJ/kcal = 5.50; lo esperado es ~4,18"
+OpenFoodFacts,0073472001202,0073472001202,EZEKIEL 4:9 FLOURLESS SPROUTED GRAIN BREAD,energia_kj,1195.58823529412,kj_kcal_inconsistentes,anomalia_revision,"kJ/kcal = 5.08; lo esperado es ~4,18"
+OpenFoodFacts,0013764027121,0013764027121,ORGANIC BREAD GOOD SEED THIN-SLICED,energia_kj,1316.07142857143,kj_kcal_inconsistentes,anomalia_revision,"kJ/kcal = 5.26; lo esperado es ~4,18"
+OpenFoodFacts,0123456789012,0123456789012,Peanut Butter Crunch,energia_kj,242.000000000005,kj_kcal_inconsistentes,anomalia_revision,"kJ/kcal = 4.57; lo esperado es ~4,18"
+OpenFoodFacts,0072250037068,0072250037068,Honey Wheat Bread,energia_kj,1213.46153846154,kj_kcal_inconsistentes,anomalia_revision,"kJ/kcal = 4.51; lo esperado es ~4,18"
+OpenFoodFacts,0013764027220,0013764027220,Organic Bread,energia_kj,1245.0,kj_kcal_inconsistentes,anomalia_revision,"kJ/kcal = 4.53; lo esperado es ~4,18"
+OpenFoodFacts,0013764027039,0013764027039,Organic Bread Good Seed,energia_kj,1316.66666666667,kj_kcal_inconsistentes,anomalia_revision,"kJ/kcal = 4.72; lo esperado es ~4,18"
+OpenFoodFacts,7501030467090,7501030467090,pan Bimbo cero,energia_kj,920.9,kj_kcal_inconsistentes,anomalia_revision,"kJ/kcal = 4.54; lo esperado es ~4,18"
+OpenFoodFacts,0013764028074,0013764028074,Thin-Sliced Organic Bread Sprouted Whole Grains,energia_kj,1150.0,kj_kcal_inconsistentes,anomalia_revision,"kJ/kcal = 4.60; lo esperado es ~4,18"
+OpenFoodFacts,0013764027756,0013764027756,21 Whole Grains And Seeds,energia_kj,1252.22222222222,kj_kcal_inconsistentes,anomalia_revision,"kJ/kcal = 5.12; lo esperado es ~4,18"
+OpenFoodFacts,0013764028036,0013764028036,Organic Bagels Epic Everything,energia_kj,1393.68421052632,kj_kcal_inconsistentes,anomalia_revision,"kJ/kcal = 4.73; lo esperado es ~4,18"
+OpenFoodFacts,0013764027282,0013764027282,Powerseed Organic Bread,energia_kj,1142.85714285714,kj_kcal_inconsistentes,anomalia_revision,"kJ/kcal = 5.33; lo esperado es ~4,18"
+OpenFoodFacts,0072945601369,0072945601369,Honey Wheat Bread,energia_kj,1153.84615384615,kj_kcal_inconsistentes,anomalia_revision,"kJ/kcal = 3.63; lo esperado es ~4,18"
+OpenFoodFacts,0048121276201,0048121276201,Bread -english Muffins 100 Calories Light Multigrain,energia_kj,1071.76754385965,kj_kcal_inconsistentes,anomalia_revision,"kJ/kcal = 6.11; lo esperado es ~4,18"
+OpenFoodFacts,0014100085980,0014100085980,Whole Grain 15 Grain Bread,energia_kj,1259.30232558139,kj_kcal_inconsistentes,anomalia_revision,"kJ/kcal = 4.51; lo esperado es ~4,18"
+OpenFoodFacts,0073472001233,0073472001233,Flourless Sprouted Grain Bread Sesame,energia_kj,1125.0,kj_kcal_inconsistentes,anomalia_revision,"kJ/kcal = 4.78; lo esperado es ~4,18"
+OpenFoodFacts,0072250020756,0072250020756,Perfectly Crafted Multigrain,energia_kj,1207.14285714286,kj_kcal_inconsistentes,anomalia_revision,"kJ/kcal = 4.61; lo esperado es ~4,18"
+OpenFoodFacts,0014100074670,0014100074670,Sourdough,energia_kj,1170.40816326531,kj_kcal_inconsistentes,anomalia_revision,"kJ/kcal = 3.87; lo esperado es ~4,18"
+OpenFoodFacts,0073731071076,0073731071076,Whole Wheat Original,energia_kj,1235.55555555556,kj_kcal_inconsistentes,anomalia_revision,"kJ/kcal = 5.05; lo esperado es ~4,18"
+OpenFoodFacts,0060885000670,0060885000670,Sourdough Bistro Classic Loaf,energia_kj,1169.0,kj_kcal_inconsistentes,anomalia_revision,"kJ/kcal = 4.94; lo esperado es ~4,18"
+OpenFoodFacts,0073430005044,0073430005044,Zephyrhills,azucares,,informacion_nutricional_incompleta,dato_faltante,Faltan: azucares
+OpenFoodFacts,0072945715882,0072945715882,Delightful Bread,energia_kj,477.0,kj_kcal_inconsistentes,anomalia_revision,"kJ/kcal = 2.12; lo esperado es ~4,18"
+OpenFoodFacts,4056489189121,4056489189121,,nombre,,nombre_vacio,dato_faltante,El producto no tiene nombre
+OpenFoodFacts,0850045947576,0850045947576,Popcorn,azucares,,informacion_nutricional_incompleta,dato_faltante,Faltan: azucares
+OpenFoodFacts,0073731001219,0073731001219,Carb Balance Whole Wheat,energia_kj,1624.25,kj_kcal_inconsistentes,anomalia_revision,"kJ/kcal = 11.60; lo esperado es ~4,18"
+OpenFoodFacts,0033617340610,0033617340610,Sourdough Crispbread,energia_kj,1550.0,kj_kcal_inconsistentes,anomalia_revision,"kJ/kcal = 3.72; lo esperado es ~4,18"
+OpenFoodFacts,4099100008654,4099100008654,Sprouted 7 Grain Bread,energia_kj,1239.28571428571,kj_kcal_inconsistentes,anomalia_revision,"kJ/kcal = 4.96; lo esperado es ~4,18"
+OpenFoodFacts,0072945601345,0072945601345,100% Whole Wheat Bread,energia_kj,1136.53846153846,kj_kcal_inconsistentes,anomalia_revision,"kJ/kcal = 3.67; lo esperado es ~4,18"
+OpenFoodFacts,0073130001322,0073130001322,Whole Grains 100% Whole Wheat Bread,energia_kj,1234.88372093023,kj_kcal_inconsistentes,anomalia_revision,"kJ/kcal = 4.83; lo esperado es ~4,18"
+OpenFoodFacts,0096619194261,0096619194261,Ancient Grains Probiotic Granola,energia_kj,2050.0,kj_kcal_inconsistentes,anomalia_revision,"kJ/kcal = 4.51; lo esperado es ~4,18"
+OpenFoodFacts,0884912004710,0884912004710,grape-nuts cereal,energia_kj,1716.0,kj_kcal_inconsistentes,anomalia_revision,"kJ/kcal = 4.98; lo esperado es ~4,18"
+OpenFoodFacts,0016000170032,0016000170032,Cheerios,energia_kj,1801.28205128205,kj_kcal_inconsistentes,anomalia_revision,"kJ/kcal = 5.02; lo esperado es ~4,18"
+OpenFoodFacts,0058449770206,0058449770206,Heritage Flakes,energia_kj,1808.75,kj_kcal_inconsistentes,anomalia_revision,"kJ/kcal = 4.52; lo esperado es ~4,18"
+OpenFoodFacts,0016000435094,0016000435094,Toasted Whole Grain Oat Cereal,energia_kj,1801.28205128205,kj_kcal_inconsistentes,anomalia_revision,"kJ/kcal = 5.02; lo esperado es ~4,18"
+OpenFoodFacts,0030000010402,0030000010402,Old Fashioned Oats,energia_kj,1717.5,kj_kcal_inconsistentes,anomalia_revision,"kJ/kcal = 4.58; lo esperado es ~4,18"
+OpenFoodFacts,0030000012000,0030000012000,Quick 1-Minute Oats,energia_kj,1717.5,kj_kcal_inconsistentes,anomalia_revision,"kJ/kcal = 4.58; lo esperado es ~4,18"
+OpenFoodFacts,0030000436073,0030000436073,"SIMPLY GRANOLA OATS, HONEY, RAISINS & ALMONDS",energia_kj,1913.23529411765,kj_kcal_inconsistentes,anomalia_revision,"kJ/kcal = 6.09; lo esperado es ~4,18"
+OpenFoodFacts,0030000010204,0030000010204,Old Fashioned 100% Whole Grain Rolled Oats,energia_kj,1717.5,kj_kcal_inconsistentes,anomalia_revision,"kJ/kcal = 4.58; lo esperado es ~4,18"
+OpenFoodFacts,0850017468993,0850017468993,Catalina Crunch Cinnamon Toast Protein Cereal,energia_kj,1977.77777777778,kj_kcal_inconsistentes,anomalia_revision,"kJ/kcal = 4.75; lo esperado es ~4,18"
+OpenFoodFacts,0021908120232,0021908120232,Blueberry Almond Crunch Cereal,energia_kj,2050.0,kj_kcal_inconsistentes,anomalia_revision,"kJ/kcal = 4.61; lo esperado es ~4,18"
+OpenFoodFacts,0884912180599,0884912180599,Shredded Wheat,energia_kj,1072.02,kj_kcal_inconsistentes,anomalia_revision,"kJ/kcal = 5.10; lo esperado es ~4,18"
+OpenFoodFacts,0039978501035,0039978501035,Old Country Style Muesli,energia_kj,602.0,kj_kcal_inconsistentes,anomalia_revision,"kJ/kcal = 1.20; lo esperado es ~4,18"
+OpenFoodFacts,0860479001522,0860479001522,Cinnamon Toast Protein Cereal,energia_kj,1977.77777777778,kj_kcal_inconsistentes,anomalia_revision,"kJ/kcal = 4.75; lo esperado es ~4,18"
+OpenFoodFacts,0856416000710,0856416000710,Vanilla Almond Crisp,energia_kj,2019.23076923077,kj_kcal_inconsistentes,anomalia_revision,"kJ/kcal = 5.05; lo esperado es ~4,18"
+OpenFoodFacts,0016000487727,0016000487727,Cheerios,energia_kj,1801.28205128205,kj_kcal_inconsistentes,anomalia_revision,"kJ/kcal = 5.02; lo esperado es ~4,18"
+OpenFoodFacts,0856088003736,0856088003736,Rise & Shine Mix Strawberry Banana Nut,energia_kj,825.09,kj_kcal_inconsistentes,anomalia_revision,"kJ/kcal = 1.46; lo esperado es ~4,18"
+OpenFoodFacts,0016000169685,0016000169685,Honey Nut Cheerios,energia_kj,1781.08101621622,kj_kcal_inconsistentes,anomalia_revision,"kJ/kcal = 4.71; lo esperado es ~4,18"
+OpenFoodFacts,0018627116011,0018627116011,organic cinnamon harvest,energia_kj,1028.0,kj_kcal_inconsistentes,anomalia_revision,"kJ/kcal = 5.14; lo esperado es ~4,18"
+OpenFoodFacts,0016000122543,0016000122543,Cinnamon Toast Crunch,energia_kj,1870.73170731707,kj_kcal_inconsistentes,anomalia_revision,"kJ/kcal = 4.51; lo esperado es ~4,18"
+OpenFoodFacts,0016000168756,0016000168756,Multi Grain Cheerios,energia_kj,1729.48717948718,kj_kcal_inconsistentes,anomalia_revision,"kJ/kcal = 3.57; lo esperado es ~4,18"
+OpenFoodFacts,0030000011805,0030000011805,Quick 1-Minute Oats,energia_kj,628.0,kj_kcal_inconsistentes,anomalia_revision,"kJ/kcal = 1.67; lo esperado es ~4,18"
+OpenFoodFacts,0041192102394,0041192102394,Frosted Mini Wheats Original,energia_kj,1759.16666666667,kj_kcal_inconsistentes,anomalia_revision,"kJ/kcal = 5.03; lo esperado es ~4,18"
+OpenFoodFacts,0884912126115,0884912126115,"great grains raisins, dates & pecans cereal",energia_kj,1718.51851851852,kj_kcal_inconsistentes,anomalia_revision,"kJ/kcal = 4.64; lo esperado es ~4,18"
+OpenFoodFacts,0016000125063,0016000125063,Honey Nut Cheerios,energia_kj,1781.08108107949,kj_kcal_inconsistentes,anomalia_revision,"kJ/kcal = 4.71; lo esperado es ~4,18"
+OpenFoodFacts,0013130006125,0013130006125,Cream of Wheat Original,nutrientes,,sin_informacion_nutricional,dato_faltante,"No hay grasas, proteínas, azúcares ni energía"
+OpenFoodFacts,0030000572429,0030000572429,"SIMPLY GRANOLA OATS, HONEY & ALMONDS",energia_kj,1953.125,kj_kcal_inconsistentes,anomalia_revision,"kJ/kcal = 4.81; lo esperado es ~4,18"
+OpenFoodFacts,0884912004727,0884912004727,Grapenuts,energia_kj,1716.37931034483,kj_kcal_inconsistentes,anomalia_revision,"kJ/kcal = 4.98; lo esperado es ~4,18"
+OpenFoodFacts,0016000487949,0016000487949,Oven Toasted Rice Cereal,energia_kj,1747.5,kj_kcal_inconsistentes,anomalia_revision,"kJ/kcal = 4.66; lo esperado es ~4,18"
+OpenFoodFacts,0855140002168,0855140002168,BLUEBERRY HEMP ANCIENT GRAIN GRANOLA,energia_kj,1860.0,kj_kcal_inconsistentes,anomalia_revision,"kJ/kcal = 4.96; lo esperado es ~4,18"
+OpenFoodFacts,0884912126016,0884912126016,Crunchy Pecan Cereal,energia_kj,1836.0,kj_kcal_inconsistentes,anomalia_revision,"kJ/kcal = 4.81; lo esperado es ~4,18"
+OpenFoodFacts,0038000198410,0038000198410,All-Bran Original,energia_kj,1451.21951219512,kj_kcal_inconsistentes,anomalia_revision,"kJ/kcal = 4.96; lo esperado es ~4,18"
+OpenFoodFacts,0044000050986,0044000050986,original made with sea salt,energia_kj,1944.64285714286,kj_kcal_inconsistentes,anomalia_revision,"kJ/kcal = 4.54; lo esperado es ~4,18"
+OpenFoodFacts,8697439301925,8697439301925,Dark Chocolate Wafers,ingredientes,,ingredientes_vacios,dato_faltante,El producto no tiene lista de ingredientes
+OpenFoodFacts,8697439301925,8697439301925,Dark Chocolate Wafers,energia_kj,1745.7,kj_kcal_inconsistentes,anomalia_revision,"kJ/kcal = 3.66; lo esperado es ~4,18"
+OpenFoodFacts,0047495112900,0047495112900,Fig Bar Blueberry,energia_kj,1589.47368421053,kj_kcal_inconsistentes,anomalia_revision,"kJ/kcal = 4.53; lo esperado es ~4,18"
+OpenFoodFacts,0857549004248,0857549004248,heavenly hunks RIDICULOUSLY AMAZING ORGANIC OATMEAL DARK CHOCOLATE,energia_kj,519.0,kj_kcal_inconsistentes,anomalia_revision,"kJ/kcal = 1.21; lo esperado es ~4,18"
+OpenFoodFacts,8901063014404,8901063014404,,nombre,,nombre_vacio,dato_faltante,El producto no tiene nombre
+OpenFoodFacts,8901063014404,8901063014404,,ingredientes,,ingredientes_vacios,dato_faltante,El producto no tiene lista de ingredientes
+OpenFoodFacts,0044000045463,0044000045463,GOOD THINS sea salt Corn & Rice Snacks,energia_kj,522.5,kj_kcal_inconsistentes,anomalia_revision,"kJ/kcal = 1.31; lo esperado es ~4,18"
+OpenFoodFacts,8901719125348,8901719125348,8901719125348,ingredientes,,ingredientes_vacios,dato_faltante,El producto no tiene lista de ingredientes
+OpenFoodFacts,0044000051013,0044000051013,rosemary & olive oil,energia_kj,2010.71428571429,kj_kcal_inconsistentes,anomalia_revision,"kJ/kcal = 4.69; lo esperado es ~4,18"
+OpenFoodFacts,0044000051709,0044000051709,Reduced Fat Triscuit Crackers,energia_kj,1901.78571428571,kj_kcal_inconsistentes,anomalia_revision,"kJ/kcal = 4.84; lo esperado es ~4,18"
+OpenFoodFacts,0018627115076,0018627115076,Organic Cinanon Harvest Whole Wheat Biscuits with Sweet Cinnamon,energia_kj,1685.24590163934,kj_kcal_inconsistentes,anomalia_revision,"kJ/kcal = 5.14; lo esperado es ~4,18"
+OpenFoodFacts,0044000051723,0044000051723,thin crisps original,energia_kj,606.5,kj_kcal_inconsistentes,anomalia_revision,"kJ/kcal = 1.40; lo esperado es ~4,18"
+OpenFoodFacts,7614500010617,7614500010617,Dark Chocolate with Honey and Almond Nougat,energia_kcal,14746.6539196941,energia_mayor_900_kcal,error_verificable,Ningún alimento supera 900 kcal por 100 g (grasa pura)
+OpenFoodFacts,7614500010617,7614500010617,Dark Chocolate with Honey and Almond Nougat,energia_kj,2131.5,kj_kcal_inconsistentes,anomalia_revision,"kJ/kcal = 0.14; lo esperado es ~4,18"
+OpenFoodFacts,0040600022651,0040600022651,Lindt Excellence,ingredientes,,ingredientes_vacios,dato_faltante,El producto no tiene lista de ingredientes
+OpenFoodFacts,0857484006611,0857484006611,dark chocolate coconut whips,energia_kj,2193.33333333333,kj_kcal_inconsistentes,anomalia_revision,"kJ/kcal = 4.70; lo esperado es ~4,18"
+OpenFoodFacts,0037466016450,0037466016450,Dark Chocolate,energia_kj,2683.33333333333,kj_kcal_inconsistentes,anomalia_revision,"kJ/kcal = 4.74; lo esperado es ~4,18"
+OpenFoodFacts,03424005,03424005,milk chocolate,codigo_barras,03424005,codigo_digito_control,error_verificable,El dígito de control GS1 no coincide
+OpenFoodFacts,03424005,03424005,milk chocolate,energia_kj,974.0,kj_kcal_inconsistentes,anomalia_revision,"kJ/kcal = 1.99; lo esperado es ~4,18"
+OpenFoodFacts,0747599607219,0747599607219,INTENSE DARK 72% CACAO DARK CHOCOLATE,energia_kj,2608.0,kj_kcal_inconsistentes,anomalia_revision,"kJ/kcal = 4.97; lo esperado es ~4,18"
+OpenFoodFacts,18111286,18111286,18111286,ingredientes,,ingredientes_vacios,dato_faltante,El producto no tiene lista de ingredientes
+OpenFoodFacts,18111286,18111286,18111286,nutrientes,,sin_informacion_nutricional,dato_faltante,"No hay grasas, proteínas, azúcares ni energía"
+OpenFoodFacts,0009542425999,0009542425999,100% Cocoa Unsweetened Chocolate,energia_kj,2664.0,kj_kcal_inconsistentes,anomalia_revision,"kJ/kcal = 4.76; lo esperado es ~4,18"
+OpenFoodFacts,0850180006077,0850180006077,Cashew Butter Nut Butter Filled Dark Chocolate,energia_kj,786.0,kj_kcal_inconsistentes,anomalia_revision,"kJ/kcal = 1.31; lo esperado es ~4,18"
+OpenFoodFacts,0819597010213,0819597010213,100% Real Chocolate Morsels,energia_kj,2606.66666666667,kj_kcal_inconsistentes,anomalia_revision,"kJ/kcal = 5.59; lo esperado es ~4,18"
+OpenFoodFacts,0096619376056,0096619376056,Milk Chocolate Almonds,energia_kj,2440.0,kj_kcal_inconsistentes,anomalia_revision,"kJ/kcal = 4.58; lo esperado es ~4,18"
+OpenFoodFacts,7622202328770,7622202328770,,nombre,,nombre_vacio,dato_faltante,El producto no tiene nombre
+OpenFoodFacts,7622202328770,7622202328770,,ingredientes,,ingredientes_vacios,dato_faltante,El producto no tiene lista de ingredientes
+OpenFoodFacts,7622202328770,7622202328770,,nutrientes,,sin_informacion_nutricional,dato_faltante,"No hay grasas, proteínas, azúcares ni energía"
+OpenFoodFacts,0747599612749,0747599612749,60% Cacao Bittersweet Chocolate Chips,energia_kj,2496.66666666667,kj_kcal_inconsistentes,anomalia_revision,"kJ/kcal = 4.68; lo esperado es ~4,18"
+OpenFoodFacts,0747599607257,0747599607257,Intense Dark 86% Cacao Dark Chocolate,energia_kj,795.0,kj_kcal_inconsistentes,anomalia_revision,"kJ/kcal = 1.42; lo esperado es ~4,18"
+OpenFoodFacts,7622202328800,7622202328800,,nombre,,nombre_vacio,dato_faltante,El producto no tiene nombre
+OpenFoodFacts,7622202328800,7622202328800,,nutrientes,,sin_informacion_nutricional,dato_faltante,"No hay grasas, proteínas, azúcares ni energía"
+OpenFoodFacts,0068437389716,0068437389716,Açai & Blueberry Flavors Dark Chocolate,energia_kj,584.0,kj_kcal_inconsistentes,anomalia_revision,"kJ/kcal = 1.35; lo esperado es ~4,18"
+OpenFoodFacts,0677210092127,0677210092127,Dark Chocolate Keto Clusters,energia_kj,2482.14285714286,kj_kcal_inconsistentes,anomalia_revision,"kJ/kcal = 4.63; lo esperado es ~4,18"
+OpenFoodFacts,0810070170301,0810070170301,Chocolate Quinoa Crisps,energia_kj,2125.0,kj_kcal_inconsistentes,anomalia_revision,"kJ/kcal = 4.96; lo esperado es ~4,18"
+OpenFoodFacts,0855571005158,0855571005158,dark chocolate peanut butter cups,energia_kj,2440.0,kj_kcal_inconsistentes,anomalia_revision,"kJ/kcal = 4.58; lo esperado es ~4,18"
+OpenFoodFacts,7622202324475,7622202324475,,nombre,,nombre_vacio,dato_faltante,El producto no tiene nombre
+OpenFoodFacts,7622202324475,7622202324475,,nutrientes,,sin_informacion_nutricional,dato_faltante,"No hay grasas, proteínas, azúcares ni energía"
+OpenFoodFacts,50201600,50201600,Creme-Egg Single,nutrientes,,sin_informacion_nutricional,dato_faltante,"No hay grasas, proteínas, azúcares ni energía"
+OpenFoodFacts,8906010502119,8906010502119,Chataka pataka,energia_kj,55.0,kj_kcal_inconsistentes,anomalia_revision,"kJ/kcal = 0.10; lo esperado es ~4,18"
+OpenFoodFacts,3245550078704,3245550078704,Snack poppé saveur paprika,energia_kj,1713.4,kj_kcal_inconsistentes,anomalia_revision,"kJ/kcal = 4.76; lo esperado es ~4,18"
+OpenFoodFacts,0851769007003,0851769007003,Grain Free Tortilla Chips,energia_kj,2285.71428571429,kj_kcal_inconsistentes,anomalia_revision,"kJ/kcal = 4.92; lo esperado es ~4,18"
+OpenFoodFacts,0810091780947,0810091780947,Tortilla Chips,energia_kj,2103.57142857143,kj_kcal_inconsistentes,anomalia_revision,"kJ/kcal = 4.53; lo esperado es ~4,18"
+OpenFoodFacts,0071146008274,0071146008274,Harvest Snaps Lightly Salted Crispy Baked Veggie Snacks,energia_kj,574.0,kj_kcal_inconsistentes,anomalia_revision,"kJ/kcal = 1.24; lo esperado es ~4,18"
+OpenFoodFacts,0810607020710,0810607020710,Sweet & Salty Kettle Corn,energia_kj,2138.46153846154,kj_kcal_inconsistentes,anomalia_revision,"kJ/kcal = 4.61; lo esperado es ~4,18"
+OpenFoodFacts,0829515300579,0829515300579,Veggie Straws Sea Salt,energia_kj,556.5,kj_kcal_inconsistentes,anomalia_revision,"kJ/kcal = 1.20; lo esperado es ~4,18"
+OpenFoodFacts,0815099020446,0815099020446,Organic Sea Salt & Lime Tortilla Chips,azucares,,informacion_nutricional_incompleta,dato_faltante,Faltan: azucares
+OpenFoodFacts,0815099021726,0815099021726,Organic Sea Salt Multigrain Tortilla Chips,energia_kj,2282.65714285714,kj_kcal_inconsistentes,anomalia_revision,"kJ/kcal = 4.57; lo esperado es ~4,18"
+OpenFoodFacts,0853496008124,0853496008124,Shiitake Mushroom Crisps,energia_kj,2240.0,kj_kcal_inconsistentes,anomalia_revision,"kJ/kcal = 5.33; lo esperado es ~4,18"
+OpenFoodFacts,0810607020703,0810607020703,POP CORNERS Sea Salt,energia_kj,500.5,kj_kcal_inconsistentes,anomalia_revision,"kJ/kcal = 1.17; lo esperado es ~4,18"
+OpenFoodFacts,0853986008078,0853986008078,Sea Salt Potato Chips,energia_kj,590.0,kj_kcal_inconsistentes,anomalia_revision,"kJ/kcal = 1.18; lo esperado es ~4,18"
+OpenFoodFacts,0028400517843,0028400517843,ORIGINAL RESTAURANT STYLE,energia_kj,2257.12,kj_kcal_inconsistentes,anomalia_revision,"kJ/kcal = 4.51; lo esperado es ~4,18"
+OpenFoodFacts,0851769007997,0851769007997,Grain Free Cinnamon Chips Churro Strips,energia_kj,2289.28571428571,kj_kcal_inconsistentes,anomalia_revision,"kJ/kcal = 4.93; lo esperado es ~4,18"
+OpenFoodFacts,0021000658831,0021000658831,mac & cheese,nutrientes,,sin_informacion_nutricional,dato_faltante,"No hay grasas, proteínas, azúcares ni energía"
+OpenFoodFacts,0031146150601,0031146150601,SHIN RAMYUN,energia_kj,1094.0,kj_kcal_inconsistentes,anomalia_revision,"kJ/kcal = 2.57; lo esperado es ~4,18"
+OpenFoodFacts,0089686170726,0089686170726,Mi goreng Fried Noodles,nutrientes,,sin_informacion_nutricional,dato_faltante,"No hay grasas, proteínas, azúcares ni energía"
+OpenFoodFacts,8901058017670,8901058017670,Maggi 280g,ingredientes,,ingredientes_vacios,dato_faltante,El producto no tiene lista de ingredientes
+OpenFoodFacts,8801073140578,8801073140578,,nombre,,nombre_vacio,dato_faltante,El producto no tiene nombre
+OpenFoodFacts,0076808005851,0076808005851,Whole Grain Penne,energia_kj,910.5,kj_kcal_inconsistentes,anomalia_revision,"kJ/kcal = 2.83; lo esperado es ~4,18"
+OpenFoodFacts,0076808533583,0076808533583,PROTEIN+ ROTINI,energia_kj,1599.0,kj_kcal_inconsistentes,anomalia_revision,"kJ/kcal = 4.70; lo esperado es ~4,18"
+OpenFoodFacts,0857183005014,0857183005014,Protein Made From Chickpeas,energia_kj,1664.28571428571,kj_kcal_inconsistentes,anomalia_revision,"kJ/kcal = 4.91; lo esperado es ~4,18"
+OpenFoodFacts,8850100002488,8850100002488,Instant Noodles Casserole Beef Flavour,energia_kj,402.1,kj_kcal_inconsistentes,anomalia_revision,"kJ/kcal = 4.62; lo esperado es ~4,18"
+OpenFoodFacts,0076808533576,0076808533576,PROTEIN+ SPAGHETTI,energia_kj,1599.0,kj_kcal_inconsistentes,anomalia_revision,"kJ/kcal = 4.71; lo esperado es ~4,18"
+OpenFoodFacts,0857183005007,0857183005007,Banza Penne Made From Chickpeas,energia_kj,1664.28571428571,kj_kcal_inconsistentes,anomalia_revision,"kJ/kcal = 4.91; lo esperado es ~4,18"
+OpenFoodFacts,0021511516873,0021511516873,Penne Ziti Rigati,energia_kj,886.2248,kj_kcal_inconsistentes,anomalia_revision,"kJ/kcal = 2.36; lo esperado es ~4,18"
+OpenFoodFacts,0857183005670,0857183005670,Rotini Made from Chickpeas,energia_kj,1635.71428571429,kj_kcal_inconsistentes,anomalia_revision,"kJ/kcal = 4.82; lo esperado es ~4,18"
+OpenFoodFacts,8901058008050,8901058008050,Maggi,energia_kj,1310.8,kj_kcal_inconsistentes,anomalia_revision,"kJ/kcal = 3.41; lo esperado es ~4,18"
+OpenFoodFacts,0857183005380,0857183005380,Banza Rigatoni Made from Chickpeas,energia_kj,1664.28571428571,kj_kcal_inconsistentes,anomalia_revision,"kJ/kcal = 4.91; lo esperado es ~4,18"
+OpenFoodFacts,0064144043064,0064144043064,Mini Ravioli Beef Ravioli in Tomato & Meat Sauce,energia_kcal,75.2941176470588,energia_baja_vs_macros,anomalia_revision,"Energía declarada 75.2941 kcal; solo grasas, proteínas y azúcares ya suman 128 kcal"
+OpenFoodFacts,0064144043064,0064144043064,Mini Ravioli Beef Ravioli in Tomato & Meat Sauce,energia_kj,1349.0,kj_kcal_inconsistentes,anomalia_revision,"kJ/kcal = 17.92; lo esperado es ~4,18"
+OpenFoodFacts,0054800423347,0054800423347,Ready Rice Whole Grain Brown,energia_kj,1556.0,kj_kcal_inconsistentes,anomalia_revision,"kJ/kcal = 9.72; lo esperado es ~4,18"
+OpenFoodFacts,0017400118150,0017400118150,WHITE RICE,energia_kj,601.8,kj_kcal_inconsistentes,anomalia_revision,"kJ/kcal = 1.63; lo esperado es ~4,18"
+OpenFoodFacts,0054800423323,0054800423323,Ready Rice Spanish Style,energia_kj,1535.0,kj_kcal_inconsistentes,anomalia_revision,"kJ/kcal = 18.27; lo esperado es ~4,18"
+OpenFoodFacts,0073416004306,0073416004306,wild rice,energia_kj,1608.88888888889,kj_kcal_inconsistentes,anomalia_revision,"kJ/kcal = 4.52; lo esperado es ~4,18"
+OpenFoodFacts,0072251001051,0072251001051,Rice Pilaf Mix Original,energia_kcal,4444.44444444444,energia_mayor_900_kcal,error_verificable,Ningún alimento supera 900 kcal por 100 g (grasa pura)
+OpenFoodFacts,0072251001051,0072251001051,Rice Pilaf Mix Original,energia_kj,973.5,kj_kcal_inconsistentes,anomalia_revision,"kJ/kcal = 0.22; lo esperado es ~4,18"
+OpenFoodFacts,0072251001051,0072251001051,Rice Pilaf Mix Original,azucares,,informacion_nutricional_incompleta,dato_faltante,Faltan: azucares
+OpenFoodFacts,0074401760412,0074401760412,Royal Blend Rice Blend,energia_kj,1267.77777777778,kj_kcal_inconsistentes,anomalia_revision,"kJ/kcal = 5.16; lo esperado es ~4,18"
+OpenFoodFacts,0074401760412,0074401760412,Royal Blend Rice Blend,azucares,,informacion_nutricional_incompleta,dato_faltante,Faltan: azucares
+OpenFoodFacts,0807176714027,0807176714027,COOKED STICKY WHITE RICE,energia_kj,3.10968564936818e-12,kj_kcal_inconsistentes,anomalia_revision,"kJ/kcal = 0.00; lo esperado es ~4,18"
+OpenFoodFacts,0807176714027,0807176714027,COOKED STICKY WHITE RICE,azucares,,informacion_nutricional_incompleta,dato_faltante,Faltan: azucares
+OpenFoodFacts,8410184042895,8410184042895,arroz redondo,nutrientes,,sin_informacion_nutricional,dato_faltante,"No hay grasas, proteínas, azúcares ni energía"
+OpenFoodFacts,0074401910411,0074401910411,Arborio Rice,azucares,,informacion_nutricional_incompleta,dato_faltante,Faltan: azucares
+OpenFoodFacts,0054800423644,0054800423644,Long Grain & Wild Rice Original Recipe,energia_kj,1478.0701754386,kj_kcal_inconsistentes,anomalia_revision,"kJ/kcal = 10.35; lo esperado es ~4,18"
+OpenFoodFacts,00711098,00711098,Kitchari,energia_kj,410.8,kj_kcal_inconsistentes,anomalia_revision,"kJ/kcal = 5.71; lo esperado es ~4,18"
+OpenFoodFacts,7801420210139,7801420210139,Arroz Grado 2 Grano Largo Bolsa,ingredientes,,ingredientes_vacios,dato_faltante,El producto no tiene lista de ingredientes
+OpenFoodFacts,0058449770084,0058449770084,Millet Rice,energia_kj,1800.01,kj_kcal_inconsistentes,anomalia_revision,"kJ/kcal = 4.50; lo esperado es ~4,18"
+OpenFoodFacts,0054800423446,0054800423446,Ready Rice Cilantro Lime Flavored,energia_kj,373.41,kj_kcal_inconsistentes,anomalia_revision,"kJ/kcal = 2.24; lo esperado es ~4,18"
+OpenFoodFacts,00635738,00635738,Jasmine Rice,energia_kj,604.225352112676,kj_kcal_inconsistentes,anomalia_revision,"kJ/kcal = 4.77; lo esperado es ~4,18"
+OpenFoodFacts,0017400118051,0017400118051,White Rice,azucares,,informacion_nutricional_incompleta,dato_faltante,Faltan: azucares
+OpenFoodFacts,0017400109325,0017400109325,Extra Long Enriched Rice,energia_kj,671.0,kj_kcal_inconsistentes,anomalia_revision,"kJ/kcal = 6.63; lo esperado es ~4,18"
+OpenFoodFacts,0078742053004,0078742053004,Jasmine Rice Thai Hom Mali,energia_kj,1435.55555555556,kj_kcal_inconsistentes,anomalia_revision,"kJ/kcal = 3.59; lo esperado es ~4,18"
+OpenFoodFacts,00962827,00962827,Rice Medley,energia_kj,636.267605633803,kj_kcal_inconsistentes,anomalia_revision,"kJ/kcal = 4.52; lo esperado es ~4,18"
+OpenFoodFacts,0195893170920,0195893170920,organic CILANTRO & LIME RICE,energia_kj,903.225806451613,kj_kcal_inconsistentes,anomalia_revision,"kJ/kcal = 4.87; lo esperado es ~4,18"
+OpenFoodFacts,4061464683426,4061464683426,Instant Pre-Cooked Fragrant Jasmine Rice,azucares,,informacion_nutricional_incompleta,dato_faltante,Faltan: azucares
+OpenFoodFacts,0051000012517,0051000012517,Chicken Noodle,energia_kj,186.805683333333,kj_kcal_inconsistentes,anomalia_revision,"kJ/kcal = 3.74; lo esperado es ~4,18"
+OpenFoodFacts,0051000012517,0051000012517,Chicken Noodle,azucares,,informacion_nutricional_incompleta,dato_faltante,Faltan: azucares
+OpenFoodFacts,0042272005826,0042272005826,Lentil Vegetable Soup,energia_kj,293.72,kj_kcal_inconsistentes,anomalia_revision,"kJ/kcal = 4.64; lo esperado es ~4,18"
+OpenFoodFacts,0041196010121,0041196010121,MINESTRONE,energia_kj,233.43,kj_kcal_inconsistentes,anomalia_revision,"kJ/kcal = 5.09; lo esperado es ~4,18"
+OpenFoodFacts,0051000010315,0051000010315,,nombre,,nombre_vacio,dato_faltante,El producto no tiene nombre
+OpenFoodFacts,0051000121141,0051000121141,Chicken Broth,energia_kj,14.28,kj_kcal_inconsistentes,anomalia_revision,"kJ/kcal = 1.43; lo esperado es ~4,18"
+OpenFoodFacts,0051000132796,0051000132796,CHICKEN BROTH,energia_kj,16.2916666666667,kj_kcal_inconsistentes,anomalia_revision,"kJ/kcal = 2.61; lo esperado es ~4,18"
+OpenFoodFacts,8901595971244,8901595971244,Ching's Hot and sour,ingredientes,,ingredientes_vacios,dato_faltante,El producto no tiene lista de ingredientes
+OpenFoodFacts,0851702007022,0851702007022,Classic Chicken Bone Broth,energia_kj,76.5135699373695,kj_kcal_inconsistentes,anomalia_revision,"kJ/kcal = 4.58; lo esperado es ~4,18"
+OpenFoodFacts,0041196914016,0041196914016,CHICKEN & HOMESTYLE NOODLES,energia_kcal,42.7509293680297,energia_baja_vs_macros,anomalia_revision,"Energía declarada 42.7509 kcal; solo grasas, proteínas y azúcares ya suman 117 kcal"
+OpenFoodFacts,0041196914016,0041196914016,CHICKEN & HOMESTYLE NOODLES,energia_kj,983.0,kj_kcal_inconsistentes,anomalia_revision,"kJ/kcal = 22.99; lo esperado es ~4,18"
+OpenFoodFacts,0041196133011,0041196133011,Southwest-Style Black Bean,energia_kj,328.571428571429,kj_kcal_inconsistentes,anomalia_revision,"kJ/kcal = 5.75; lo esperado es ~4,18"
+OpenFoodFacts,0098308002802,0098308002802,Organic roasted chicken base,energia_kj,850.0,kj_kcal_inconsistentes,anomalia_revision,"kJ/kcal = 3.40; lo esperado es ~4,18"
+OpenFoodFacts,04136202,04136202,Onion Recipe Soup & Dip Mix,codigo_barras,04136202,codigo_digito_control,error_verificable,El dígito de control GS1 no coincide
+OpenFoodFacts,04136202,04136202,Onion Recipe Soup & Dip Mix,energia_kj,1028.57142857143,kj_kcal_inconsistentes,anomalia_revision,"kJ/kcal = 3.60; lo esperado es ~4,18"
+OpenFoodFacts,8801073211506,8801073211506,Samyang carbonara buldak hot chicken flavor ramen,energia_kj,1732.0,kj_kcal_inconsistentes,anomalia_revision,"kJ/kcal = 3.87; lo esperado es ~4,18"
+OpenFoodFacts,01800074,01800074,CARROT & HONEY ROAST PARSNIP SOUP,energia_kj,185.5,kj_kcal_inconsistentes,anomalia_revision,"kJ/kcal = 4.52; lo esperado es ~4,18"
+OpenFoodFacts,0051000024312,0051000024312,Swanson broth chicken,energia_kj,9.57746478873239,kj_kcal_inconsistentes,anomalia_revision,"kJ/kcal = 1.70; lo esperado es ~4,18"
+OpenFoodFacts,0041196010138,0041196010138,Tomato Basil,energia_kj,189.344262295082,kj_kcal_inconsistentes,anomalia_revision,"kJ/kcal = 3.85; lo esperado es ~4,18"
+OpenFoodFacts,0747479400060,0747479400060,SLOW SIMMERED SOUP CHICKEN NOODLE,energia_kj,214.757709251101,kj_kcal_inconsistentes,anomalia_revision,"kJ/kcal = 7.50; lo esperado es ~4,18"
+OpenFoodFacts,0850010613413,0850010613413,Kettle & Fire Chicken Broth,energia_kj,6.93877551020408,kj_kcal_inconsistentes,anomalia_revision,"kJ/kcal = 3.40; lo esperado es ~4,18"
+OpenFoodFacts,00712996,00712996,Organic Vegetarian Chili with red beans & onion,energia_kj,266.112,kj_kcal_inconsistentes,anomalia_revision,"kJ/kcal = 4.61; lo esperado es ~4,18"
+OpenFoodFacts,00723060,00723060,Organic Lentil Vegetable Soup,energia_kj,230.705882352941,kj_kcal_inconsistentes,anomalia_revision,"kJ/kcal = 4.67; lo esperado es ~4,18"
+OpenFoodFacts,0052603054256,0052603054256,Organic Free Range Chicken Broth,energia_kj,9.91666666666667,kj_kcal_inconsistentes,anomalia_revision,"kJ/kcal = 2.38; lo esperado es ~4,18"
+OpenFoodFacts,00578790,00578790,Organic Tomato & Roasted Red Pepper Soup,energia_kj,228.962,kj_kcal_inconsistentes,anomalia_revision,"kJ/kcal = 4.58; lo esperado es ~4,18"
+OpenFoodFacts,6111184004730,6111184004730,Ketchup star,energia_kj,418.0,kj_kcal_inconsistentes,anomalia_revision,"kJ/kcal = 3.87; lo esperado es ~4,18"
+OpenFoodFacts,01364008,01364008,Tomato Ketchup,codigo_barras,01364008,codigo_digito_control,error_verificable,El dígito de control GS1 no coincide
+OpenFoodFacts,0013000004640,0013000004640,Tomato Ketchup Simply,energia_kj,400.0,kj_kcal_inconsistentes,anomalia_revision,"kJ/kcal = 3.40; lo esperado es ~4,18"
+OpenFoodFacts,01312403,01312403,Tomato Ketchup,codigo_barras,01312403,codigo_digito_control,error_verificable,El dígito de control GS1 no coincide
+OpenFoodFacts,0013000052528,0013000052528,Tomato Ketchup,energia_kj,400.0,kj_kcal_inconsistentes,anomalia_revision,"kJ/kcal = 3.40; lo esperado es ~4,18"
+OpenFoodFacts,01346604,01346604,Tomato Ketchup,codigo_barras,01346604,codigo_digito_control,error_verificable,El dígito de control GS1 no coincide
+OpenFoodFacts,0840224600194,0840224600194,Organic Ketchup Unsweetened,energia_kj,212.5,kj_kcal_inconsistentes,anomalia_revision,"kJ/kcal = 3.40; lo esperado es ~4,18"
+OpenFoodFacts,0013000011105,0013000011105,Tomato Ketchup Zero Sugar Added,energia_kj,106.25,kj_kcal_inconsistentes,anomalia_revision,"kJ/kcal = 1.70; lo esperado es ~4,18"
+OpenFoodFacts,01389900,01389900,Tomato Ketchup,codigo_barras,01389900,codigo_digito_control,error_verificable,El dígito de control GS1 no coincide
+OpenFoodFacts,0013000014458,0013000014458,Heinz ketchup,energia_kj,400.0,kj_kcal_inconsistentes,anomalia_revision,"kJ/kcal = 3.40; lo esperado es ~4,18"
+OpenFoodFacts,0028400055970,0028400055970,Chunky Salsa Mild,energia_kj,127.272727272727,kj_kcal_inconsistentes,anomalia_revision,"kJ/kcal = 3.82; lo esperado es ~4,18"
+OpenFoodFacts,0013000007993,0013000007993,Tomato Ketchup NO SUGAR ADDED,energia_kj,17.0,kj_kcal_inconsistentes,anomalia_revision,"kJ/kcal = 0.27; lo esperado es ~4,18"
+OpenFoodFacts,0041129395905,0041129395905,Pasta Sauce,energia_kj,232.8,kj_kcal_inconsistentes,anomalia_revision,"kJ/kcal = 4.85; lo esperado es ~4,18"
+OpenFoodFacts,4099100195767,4099100195767,Tomato & Basil Pasta Sauce,energia_kj,179.567787610619,kj_kcal_inconsistentes,anomalia_revision,"kJ/kcal = 4.51; lo esperado es ~4,18"
+OpenFoodFacts,0855232007125,0855232007125,Ketchup Organic & Unsweetened,energia_kj,212.5,kj_kcal_inconsistentes,anomalia_revision,"kJ/kcal = 3.40; lo esperado es ~4,18"
+OpenFoodFacts,0041129077122,0041129077122,Tomato & Basil Pasta Sauce,energia_kj,177.2,kj_kcal_inconsistentes,anomalia_revision,"kJ/kcal = 4.92; lo esperado es ~4,18"
+OpenFoodFacts,01373501,01373501,TOMATO KETCHUP,codigo_barras,01373501,codigo_digito_control,error_verificable,El dígito de control GS1 no coincide
+OpenFoodFacts,0056069513722,0056069513722,Sauce tomate basilico,ingredientes,,ingredientes_vacios,dato_faltante,El producto no tiene lista de ingredientes
+OpenFoodFacts,0013000626057,0013000626057,"Tomato ketchup, tomato",energia_kj,902.2,kj_kcal_inconsistentes,anomalia_revision,"kJ/kcal = 4.93; lo esperado es ~4,18"
+OpenFoodFacts,00450294,00450294,Tomato Basil Marinara Sauce,energia_kj,330.4,kj_kcal_inconsistentes,anomalia_revision,"kJ/kcal = 4.59; lo esperado es ~4,18"
+OpenFoodFacts,0096619937301,0096619937301,Organic Tomato Sauce,energia_kj,201.59,kj_kcal_inconsistentes,anomalia_revision,"kJ/kcal = 5.08; lo esperado es ~4,18"
+OpenFoodFacts,0027000390054,0027000390054,Original Tomato Sauce,energia_kj,150.0,kj_kcal_inconsistentes,anomalia_revision,"kJ/kcal = 4.65; lo esperado es ~4,18"
+OpenFoodFacts,00452267,00452267,Roasted Garlic Marinara Sauce,energia_kj,330.4,kj_kcal_inconsistentes,anomalia_revision,"kJ/kcal = 4.59; lo esperado es ~4,18"
+OpenFoodFacts,0096619451012,0096619451012,MARINARA SAUCE,energia_kcal,5.6,energia_baja_vs_macros,anomalia_revision,"Energía declarada 5.6 kcal; solo grasas, proteínas y azúcares ya suman 47 kcal"
+OpenFoodFacts,0096619451012,0096619451012,MARINARA SAUCE,energia_kj,234.4,kj_kcal_inconsistentes,anomalia_revision,"kJ/kcal = 41.86; lo esperado es ~4,18"
+OpenFoodFacts,0028400089364,0028400089364,Restaurant Style Salsa Medium,energia_kj,109.677419354839,kj_kcal_inconsistentes,anomalia_revision,"kJ/kcal = 2.19; lo esperado es ~4,18"
+OpenFoodFacts,0036200430682,0036200430682,Traditional Marinara,energia_kj,263.6,kj_kcal_inconsistentes,anomalia_revision,"kJ/kcal = 1.21; lo esperado es ~4,18"
+OpenFoodFacts,0051000012920,0051000012920,Original 100% Vegetable Juice,energia_kj,87.0588235294118,kj_kcal_inconsistentes,anomalia_revision,"kJ/kcal = 1.45; lo esperado es ~4,18"
+OpenFoodFacts,0082592660152,0082592660152,Mighty Mango Machine,energia_kj,267.555555555556,kj_kcal_inconsistentes,anomalia_revision,"kJ/kcal = 4.63; lo esperado es ~4,18"
+OpenFoodFacts,0016229901172,0016229901172,,nombre,,nombre_vacio,dato_faltante,El producto no tiene nombre
+OpenFoodFacts,0096619596447,0096619596447,Cranberry Juice Blend,energia_kj,205.4161,kj_kcal_inconsistentes,anomalia_revision,"kJ/kcal = 4.93; lo esperado es ~4,18"
+OpenFoodFacts,0082592194152,0082592194152,Strawberry Banana Machine,energia_kj,1153.0,kj_kcal_inconsistentes,anomalia_revision,"kJ/kcal = 20.59; lo esperado es ~4,18"
+OpenFoodFacts,1210002000956,1210002000956,Sensation fruitée pêche framboise - Tropicana,ingredientes,,ingredientes_vacios,dato_faltante,El producto no tiene lista de ingredientes
+OpenFoodFacts,02502409,02502409,100% ORANGE JUICE,codigo_barras,02502409,codigo_digito_control,error_verificable,El dígito de control GS1 no coincide
+OpenFoodFacts,0014800001846,0014800001846,APPLE SAUCE APPLE,energia_kj,200.0,kj_kcal_inconsistentes,anomalia_revision,"kJ/kcal = 4.92; lo esperado es ~4,18"
+OpenFoodFacts,4058172627842,4058172627842,Zitronen saft,energia_kj,82.0,kj_kcal_inconsistentes,anomalia_revision,"kJ/kcal = 2.73; lo esperado es ~4,18"
+OpenFoodFacts,0031200020857,0031200020857,Pure cranberry juice,energia_kj,127.5,kj_kcal_inconsistentes,anomalia_revision,"kJ/kcal = 5.10; lo esperado es ~4,18"
+OpenFoodFacts,5052910759160,5052910759160,Apple And Mango Juice,ingredientes,,ingredientes_vacios,dato_faltante,El producto no tiene lista de ingredientes
+OpenFoodFacts,6281007070720,6281007070720,Apple juice,energia_kcal,46.0,energia_baja_vs_macros,anomalia_revision,"Energía declarada 46 kcal; solo grasas, proteínas y azúcares ya suman 88 kcal"
+OpenFoodFacts,0014800582284,0014800582284,100% Lemon Juice,azucares,,informacion_nutricional_incompleta,dato_faltante,Faltan: azucares
+OpenFoodFacts,5449000036872,5449000036872,Hawai Tropical,energia_kj,202.0,kj_kcal_inconsistentes,anomalia_revision,"kJ/kcal = 4.93; lo esperado es ~4,18"
+OpenFoodFacts,90162602,90162602,Red Bull Energy Drink,energia_kj,194.0,kj_kcal_inconsistentes,anomalia_revision,"kJ/kcal = 0.42; lo esperado es ~4,18"
+OpenFoodFacts,04963406,04963406,Coke Original Taste,codigo_barras,04963406,codigo_digito_control,error_verificable,El dígito de control GS1 no coincide
+OpenFoodFacts,04963406,04963406,Coke Original Taste,energia_kj,186.760563380282,kj_kcal_inconsistentes,anomalia_revision,"kJ/kcal = 4.74; lo esperado es ~4,18"
+OpenFoodFacts,5449000046413,5449000046413,Schweppes,energia_kj,2.0,kj_kcal_inconsistentes,anomalia_revision,"kJ/kcal = 0.10; lo esperado es ~4,18"
+OpenFoodFacts,04965802,04965802,Diet Coke,codigo_barras,04965802,codigo_digito_control,error_verificable,El dígito de control GS1 no coincide
+OpenFoodFacts,04965802,04965802,Diet Coke,azucares,,informacion_nutricional_incompleta,dato_faltante,Faltan: azucares
+OpenFoodFacts,0070847012474,0070847012474,Zero Ultra,energia_kj,14.3709740138976,kj_kcal_inconsistentes,anomalia_revision,"kJ/kcal = 7.19; lo esperado es ~4,18"
+OpenFoodFacts,8902080003075,8902080003075,nimbooz,ingredientes,,ingredientes_vacios,dato_faltante,El producto no tiene lista de ingredientes
+OpenFoodFacts,07831504,07831504,Dr Pepper,codigo_barras,07831504,codigo_digito_control,error_verificable,El dígito de control GS1 no coincide
+OpenFoodFacts,04913207,04913207,Soda Lemon-lime,energia_kj,181.971830985916,kj_kcal_inconsistentes,anomalia_revision,"kJ/kcal = 4.61; lo esperado es ~4,18"
+OpenFoodFacts,04904403,04904403,Coke 20z,energia_kj,195.0,kj_kcal_inconsistentes,anomalia_revision,"kJ/kcal = 4.74; lo esperado es ~4,18"
+OpenFoodFacts,01208500,01208500,Mountain Dew,codigo_barras,01208500,codigo_digito_control,error_verificable,El dígito de control GS1 no coincide
+OpenFoodFacts,01208500,01208500,Mountain Dew,energia_kj,220.281690140845,kj_kcal_inconsistentes,anomalia_revision,"kJ/kcal = 4.60; lo esperado es ~4,18"
+OpenFoodFacts,4897036692455,4897036692455,Monster Energy Ultra,energia_kj,23.3142857142857,kj_kcal_inconsistentes,anomalia_revision,"kJ/kcal = 9.07; lo esperado es ~4,18"
+OpenFoodFacts,8901764312601,8901764312601,,nombre,,nombre_vacio,dato_faltante,El producto no tiene nombre
+OpenFoodFacts,8901764312601,8901764312601,,nutrientes,,sin_informacion_nutricional,dato_faltante,"No hay grasas, proteínas, azúcares ni energía"
+OpenFoodFacts,01201303,01201303,Pepsi,codigo_barras,01201303,codigo_digito_control,error_verificable,El dígito de control GS1 no coincide
+OpenFoodFacts,01212901,01212901,Pepsi,codigo_barras,01212901,codigo_digito_control,error_verificable,El dígito de control GS1 no coincide
+OpenFoodFacts,01212901,01212901,Pepsi,energia_kj,198.477157360406,kj_kcal_inconsistentes,anomalia_revision,"kJ/kcal = 4.69; lo esperado es ~4,18"
+OpenFoodFacts,07811403,07811403,Ginger Ale,codigo_barras,07811403,codigo_digito_control,error_verificable,El dígito de control GS1 no coincide
+OpenFoodFacts,0850027702896,0850027702896,Cream Soda,energia_kj,85.3521126760563,kj_kcal_inconsistentes,anomalia_revision,"kJ/kcal = 7.58; lo esperado es ~4,18"
+OpenFoodFacts,0078000082401,0078000082401,Dr Pepper,energia_kj,66.497461928934,kj_kcal_inconsistentes,anomalia_revision,"kJ/kcal = 1.64; lo esperado es ~4,18"
+OpenFoodFacts,04904500,04904500,Diet Coke,codigo_barras,04904500,codigo_digito_control,error_verificable,El dígito de control GS1 no coincide
+OpenFoodFacts,3948764012600,3948764012600,Coca cola 400,ingredientes,,ingredientes_vacios,dato_faltante,El producto no tiene lista de ingredientes
+OpenFoodFacts,3948764012600,3948764012600,Coca cola 400,nutrientes,,sin_informacion_nutricional,dato_faltante,"No hay grasas, proteínas, azúcares ni energía"
+OpenFoodFacts,0049000061017,0049000061017,Coca-Cola Original Taste,energia_kj,191.441441441441,kj_kcal_inconsistentes,anomalia_revision,"kJ/kcal = 4.72; lo esperado es ~4,18"
+OpenFoodFacts,6111243860123,6111243860123,Ice lemonade,"azucares, energia",,informacion_nutricional_incompleta,dato_faltante,"Faltan: azucares, energia"
+OpenFoodFacts,0724190812877,0724190812877,Prebiotic Soda Drink,energia_kcal,3000.0,energia_mayor_900_kcal,error_verificable,Ningún alimento supera 900 kcal por 100 g (grasa pura)
+OpenFoodFacts,0724190812877,0724190812877,Prebiotic Soda Drink,energia_kj,177.0,kj_kcal_inconsistentes,anomalia_revision,"kJ/kcal = 0.06; lo esperado es ~4,18"
+OpenFoodFacts,01280504,01280504,Diet Pepsi,codigo_barras,01280504,codigo_digito_control,error_verificable,El dígito de control GS1 no coincide
+OpenFoodFacts,0012000002304,0012000002304,Pepsi Cola,energia_kj,193.611111111111,kj_kcal_inconsistentes,anomalia_revision,"kJ/kcal = 4.65; lo esperado es ~4,18"
+OpenFoodFacts,0611269101713,0611269101713,Red Bull Sugarfree,energia_kj,13.6866419179977,kj_kcal_inconsistentes,anomalia_revision,"kJ/kcal = 3.40; lo esperado es ~4,18"
+OpenFoodFacts,0049000050103,0049000050103,Coca Cola,energia_kj,184.166666666667,kj_kcal_inconsistentes,anomalia_revision,"kJ/kcal = 4.74; lo esperado es ~4,18"
+OpenFoodFacts,0049000061055,0049000061055,Diet Coke,azucares,,informacion_nutricional_incompleta,dato_faltante,Faltan: azucares
+OpenFoodFacts,04976400,04976400,Sprite Lemon-Lime,energia_kj,184.09475465313,kj_kcal_inconsistentes,anomalia_revision,"kJ/kcal = 4.73; lo esperado es ~4,18"
+OpenFoodFacts,0810116123506,0810116123506,Strawberry Banana,energia_kj,17.0,kj_kcal_inconsistentes,anomalia_revision,"kJ/kcal = 3.40; lo esperado es ~4,18"
+OpenFoodFacts,01213104,01213104,Mountain Dew,codigo_barras,01213104,codigo_digito_control,error_verificable,El dígito de control GS1 no coincide
+OpenFoodFacts,01213104,01213104,Mountain Dew,energia_kj,221.489001692055,kj_kcal_inconsistentes,anomalia_revision,"kJ/kcal = 4.51; lo esperado es ~4,18"
+OpenFoodFacts,0810063710071,0810063710071,Cherry Limeade Probiotic Soda,energia_kj,49.8757333423504,kj_kcal_inconsistentes,anomalia_revision,"kJ/kcal = 5.06; lo esperado es ~4,18"
+OpenFoodFacts,6928804011128,6928804011128,Coca cola,ingredientes,,ingredientes_vacios,dato_faltante,El producto no tiene lista de ingredientes
+OpenFoodFacts,6928804011128,6928804011128,Coca cola,nutrientes,,sin_informacion_nutricional,dato_faltante,"No hay grasas, proteínas, azúcares ni energía"
+OpenFoodFacts,0078000083408,0078000083408,Diet Dr Pepper,azucares,,informacion_nutricional_incompleta,dato_faltante,Faltan: azucares
+OpenFoodFacts,6111101001361,6111101001361,Asta,energia_kcal,8.0,energia_baja_vs_macros,anomalia_revision,"Energía declarada 8 kcal; solo grasas, proteínas y azúcares ya suman 100 kcal"
+OpenFoodFacts,6111101001361,6111101001361,Asta,energia_kj,442.0,kj_kcal_inconsistentes,anomalia_revision,"kJ/kcal = 55.25; lo esperado es ~4,18"
+OpenFoodFacts,3261342002108,3261342002108,Pur Arabica Moulu biologique,nutrientes,,sin_informacion_nutricional,dato_faltante,"No hay grasas, proteínas, azúcares ni energía"
+OpenFoodFacts,0028000743079,0028000743079,House Blend Instant Coffee,nutrientes,,sin_informacion_nutricional,dato_faltante,"No hay grasas, proteínas, azúcares ni energía"
+OpenFoodFacts,20084035,20084035,Family Cappuccino Chocolate,energia_kj,153.0,kj_kcal_inconsistentes,anomalia_revision,"kJ/kcal = 4.78; lo esperado es ~4,18"
+OpenFoodFacts,0050000302116,0050000302116,Nestle coffee-mate coffee creamer canister,energia_kj,1775.0,kj_kcal_inconsistentes,anomalia_revision,"kJ/kcal = 3.55; lo esperado es ~4,18"
+OpenFoodFacts,0025500304212,0025500304212,Classic Roast Ground Coffee,nutrientes,,sin_informacion_nutricional,dato_faltante,"No hay grasas, proteínas, azúcares ni energía"
+OpenFoodFacts,0028000462987,0028000462987,Instant Coffee,azucares,,informacion_nutricional_incompleta,dato_faltante,Faltan: azucares
+OpenFoodFacts,0074471000500,0074471000500,Café Espresso Molido,azucares,,informacion_nutricional_incompleta,dato_faltante,Faltan: azucares
+OpenFoodFacts,8901262151306,8901262151306,Kool cafe,ingredientes,,ingredientes_vacios,dato_faltante,El producto no tiene lista de ingredientes
+OpenFoodFacts,0025500304014,0025500304014,Classic Roast (Medium) Coffee,nutrientes,,sin_informacion_nutricional,dato_faltante,"No hay grasas, proteínas, azúcares ni energía"
+OpenFoodFacts,0074471017201,0074471017201,Café Espresso Molido,nutrientes,,sin_informacion_nutricional,dato_faltante,"No hay grasas, proteínas, azúcares ni energía"
+OpenFoodFacts,0028000553609,0028000553609,Taster's Choice French Roast,nutrientes,,sin_informacion_nutricional,dato_faltante,"No hay grasas, proteínas, azúcares ni energía"
+OpenFoodFacts,01245200,01245200,Frappuccino chilled coffee drink,codigo_barras,01245200,codigo_digito_control,error_verificable,El dígito de control GS1 no coincide
+OpenFoodFacts,6111232002695,6111232002695,ASTA BLACK Blend force & Douceur,ingredientes,,ingredientes_vacios,dato_faltante,El producto no tiene lista de ingredientes
+OpenFoodFacts,0025500304076,0025500304076,Classic Roast,"grasas, proteinas, azucares",,informacion_nutricional_incompleta,dato_faltante,"Faltan: grasas, proteinas, azucares"
+OpenFoodFacts,7613037280364,7613037280364,SB ESPRESSO ROAST,ingredientes,,ingredientes_vacios,dato_faltante,El producto no tiene lista de ingredientes
+OpenFoodFacts,7613037280364,7613037280364,SB ESPRESSO ROAST,energia_kj,57.8947368421053,kj_kcal_inconsistentes,anomalia_revision,"kJ/kcal = 3.30; lo esperado es ~4,18"
+OpenFoodFacts,0762111184016,0762111184016,Pike Place Medium Roast,ingredientes,,ingredientes_vacios,dato_faltante,El producto no tiene lista de ingredientes
+OpenFoodFacts,0762111184016,0762111184016,Pike Place Medium Roast,nutrientes,,sin_informacion_nutricional,dato_faltante,"No hay grasas, proteínas, azúcares ni energía"
+OpenFoodFacts,0025500000343,0025500000343,Classic Roast Instant Coffee Crystals,nutrientes,,sin_informacion_nutricional,dato_faltante,"No hay grasas, proteínas, azúcares ni energía"
+OpenFoodFacts,0096619177677,0096619177677,Colombian Coffee,nutrientes,,sin_informacion_nutricional,dato_faltante,"No hay grasas, proteínas, azúcares ni energía"
+OpenFoodFacts,7501058616470,7501058616470,Decaf,nutrientes,,sin_informacion_nutricional,dato_faltante,"No hay grasas, proteínas, azúcares ni energía"
+OpenFoodFacts,0025500304199,0025500304199,Coffee,nutrientes,,sin_informacion_nutricional,dato_faltante,"No hay grasas, proteínas, azúcares ni energía"
+OpenFoodFacts,0810063343040,0810063343040,Dark Roast Ground,ingredientes,,ingredientes_vacios,dato_faltante,El producto no tiene lista de ingredientes
+OpenFoodFacts,0810063343040,0810063343040,Dark Roast Ground,nutrientes,,sin_informacion_nutricional,dato_faltante,"No hay grasas, proteínas, azúcares ni energía"
+OpenFoodFacts,0041953014508,0041953014508,Caffe Espresso Medium Roast,ingredientes,,ingredientes_vacios,dato_faltante,El producto no tiene lista de ingredientes
+OpenFoodFacts,0041953014508,0041953014508,Caffe Espresso Medium Roast,nutrientes,,sin_informacion_nutricional,dato_faltante,"No hay grasas, proteínas, azúcares ni energía"
+OpenFoodFacts,0025500000886,0025500000886,Classic Decaf,ingredientes,,ingredientes_vacios,dato_faltante,El producto no tiene lista de ingredientes
+OpenFoodFacts,0025500000886,0025500000886,Classic Decaf,nutrientes,,sin_informacion_nutricional,dato_faltante,"No hay grasas, proteínas, azúcares ni energía"
+OpenFoodFacts,0041271027730,0041271027730,COLD BREW COFFEE,energia_kj,18.8888888888889,kj_kcal_inconsistentes,anomalia_revision,"kJ/kcal = 4.53; lo esperado es ~4,18"
+OpenFoodFacts,4056489786047,4056489786047,Cafea Instant,nutrientes,,sin_informacion_nutricional,dato_faltante,"No hay grasas, proteínas, azúcares ni energía"
+OpenFoodFacts,5201219047052,5201219047052,nescafe,ingredientes,,ingredientes_vacios,dato_faltante,El producto no tiene lista de ingredientes
+OpenFoodFacts,5201219047052,5201219047052,nescafe,nutrientes,,sin_informacion_nutricional,dato_faltante,"No hay grasas, proteínas, azúcares ni energía"
+OpenFoodFacts,0881334011852,0881334011852,Medium Roast Original Blend,nutrientes,,sin_informacion_nutricional,dato_faltante,"No hay grasas, proteínas, azúcares ni energía"
+OpenFoodFacts,0025500068954,0025500068954,Classic Roast Instant Coffee Crystals,nutrientes,,sin_informacion_nutricional,dato_faltante,"No hay grasas, proteínas, azúcares ni energía"
+OpenFoodFacts,0860004373117,0860004373117,Mild Roast Coffee+,azucares,,informacion_nutricional_incompleta,dato_faltante,Faltan: azucares
+OpenFoodFacts,0096619008063,0096619008063,Summit Roast,nutrientes,,sin_informacion_nutricional,dato_faltante,"No hay grasas, proteínas, azúcares ni energía"
+OpenFoodFacts,0096619781645,0096619781645,Medium Roast Ground Coffee,nutrientes,,sin_informacion_nutricional,dato_faltante,"No hay grasas, proteínas, azúcares ni energía"
+OpenFoodFacts,0604913004881,0604913004881,TRIPLE LATTE,energia_kj,196.307692307692,kj_kcal_inconsistentes,anomalia_revision,"kJ/kcal = 4.91; lo esperado es ~4,18"
+OpenFoodFacts,0050000848089,0050000848089,Coffee mate Zero Sugar Hazelnut,energia_kj,150.33339,kj_kcal_inconsistentes,anomalia_revision,"kJ/kcal = 1.50; lo esperado es ~4,18"
+OpenFoodFacts,01217702,01217702,Espresso and Cream,codigo_barras,01217702,codigo_digito_control,error_verificable,El dígito de control GS1 no coincide
+OpenFoodFacts,0012000192869,0012000192869,NITRO COLD BREW,azucares,,informacion_nutricional_incompleta,dato_faltante,Faltan: azucares
+OpenFoodFacts,8901030373930,8901030373930,Bru gold,ingredientes,,ingredientes_vacios,dato_faltante,El producto no tiene lista de ingredientes
+OpenFoodFacts,8901030373930,8901030373930,Bru gold,energia_kj,0.0,kj_kcal_inconsistentes,anomalia_revision,"kJ/kcal = 0.00; lo esperado es ~4,18"
+OpenFoodFacts,4099100149449,4099100149449,organic single origin whole bean,ingredientes,,ingredientes_vacios,dato_faltante,El producto no tiene lista de ingredientes
+OpenFoodFacts,4099100149449,4099100149449,organic single origin whole bean,nutrientes,,sin_informacion_nutricional,dato_faltante,"No hay grasas, proteínas, azúcares ni energía"
+OpenFoodFacts,0850012316206,0850012316206,Vitacup focus coffee,energia_kcal,0.0,energia_baja_vs_macros,anomalia_revision,"Energía declarada 0 kcal; solo grasas, proteínas y azúcares ya suman 36 kcal"
+OpenFoodFacts,4058172487255,4058172487255,Kaffee Klassik gemahlen,energia_kj,8.5,kj_kcal_inconsistentes,anomalia_revision,"kJ/kcal = 8.50; lo esperado es ~4,18"
+OpenFoodFacts,0813636020652,0813636020652,COLD BREW BLACK COFFEE BLONDE ROAST,energia_kj,9.44444444444444,kj_kcal_inconsistentes,anomalia_revision,"kJ/kcal = 3.40; lo esperado es ~4,18"
+OpenFoodFacts,0096619008094,0096619008094,PACIFIC BOLD ORGANIC DARK ROAST COFFEE EXTRA BOLD,energia_kj,3.88755974532179,kj_kcal_inconsistentes,anomalia_revision,"kJ/kcal = 3.68; lo esperado es ~4,18"
+OpenFoodFacts,0096619008094,0096619008094,PACIFIC BOLD ORGANIC DARK ROAST COFFEE EXTRA BOLD,azucares,,informacion_nutricional_incompleta,dato_faltante,Faltan: azucares
+OpenFoodFacts,0041953005117,0041953005117,CREMA E AROMA,ingredientes,,ingredientes_vacios,dato_faltante,El producto no tiene lista de ingredientes
+OpenFoodFacts,0041953005117,0041953005117,CREMA E AROMA,energia_kj,340.0,kj_kcal_inconsistentes,anomalia_revision,"kJ/kcal = 3.40; lo esperado es ~4,18"
+OpenFoodFacts,0041953005117,0041953005117,CREMA E AROMA,azucares,,informacion_nutricional_incompleta,dato_faltante,Faltan: azucares
+OpenFoodFacts,0055000008822,0055000008822,French Vanilla,ingredientes,,ingredientes_vacios,dato_faltante,El producto no tiene lista de ingredientes
+OpenFoodFacts,0055000008822,0055000008822,French Vanilla,"grasas, azucares",,informacion_nutricional_incompleta,dato_faltante,"Faltan: grasas, azucares"
+OpenFoodFacts,5060512100600,5060512100600,Instant Coffee,ingredientes,,ingredientes_vacios,dato_faltante,El producto no tiene lista de ingredientes
+OpenFoodFacts,5060512100600,5060512100600,Instant Coffee,nutrientes,,sin_informacion_nutricional,dato_faltante,"No hay grasas, proteínas, azúcares ni energía"
+OpenFoodFacts,4061459809855,4061459809855,,nombre,,nombre_vacio,dato_faltante,El producto no tiene nombre
+OpenFoodFacts,4061459809855,4061459809855,,ingredientes,,ingredientes_vacios,dato_faltante,El producto no tiene lista de ingredientes
+OpenFoodFacts,4061459809855,4061459809855,,nutrientes,,sin_informacion_nutricional,dato_faltante,"No hay grasas, proteínas, azúcares ni energía"
+OpenFoodFacts,0785357007987,0785357007987,,nombre,,nombre_vacio,dato_faltante,El producto no tiene nombre
+OpenFoodFacts,0785357007987,0785357007987,,nutrientes,,sin_informacion_nutricional,dato_faltante,"No hay grasas, proteínas, azúcares ni energía"
+OpenFoodFacts,50456536,50456536,Uncured pizza,ingredientes,,ingredientes_vacios,dato_faltante,El producto no tiene lista de ingredientes
+OpenFoodFacts,50456536,50456536,Uncured pizza,nutrientes,,sin_informacion_nutricional,dato_faltante,"No hay grasas, proteínas, azúcares ni energía"
+OpenFoodFacts,0041700044451,0041700044451,Pizza Rucola,ingredientes,,ingredientes_vacios,dato_faltante,El producto no tiene lista de ingredientes
+OpenFoodFacts,0037600762007,0037600762007,PEPPERONI,azucares,,informacion_nutricional_incompleta,dato_faltante,Faltan: azucares
+OpenFoodFacts,00490382,00490382,,nombre,,nombre_vacio,dato_faltante,El producto no tiene nombre
+OpenFoodFacts,00631211,00631211,CHEESE & TOMATO PIZZA,energia_kj,1176.98412698413,kj_kcal_inconsistentes,anomalia_revision,"kJ/kcal = 4.92; lo esperado es ~4,18"
+OpenFoodFacts,0888849007172,0888849007172,Thin Crust Pizza Uncured Pepperoni,energia_kj,1147.53086419753,kj_kcal_inconsistentes,anomalia_revision,"kJ/kcal = 5.31; lo esperado es ~4,18"
+OpenFoodFacts,0871459001524,0871459001524,Fire-Roasted Vegetable Gluten-Free Thin Crust Pizza,energia_kj,900.813008130081,kj_kcal_inconsistentes,anomalia_revision,"kJ/kcal = 4.62; lo esperado es ~4,18"
+OpenFoodFacts,0850011443200,0850011443200,Four Cheese Pizza,energia_kj,1185.16129032258,kj_kcal_inconsistentes,anomalia_revision,"kJ/kcal = 3.84; lo esperado es ~4,18"
+OpenFoodFacts,0071921214579,0071921214579,Rising Crust Original Four Cheese,energia_kj,989.208633093525,kj_kcal_inconsistentes,anomalia_revision,"kJ/kcal = 10.48; lo esperado es ~4,18"
+OpenFoodFacts,0194346207800,0194346207800,Cauliflower Thin Crust Margherita Pizza,energia_kj,0.00226608695652174,kj_kcal_inconsistentes,anomalia_revision,"kJ/kcal = 0.00; lo esperado es ~4,18"
+OpenFoodFacts,0032020399697,0032020399697,,nombre,,nombre_vacio,dato_faltante,El producto no tiene nombre
+OpenFoodFacts,0032020399697,0032020399697,,ingredientes,,ingredientes_vacios,dato_faltante,El producto no tiene lista de ingredientes
+OpenFoodFacts,0032020399697,0032020399697,,nutrientes,,sin_informacion_nutricional,dato_faltante,"No hay grasas, proteínas, azúcares ni energía"
+OpenFoodFacts,0070085060107,0070085060107,Bagel Bites Pizza Snacks! Three Cheese,energia_kj,981.83,kj_kcal_inconsistentes,anomalia_revision,"kJ/kcal = 2.11; lo esperado es ~4,18"
+OpenFoodFacts,0072180638113,0072180638113,Brick Oven Pepperoni Pizza,energia_kj,1444.0,kj_kcal_inconsistentes,anomalia_revision,"kJ/kcal = 5.56; lo esperado es ~4,18"
+OpenFoodFacts,0071899051015,0071899051015,Homemade Vanilla,energia_kj,1063.20754716981,kj_kcal_inconsistentes,anomalia_revision,"kJ/kcal = 5.37; lo esperado es ~4,18"
+OpenFoodFacts,0071899037200,0071899037200,Homemade Vanilla,energia_kj,1015.15151515152,kj_kcal_inconsistentes,anomalia_revision,"kJ/kcal = 4.99; lo esperado es ~4,18"
+OpenFoodFacts,0851035003630,0851035003630,fudge brownie frozen greek yogurt bars,energia_kj,694.615384615385,kj_kcal_inconsistentes,anomalia_revision,"kJ/kcal = 4.51; lo esperado es ~4,18"
+OpenFoodFacts,0071899835486,0071899835486,Oatmeal Cream Pie,energia_kj,746.0,kj_kcal_inconsistentes,anomalia_revision,"kJ/kcal = 3.04; lo esperado es ~4,18"
+OpenFoodFacts,6111243610117,6111243610117,Glace arome pistache,energia_kcal,1.0,energia_baja_vs_macros,anomalia_revision,"Energía declarada 1 kcal; solo grasas, proteínas y azúcares ya suman 90 kcal"
+OpenFoodFacts,0041548792453,0041548792453,Creamy Coconut Fruit Bars,energia_kj,315.384615384615,kj_kcal_inconsistentes,anomalia_revision,"kJ/kcal = 2.05; lo esperado es ~4,18"
+OpenFoodFacts,0070640021543,0070640021543,Chocolate Caramel Brownie,energia_kj,152.699530516432,kj_kcal_inconsistentes,anomalia_revision,"kJ/kcal = 1.81; lo esperado es ~4,18"
+OpenFoodFacts,0744473477111,0744473477111,So Delicious Vanilla Bean Coconutmilk Frozen Dessert,energia_kj,636.36367,kj_kcal_inconsistentes,anomalia_revision,"kJ/kcal = 3.86; lo esperado es ~4,18"
+OpenFoodFacts,0858089003159,0858089003159,Sea Salt Caramel,energia_kj,706.66,kj_kcal_inconsistentes,anomalia_revision,"kJ/kcal = 6.14; lo esperado es ~4,18"
+OpenFoodFacts,0858089003135,0858089003135,Light Ice Cream Cookies & Cream,energia_kj,1471.0,kj_kcal_inconsistentes,anomalia_revision,"kJ/kcal = 4.90; lo esperado es ~4,18"
+OpenFoodFacts,0074570400331,0074570400331,Salted Caramel Macadamia Ice Cream Bar,ingredientes,,ingredientes_vacios,dato_faltante,El producto no tiene lista de ingredientes
+OpenFoodFacts,0096619555505,0096619555505,Organic Creamy Peanut Butter,energia_kj,1303.28,kj_kcal_inconsistentes,anomalia_revision,"kJ/kcal = 2.32; lo esperado es ~4,18"
+OpenFoodFacts,0051500255162,0051500255162,Creamy Peanut Butter,energia_kj,2615.15151515152,kj_kcal_inconsistentes,anomalia_revision,"kJ/kcal = 4.54; lo esperado es ~4,18"
+OpenFoodFacts,0051500240946,0051500240946,CREAMY PEANUT BUTTER,energia_kj,2615.15151515152,kj_kcal_inconsistentes,anomalia_revision,"kJ/kcal = 4.54; lo esperado es ~4,18"
+OpenFoodFacts,0034000400126,0034000400126,Reeses Creamy Peanut Butter,energia_kj,2719.22,kj_kcal_inconsistentes,anomalia_revision,"kJ/kcal = 4.59; lo esperado es ~4,18"
+OpenFoodFacts,0096619225798,0096619225798,beurre de noix mélangées avec graines,energia_kj,2746.875,kj_kcal_inconsistentes,anomalia_revision,"kJ/kcal = 4.58; lo esperado es ~4,18"
+OpenFoodFacts,0051500720011,0051500720011,CREAMY PEANUT BUTTER,energia_kj,2615.15151515152,kj_kcal_inconsistentes,anomalia_revision,"kJ/kcal = 4.54; lo esperado es ~4,18"
+OpenFoodFacts,0051500243213,0051500243213,Peanut Butter Spread,energia_kj,871.0,kj_kcal_inconsistentes,anomalia_revision,"kJ/kcal = 1.51; lo esperado es ~4,18"
+OpenFoodFacts,0051500255650,0051500255650,PEANUT BUTTER SPREAD,energia_kj,2639.39393939394,kj_kcal_inconsistentes,anomalia_revision,"kJ/kcal = 4.58; lo esperado es ~4,18"
+OpenFoodFacts,6111246954676,6111246954676,,nombre,,nombre_vacio,dato_faltante,El producto no tiene nombre
+OpenFoodFacts,6111246954676,6111246954676,,ingredientes,,ingredientes_vacios,dato_faltante,El producto no tiene lista de ingredientes
+OpenFoodFacts,0051500017005,0051500017005,Natural Creamy Peanut Butter,energia_kj,2721.875,kj_kcal_inconsistentes,anomalia_revision,"kJ/kcal = 4.58; lo esperado es ~4,18"
+OpenFoodFacts,0074822610631,0074822610631,100% Peanuts! Creamy,energia_kj,2721.875,kj_kcal_inconsistentes,anomalia_revision,"kJ/kcal = 4.58; lo esperado es ~4,18"
+OpenFoodFacts,0051500241776,0051500241776,Peanut Butter,energia_kj,2615.15151515152,kj_kcal_inconsistentes,anomalia_revision,"kJ/kcal = 4.54; lo esperado es ~4,18"
+OpenFoodFacts,0051500053300,0051500053300,Peanut butter,energia_kj,2615.625,kj_kcal_inconsistentes,anomalia_revision,"kJ/kcal = 4.65; lo esperado es ~4,18"
+OpenFoodFacts,0051500068243,0051500068243,Natural Peanut Butter Creamy,energia_kj,2721.875,kj_kcal_inconsistentes,anomalia_revision,"kJ/kcal = 4.58; lo esperado es ~4,18"
+OpenFoodFacts,0051500902882,0051500902882,Creamy Dark Roasted Peanut Butter,energia_kj,2721.875,kj_kcal_inconsistentes,anomalia_revision,"kJ/kcal = 4.84; lo esperado es ~4,18"
+OpenFoodFacts,4099100008005,4099100008005,Creamy Peanut Butter,energia_kj,2721.875,kj_kcal_inconsistentes,anomalia_revision,"kJ/kcal = 4.58; lo esperado es ~4,18"
+OpenFoodFacts,0858595000772,0858595000772,Organic Peanut Butter,energia_kj,2721.875,kj_kcal_inconsistentes,anomalia_revision,"kJ/kcal = 4.58; lo esperado es ~4,18"
+OpenFoodFacts,0051500255742,0051500255742,Natural Jif Crunchy Peanut Butter Spread,energia_kj,2721.875,kj_kcal_inconsistentes,anomalia_revision,"kJ/kcal = 4.58; lo esperado es ~4,18"
+OpenFoodFacts,0051500720028,0051500720028,Extra Crunchy Peanut Butter,energia_kj,2639.39393939394,kj_kcal_inconsistentes,anomalia_revision,"kJ/kcal = 4.58; lo esperado es ~4,18"
+OpenFoodFacts,4099100333985,4099100333985,Creamy Peanut Butter,energia_kj,2606.25,kj_kcal_inconsistentes,anomalia_revision,"kJ/kcal = 4.63; lo esperado es ~4,18"
+OpenFoodFacts,00014885,00014885,Crunchy Peanut Butter from unblanched peanuts Salted Stir,energia_kj,2721.875,kj_kcal_inconsistentes,anomalia_revision,"kJ/kcal = 4.58; lo esperado es ~4,18"
+OpenFoodFacts,0071018100747,0071018100747,Smooth Peanut Butter,energia_kj,2721.875,kj_kcal_inconsistentes,anomalia_revision,"kJ/kcal = 4.58; lo esperado es ~4,18"
+OpenFoodFacts,0051500062005,0051500062005,Natural Peanut Butter Chunky,energia_kj,2721.875,kj_kcal_inconsistentes,anomalia_revision,"kJ/kcal = 4.58; lo esperado es ~4,18"
+OpenFoodFacts,0078742370033,0078742370033,Creamy Peanut Butter,energia_kj,2581.25,kj_kcal_inconsistentes,anomalia_revision,"kJ/kcal = 4.59; lo esperado es ~4,18"
+OpenFoodFacts,4099100103069,4099100103069,Crunchy Peanut Butter,energia_kj,2581.25,kj_kcal_inconsistentes,anomalia_revision,"kJ/kcal = 4.59; lo esperado es ~4,18"
+OpenFoodFacts,0051500245484,0051500245484,Creamy Peanut Butter,energia_kj,2751.51515151515,kj_kcal_inconsistentes,anomalia_revision,"kJ/kcal = 4.54; lo esperado es ~4,18"
+OpenFoodFacts,00014878,00014878,PEANUT BUTTER from unblanched peanuts UNSALTED STIR,energia_kj,2721.875,kj_kcal_inconsistentes,anomalia_revision,"kJ/kcal = 4.58; lo esperado es ~4,18"
+OpenFoodFacts,00534413,00534413,Organic Creamy Peanut Butter,energia_kj,2606.25,kj_kcal_inconsistentes,anomalia_revision,"kJ/kcal = 4.63; lo esperado es ~4,18"
+OpenFoodFacts,0897922002768,0897922002768,PBFit Peanut Powder,energia_kj,2050.0,kj_kcal_inconsistentes,anomalia_revision,"kJ/kcal = 5.47; lo esperado es ~4,18"
+OpenFoodFacts,0078742113784,0078742113784,Creamy Peanut Butter,energia_kj,2581.25,kj_kcal_inconsistentes,anomalia_revision,"kJ/kcal = 4.59; lo esperado es ~4,18"

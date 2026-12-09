@@ -1,0 +1,3 @@
+fuente,productos_totales,codigos_validos_filas,codigos_validos_unicos,codigos_invalidos_o_vacios,con_nombre,pct_nombre,con_marca,pct_marca,con_ingredientes,pct_ingredientes,con_categoria,pct_categoria,con_alguna_info_nutricional,pct_alguna_info_nutricional,con_grasas,pct_grasas,con_proteinas,pct_proteinas,con_azucares,pct_azucares,con_energia_kcal,pct_energia_kcal,con_energia_kj,pct_energia_kj
+USDA,1680,1617,1617,63,1680,100.0,1534,91.31,1658,98.69,1680,100.0,1677,99.82,1669,99.35,1669,99.35,1588,94.52,1656,98.57,0,0.0
+OpenFoodFacts,1020,1000,1000,20,1005,98.53,999,97.94,982,96.27,0,0.0,982,96.27,980,96.08,981,96.18,956,93.73,981,96.18,919,90.1

@@ -1,0 +1,23 @@
+metrica,valor,comentario
+productos_usda,1680.0,Filas en data/raw/usda_1000.csv
+productos_openfoodfacts,1020.0,Filas en data/raw/openfoodfacts_1000.csv
+gtin_validos_unicos_usda,1617.0,GTIN con formato y dígito GS1 correctos
+gtin_validos_unicos_off,1000.0,GTIN válidos en la muestra OFF
+coincidencias_entre_csv,2.0,Análisis A: intersección de nuestras muestras
+pct_coincidencias_csv_sobre_usda,0.12,% de GTIN USDA válidos también en CSV OFF
+pct_coincidencias_csv_sobre_off,0.2,% de GTIN OFF válidos también en CSV USDA
+consultas_api_esta_ejecucion,0.0,Consultas nuevas hechas ahora
+consultas_resultado_encontrado,1409.0,GTIN USDA encontrados en OFF (API o detalle)
+consultas_resultado_no_encontrado,208.0,GTIN USDA no presentes en OFF
+consultas_resultado_error,0.0,Fallos de API; NO cuentan como ausencia
+consultas_pendiente_detalle,0.0,Antes encontrados; falta/quedó detalle
+identidades_compatibles,1321.0,Mismo GTIN e info comercial compatible
+identidades_dudosas,77.0,Mismo GTIN pero datos insuficientes/contradictorios
+identidades_incompatibles,11.0,Evidencia de fichas comerciales incompatibles
+pct_ingredientes_usda,98.69,Cobertura de ingredientes en USDA
+pct_ingredientes_off,96.27,Cobertura de ingredientes en OFF
+pct_marca_usda,91.31,Cobertura de marca en USDA
+pct_marca_off,97.94,Cobertura de marca en OFF
+pct_nutricion_usda,99.82,Algún nutriente presente en USDA
+pct_nutricion_off,96.27,Algún nutriente presente en OFF
+gtin_usda_pendientes_consulta,0.0,Quedan por consultar o con error/pendiente_detalle

@@ -1,0 +1,22 @@
+codigo,nombre,marca,ingredientes,alergenos,grasas,proteinas,azucares
+6111246721261,Fromage Blanc Nature,"Milky Food Professional, SODIPOL","Lait de vache pasteurisé, Protéines de lait de vache, Crème de lait de vache, Ferment lactique, Amidon, Epaississant, Sorbate de potassium",['en:milk'],12.0,7.3,4.0
+6111035000430,sidi ali,"Sidi Ali, سيدي علي",une eau minérale naturelle,[],,,
+6111242100992,Perly,"Jaouda, Perly","milk cream, cream, sugar, banana, bacteria","['en:banana', 'en:milk']",3.0,8.0,9.4
+6111035000058,Eau minérale naturelle,Sidi Ali,100% mineral water,[],0.0,0.0,
+6111035002175,Eau minérale naturelle,Sidi Ali,Eau minérale naturelle,[],,,
+6111266962187,Lait frais naturel demi écrémé,Jaouda,Lait frais pasteurisé demi écrémé à 15g/l de matière grasse,['en:milk'],1.5,3.1,0.0
+6111242106949,Jben,Jaouda,"lait frais entier, crème, stabilisants, amidon, carraghénane, sel, ferments lactiques",['en:milk'],21.0,8.0,0.0
+3274080005003,isabelle,Cristaline,Eau de source,['en:none'],,,
+7622210449283,Prince,"LU, Prince","Céréale 50 % (Farine de blé 34,8 %, farine de blé complet 15,2 %), sucre, huiles végétales (palme, colza), cacao maigre en poudre 4,5 %, sirop de glucose, amidon de blé, poudres à lever (carbonates d'ammonium, carbonates de sodium), émulsifiant (lécithines de soja), sel, lait écrémé en poudre, perméat de lactosérum (de lait), arômes. Peut contenir œuf.","['en:eggs', 'en:gluten', 'en:milk', 'en:soybeans']",17.0,6.3,32.0
+6111242101180,Lait entier UHT,Jaouda,Lait entier,['en:milk'],3.0,3.0,0.0
+6111128000071,Ain Saïss,Aïn Saïss,Eau minérale naturelle,[],0.0,0.0,0.0
+6111252421568,اكوافينا,AQUAFINA,ouverture et avant le : Voir bouteille. après مياه مصفاة بتقنية اكوافينا هايدرو - 7 Eau purifiée par la technique Aquafina HydRO-7,[],0.0,0.0,0.0
+6111242100985,بيرلي جبن طازج سادة,Jaouda,"lait ecremé, créme, ferments lactiques",['en:milk'],6.0,7.6,0.0
+6111035000027,Eau minérale naturelle,Sidi Ali,Eau minérale naturelle,[],0.0,0.0,0.0
+3760049790214,Pain De Mie Bio,"La Boulangère, La Boulangère Bio, La Boulangère","wheat flour* 44%, water, whole wheat flour* 13%, brown cane sugar*, yeast, rapeseed oil*, apple cider vinegar*, wheat bran*, salt, wheat gluten*, ascorbic acid, possible traces of soy",['en:gluten'],4.2,8.1,6.3
+6111246721278,Cream cheese,Original,"Lait de Vache pasteurisé, Crème fraiche pasteurisée
+ferments lactiques, Présure,Sel.",['en:milk'],18.0,10.0,0.0
+6111035502828,Eau minérale naturelle,Ain atlas,Eau minérale naturelle,[],0.0,0.0,0.0
+3046920029759,Extra fine dark chocolate,Lindt,"Cocoa mass, cocoa butter, low fat cocoa powder, sugar",[],55.0,10.0,7.0
+5449000054227,Coca-Cola Original Taste,Coca-Cola,"Water, fructose - glucose syrup, carbon dioxide, colorant: e150d, acid: phosphoric acid, natural flavorings (including caffeine).",[],0.0,0.0,10.6
+6111032009665,Semi-skimmed milk,Salim,حليب نصف دسم، 15 غ/ل من المواد الدسمة,['en:milk'],1.5,3.0,0.0

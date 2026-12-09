@@ -1,0 +1,7 @@
+metrica,antes,despues,delta
+productos,2700,2700,0
+incidencias,680,680,0
+errores,103,126,23
+faltantes,255,255,0
+anomalias,322,299,-23
+kj_total,269,269,0

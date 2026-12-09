@@ -1,0 +1,35 @@
+# Entorno virtual de Python
+.venv/
+
+# Secretos y credenciales (NUNCA subir)
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+credentials*.json
+**/secrets/
+
+# Archivos generados por Python
+__pycache__/
+*.pyc
+*.pyo
+.pytest_cache/
+.mypy_cache/
+
+# Exportación masiva de Open Food Facts (estudio de fuentes, ~1,5 GB)
+data/processed/estudio_fuentes/*.csv.gz
+data/processed/estudio_fuentes/*.csv.gz.part
+
+# Power BI: el .pbix puede cachear cadenas de conexión/credenciales
+*.pbix
+*.pbit
+powerbi/*.pbix
+
+# IDE / SO
+.idea/
+.vscode/
+*.swp
+Thumbs.db
+Desktop.ini
+.DS_Store
