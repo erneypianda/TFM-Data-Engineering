@@ -6,8 +6,9 @@ Documento para responder a las observaciones del tutor sobre **calidad de datos*
 
 - Las **680 incidencias** son **alertas automáticas** del script `analizar_calidad.py`.
 - **No** se afirma aquí que las 680 sean errores reales confirmados.
-- La muestra de 40 casos queda en estado **`pendiente`** hasta contrastarla con las fichas originales.
-- Este documento **no inventa** revisiones humanas.
+- La muestra de 40 casos ya está revisada. El resultado y la procedencia de cada decisión están en la sección «Resultados de la revisión (18/12/2026)».
+- Este documento **no inventa** revisiones humanas. Donde no hubo captura suficiente, la valoración es `indeterminada`.
+- Una alerta `correcta` puede confirmar una incoherencia o una anomalía justificada. Los umbrales experimentales siguen documentados como limitación.
 
 Archivos de evidencia:
 
@@ -17,7 +18,7 @@ Archivos de evidencia:
 | `data/processed/incidencias_calidad.csv` | 680 alertas |
 | `data/processed/productos_normalizados.csv` | Productos + estado |
 | `data/processed/resumen_calidad.csv` | Resumen por regla |
-| `data/processed/validacion_manual.csv` | Muestra de 40 para revisión humana |
+| `data/processed/validacion_manual.csv` | Muestra revisada de 40 alertas: 30 correcta, 10 indeterminada, 0 falso positivo |
 | `src/validacion_manual.py (modo preparar)` | Regenera la muestra de forma reproducible |
 
 ---
@@ -319,13 +320,17 @@ print(hechas.groupby("regla")["valoracion_humana"].value_counts())
 - Existencia y lógica de cada regla en `analizar_calidad.py`.
 - Recuentos 680 / 593 / 269 = 23 + 126 + 120.
 - Que las alertas kJ/kcal son solo OFF en esta muestra.
-- Generación reproducible de `validacion_manual.csv` (40 filas, todas `pendiente`).
+- Generación reproducible de `validacion_manual.csv`. Al crear la muestra, las 40 filas nacieron `pendiente`.
 
-### Debe comprobarse manualmente (pendiente)
+### Revisión manual de las 40 (hecha)
 
-- Contrastar cada una de las **40** filas con USDA FoodData Central u Open Food Facts.
-- Decidir `correcta` / `falso_positivo` / `indeterminada`.
-- Calcular la tasa de falsas alarmas **después** de esa revisión.
+Las 40 filas ya tienen valoración. El recuento actual es **30 correcta**, **10 indeterminada** y **0 falso_positivo**. El detalle está en «Resultados de la revisión (18/12/2026)».
+
+Sigue abierto:
+
+- Las **10** filas `indeterminada` no están cerradas como error confirmado ni como falso positivo.
+- La muestra de **20** productos sin alertas está revisada, pero ningún caso queda cerrado como falso negativo confirmado.
+- La tasa de falsas alarmas solo puede calcularse sobre filas decididas (`correcta` o `falso_positivo`). Con 0 falsos positivos confirmados, esa tasa es 0 sobre 30 casos decididos; las 10 indeterminadas se reportan aparte.
 - Opcional: ampliar la muestra si el tutor pide más potencia estadística.
 
 ### Validaciones anteriores en `archive/` (qué se puede aprovechar)
@@ -338,7 +343,7 @@ print(hechas.groupby("regla")["valoracion_humana"].value_counts())
 
 Conclusión: **no hay valoraciones humanas previas reutilizables** (`correcta`/`falso_positivo`). Lo aprovechable es la **metodología** y la **muestra actual** (`data/processed/validacion_manual.csv` + sección «Tabla de revisión» más abajo).
 
-### Cómo completar las 40 (orden práctico para la entrega)
+### Cómo se completaron las 40 (orden práctico usado)
 
 1. Abrir la sección «Tabla de revisión (40 alertas)» más abajo o el CSV `data/processed/validacion_manual.csv` (ordenado por gravedad).
 2. Empezar por lo más objetivo: `kj_kcal_conversion_imposible` (6) y códigos (`codigo_*`, 5).
@@ -348,7 +353,7 @@ Conclusión: **no hay valoraciones humanas previas reutilizables** (`correcta`/`
    - `observaciones` + fecha
 5. Calcular tasas FP solo sobre filas decididas (`docs/02` §5.3).
 
-Para el **segundo informe de avances** es aceptable enviar la tabla con muchas filas aún `pendiente`, dejando explícito el método y el progreso.
+En el **segundo informe** (09/12/2026) la tabla todavía tenía filas `pendiente`. Ese estado ya no es el actual.
 
 ### No hecho (a propósito)
 
@@ -357,6 +362,66 @@ Para el **segundo informe de avances** es aceptable enviar la tabla con muchas f
 - No se afirma que las 680 alertas sean errores reales.
 
 ---
+
+## Resultados de la revisión (18/12/2026)
+
+Hay **40** filas en `data/processed/validacion_manual.csv`. No hay falsos positivos confirmados. Si la evidencia no bastaba para confirmar una incoherencia ni para descartar la alerta, la valoración es `indeterminada`.
+
+| Valoración | Filas | Quién decide |
+|---|---:|---|
+| correcta | 30 | 17 humanas (captura del 18/12/2026) y 13 automáticas con evidencia suficiente de la API |
+| indeterminada | 10 | 1 humana (arroz `0054800423644`, captura) y 9 automáticas |
+| falso_positivo | 0 | — |
+| pendiente | 0 | — |
+
+Las **10 decisiones humanas iniciales** se conservan: 9 `correcta` (cinco kJ/kcal imposibles, el pan BREAD en sus tres alertas y el ketchup grave `0013000052528`) y 1 `indeterminada`.
+
+El 18/12/2026 se confirmaron con captura otras **ocho** alertas, ahora `correcta` porque la regla detectó una incoherencia o una anomalía justificada:
+
+| id_fuente | Regla | Qué confirma la captura | Limitación que se conserva |
+|---|---|---|---|
+| `00014878` | `kj_kcal_diferencia_moderada` | 593,75 kcal y 2722 kJ; cociente 4,58 | El corte 3,9–4,5 es experimental |
+| `00014885` | `kj_kcal_diferencia_moderada` | mismos 593,75 kcal y 2722 kJ | El corte 3,9–4,5 es experimental |
+| `0009542425999` | `kj_kcal_diferencia_moderada` | 560 kcal y 2664 kJ; cociente 4,76 | El corte 3,9–4,5 es experimental |
+| `0012000002304` | `kj_kcal_diferencia_moderada` | 41,67 kcal y 194 kJ por 100 ml; cociente 4,65 | El corte 3,9–4,5 es experimental |
+| `0013764027220` | `kj_kcal_diferencia_moderada` | 275 kcal y 1245 kJ; cociente 4,53 | El corte 3,9–4,5 es experimental |
+| `0013764028074` | `kj_kcal_diferencia_moderada` | 250 kcal y 1150 kJ; cociente 4,60 | El corte 3,9–4,5 es experimental |
+| `0013000626057` | `kj_kcal_inconsistencia_grave` | 183 kcal y 902,2 kJ; diferencia 17,8 % | El corte del 15 % es experimental |
+| USDA `2009474` | `energia_baja_vs_macros` | 70 kcal, 9 g de grasa y 5 g de proteína por ración; 250 kcal/100 g | Los factores 9, 4 y 0,7 son experimentales |
+
+`correcta` aquí significa que la alerta estaba justificada como detección. No convierte el umbral experimental en una norma, ni confirma por sí sola un error del envase físico.
+
+Los **cuatro** casos en los que `energy` cuadra con las kcal y `energy-kj` no, siguen `indeterminada`: la API no dice cuál de los dos muestra la tabla.
+
+Cierres automáticos con evidencia suficiente (`correcta`): cinco GTIN que no cumplen GS1, dos raciones en MG o IU, y cuatro pares kcal/kJ en los que ambos campos coinciden y el cociente se aleja de 4,184 (3,40 o más de 5).
+
+Azúcar ausente (dos aceites y el café nitro) e ingredientes vacíos del descafeinado y de un aceite siguen `indeterminada`. El nombre vacío `0016229901172` y el yogur `0015000047757` siguen `correcta`: la API trae nutrientes y, respectivamente, el nombre o la lista de ingredientes vacíos.
+
+## Productos sin alerta
+
+La muestra está en `data/processed/muestra_sin_alertas.csv` (10 USDA y 10 Open Food Facts, orden `sha256(fuente|id_fuente)`). Los 20 siguen con `estado_calidad = sin_incidencias`. Esta revisión no vuelve a ejecutar las mismas reglas.
+
+Hay que separar dos comprobaciones:
+
+- **CSV original.** USDA y Open Food Facts se contrastaron con `data/raw/` descargado el 17/11/2026 y con `productos_normalizados.csv`.
+- **Ficha actual.** Las 10 fichas de Open Food Facts se consultaron el 20/12/2026. Las fichas USDA no se pudieron abrir ese día: FoodData Central respondió «Error loading food ID 2021679» y la API devolvió 404, también para un alimento de control. En USDA no hay contraste con la ficha viva.
+
+Ningún caso queda cerrado como falso negativo confirmado. Un problema fuera del alcance de las reglas actuales no se cuenta como fallo de esas reglas.
+
+Casos con la evidencia más clara de un posible problema no detectado:
+
+| Producto | Dónde se vio | Qué se observó | Relación con las reglas |
+|---|---|---|---|
+| USDA `2658032` HERSHEY'S KISSES | CSV original | 469 kcal; grasa, proteína y azúcar ya equivalen a unas 503 kcal | Cerca de `energia_baja_vs_macros`, que exige bajar del 70 % de ese mínimo. No es un falso negativo confirmado: falta la ficha USDA viva y el umbral es experimental. |
+| USDA `1913921` CHEESE, Kool Tart | CSV original | El nombre dice CHEESE; la categoría es bollería y los ingredientes son un relleno | Fuera del alcance: las reglas no comparan nombre, categoría e ingredientes. |
+| OFF `0687456221045` Organic Granola Bites | Ficha actual 20/12/2026 | Lista rota: «DATS"», «COCDA», «NSHROOMS». La energía de la ración sí cuadra | Fuera del alcance: la regla solo mira si la lista está vacía. |
+| OFF `00001526` sourdough | Ficha actual 20/12/2026 | La página avisa de que la nutrición está estimada; grasa, azúcar y almidón figuran a 0 | Fuera del alcance: un 0 cuenta como valor presente. No confirma un error de etiqueta. |
+| OFF `0054800423309` Ready Rice | CSV original y ficha actual | El CSV guarda 673,2 kJ. La ficha del 20/12 muestra 668 kJ, coherente con 160 kcal. La API da 399 kcal por bolsa y la página, 390 | La regla kJ/kcal no saltó porque 673,2 / 159,72 ≈ 4,22 sigue dentro de 3,9–4,5. |
+| OFF `4099100057904` ketchup | CSV original y ficha actual | El CSV no tiene kJ. La ficha actual muestra 492 kJ y 118 kcal, coherentes entre sí | La regla no se ejecutó por falta de kJ en el CSV. La ficha viva no muestra esa incoherencia. |
+| OFF `5900749610339` Crunchy muesli | Ficha actual 20/12/2026 | Lista con erratas y frutas, verduras y legumbres al 129,9 % | Fuera del alcance de las reglas actuales. |
+| OFF `0075706151011` pepperoni pizza | Ficha actual 20/12/2026 | La API da 330 kcal por ración de 126 g, coherente con 262 kcal/100 g. La página muestra 340 kcal | Discrepancia entre la página y la API. No es un falso negativo confirmado de nuestras reglas. |
+
+Los otros productos de la muestra no aportaron una evidencia igual de clara. En USDA esa conclusión se limita al CSV original mientras FoodData Central no cargue las fichas.
 
 ## Tabla de revisión (40 alertas)
 
@@ -381,8 +446,8 @@ Fuente de verdad: `data/processed/validacion_manual.csv`.
 - **Fórmula del pipeline:** Si fuera de [3,9–4,5] y (ratio<1 o ratio>10 o kJ=0) → imposible
 - **Cálculo realizado:** kcal=62.5; kJ=17; ratio=0.2720; esperado=261.50 kJ; diff%=93.50%; fuera_banda_3.9_4.5=True
 - **Motivo de la alerta:** kJ/kcal = 0.27; una conversión correcta estaría cerca de 4,18
-- **Valoración humana:** pendiente
-- **Observaciones:** *(rellenar al revisar)*
+- **Valoración humana:** correcta
+- **Observaciones:** Tabla nutricional de Open Food Facts consultada el 2026-12-18: 17 kJ y 62 kcal por 100 g, coinciden con el CSV. Se confirma la incoherencia en los datos publicados. No se confirma un error del etiquetado físico del envase.
 
 #### Caso 2: CHICKEN & HOMESTYLE NOODLES
 
@@ -395,8 +460,8 @@ Fuente de verdad: `data/processed/validacion_manual.csv`.
 - **Fórmula del pipeline:** Si fuera de [3,9–4,5] y (ratio<1 o ratio>10 o kJ=0) → imposible
 - **Cálculo realizado:** kcal=42.7509; kJ=983; ratio=22.9937; esperado=178.87 kJ; diff%=449.56%; fuera_banda_3.9_4.5=True
 - **Motivo de la alerta:** kJ/kcal = 22.99; una conversión correcta estaría cerca de 4,18
-- **Valoración humana:** pendiente
-- **Observaciones:** *(rellenar al revisar)*
+- **Valoración humana:** correcta
+- **Observaciones:** Tabla nutricional de Open Food Facts consultada el 2026-12-18: 983 kJ y 43 kcal por 100 g (el CSV guarda 42,75 kcal). Se confirma la incoherencia en los datos publicados. No se confirma un error del etiquetado físico del envase.
 
 #### Caso 3: Ready Rice Spanish Style
 
@@ -409,8 +474,8 @@ Fuente de verdad: `data/processed/validacion_manual.csv`.
 - **Fórmula del pipeline:** Si fuera de [3,9–4,5] y (ratio<1 o ratio>10 o kJ=0) → imposible
 - **Cálculo realizado:** kcal=84; kJ=1535; ratio=18.2738; esperado=351.46 kJ; diff%=336.75%; fuera_banda_3.9_4.5=True
 - **Motivo de la alerta:** kJ/kcal = 18.27; una conversión correcta estaría cerca de 4,18
-- **Valoración humana:** pendiente
-- **Observaciones:** *(rellenar al revisar)*
+- **Valoración humana:** correcta
+- **Observaciones:** Tabla nutricional de Open Food Facts consultada el 2026-12-18: 1535 kJ y 84 kcal por 100 g, coinciden con el CSV. Se confirma la incoherencia en los datos publicados. No se confirma un error del etiquetado físico del envase.
 
 #### Caso 4: Long Grain & Wild Rice Original Recipe
 
@@ -423,8 +488,8 @@ Fuente de verdad: `data/processed/validacion_manual.csv`.
 - **Fórmula del pipeline:** Si fuera de [3,9–4,5] y (ratio<1 o ratio>10 o kJ=0) → imposible
 - **Cálculo realizado:** kcal=142.857; kJ=1478.07; ratio=10.3465; esperado=597.71 kJ; diff%=147.29%; fuera_banda_3.9_4.5=True
 - **Motivo de la alerta:** kJ/kcal = 10.35; una conversión correcta estaría cerca de 4,18
-- **Valoración humana:** pendiente
-- **Observaciones:** *(rellenar al revisar)*
+- **Valoración humana:** indeterminada
+- **Observaciones:** Tabla nutricional de Open Food Facts consultada el 2026-12-18: 597 kJ y 143 kcal por 100 g. El CSV contiene 1478,07 kJ y 142,86 kcal. Los datos detallados muestran 200 kcal por ración de 57 g. Posible incoherencia entre campos o bases nutricionales; queda pendiente contrastar la API y el etiquetado original. No se cierra como error publicado ni como falso positivo.
 
 #### Caso 5: Mini Ravioli Beef Ravioli in Tomato & Meat Sauce
 
@@ -437,8 +502,8 @@ Fuente de verdad: `data/processed/validacion_manual.csv`.
 - **Fórmula del pipeline:** Si fuera de [3,9–4,5] y (ratio<1 o ratio>10 o kJ=0) → imposible
 - **Cálculo realizado:** kcal=75.2941; kJ=1349; ratio=17.9164; esperado=315.03 kJ; diff%=328.21%; fuera_banda_3.9_4.5=True
 - **Motivo de la alerta:** kJ/kcal = 17.92; una conversión correcta estaría cerca de 4,18
-- **Valoración humana:** pendiente
-- **Observaciones:** *(rellenar al revisar)*
+- **Valoración humana:** correcta
+- **Observaciones:** Tabla nutricional de Open Food Facts consultada el 2026-12-18: 1349 kJ y 75 kcal por 100 g (el CSV guarda 75,29 kcal). Se confirma la incoherencia en los datos publicados. No se confirma un error del etiquetado físico del envase.
 
 #### Caso 6: Rising Crust Original Four Cheese
 
@@ -451,8 +516,8 @@ Fuente de verdad: `data/processed/validacion_manual.csv`.
 - **Fórmula del pipeline:** Si fuera de [3,9–4,5] y (ratio<1 o ratio>10 o kJ=0) → imposible
 - **Cálculo realizado:** kcal=94.3953; kJ=989.209; ratio=10.4794; esperado=394.95 kJ; diff%=150.46%; fuera_banda_3.9_4.5=True
 - **Motivo de la alerta:** kJ/kcal = 10.48; una conversión correcta estaría cerca de 4,18
-- **Valoración humana:** pendiente
-- **Observaciones:** *(rellenar al revisar)*
+- **Valoración humana:** correcta
+- **Observaciones:** Tabla nutricional de Open Food Facts consultada el 2026-12-18: 94,40 kcal y 989,21 kJ por 100 g (ración 139 g: 131 kcal y 1370 kJ), coinciden con el CSV. Ratio 10,48. Se confirma la incoherencia en los datos publicados. No se confirma un error del etiquetado físico del envase.
 
 ### 2_error_verificable — `energia_mayor_900_kcal` (error_verificable)
 
@@ -467,8 +532,8 @@ Fuente de verdad: `data/processed/validacion_manual.csv`.
 - **Fórmula del pipeline:** Si energia_kcal > 900 (error si base 100 g; anomalía si 100 ml)
 - **Cálculo realizado:** energia_kcal=8600; base=100 g; umbral=900
 - **Motivo de la alerta:** Ningún alimento supera 900 kcal por 100 g (grasa pura)
-- **Valoración humana:** pendiente
-- **Observaciones:** *(rellenar al revisar)*
+- **Valoración humana:** correcta
+- **Observaciones:** Ficha FoodData Central consultada el 2026-12-18, pestaña Nutrients, Portion 100 g: Energy 8600 kcal. La misma ficha ofrece Portion 0,95 ONZ (1 g) y la etiqueta por ración es 86 kcal. 86 x (100/1) = 8600. Se confirma que el valor publicado por 100 g supera 900 kcal. Las tres alertas de BREAD (2157209) pueden proceder del mismo problema de escala al pasar de la ración al valor por 100 g. No se confirma que el envase declare 8600 kcal.
 
 #### Caso 37: BREAD
 
@@ -481,8 +546,8 @@ Fuente de verdad: `data/processed/validacion_manual.csv`.
 - **Fórmula del pipeline:** Si un macro comparable > 100 g por base declarada
 - **Cálculo realizado:** campo=azucares; valor=250.0; base=100 g
 - **Motivo de la alerta:** Más de 100 g por 100 g
-- **Valoración humana:** pendiente
-- **Observaciones:** *(rellenar al revisar)*
+- **Valoración humana:** correcta
+- **Observaciones:** Misma ficha FoodData Central del 2026-12-18, Portion 100 g: azúcares 250 g. Etiqueta por ración: 2,5 g de azúcar; 2,5 x 100 = 250. Se confirma el macronutriente publicado por 100 g. Misma causa de escala que la energía de 8600 kcal y la suma de 670 g de este producto. No se confirma el etiquetado físico del envase.
 
 #### Caso 40: BREAD
 
@@ -495,8 +560,8 @@ Fuente de verdad: `data/processed/validacion_manual.csv`.
 - **Fórmula del pipeline:** Si grasas+proteinas+azucares > 100
 - **Cálculo realizado:** suma=670.00; base=100 g; valor_observado=670.0
 - **Motivo de la alerta:** La suma supera 100 g por 100 g
-- **Valoración humana:** pendiente
-- **Observaciones:** *(rellenar al revisar)*
+- **Valoración humana:** correcta
+- **Observaciones:** Misma ficha FoodData Central del 2026-12-18, Portion 100 g: grasa 150 g + proteína 270 g + azúcares 250 g = 670 g. Etiqueta por ración: 1,5 + 2,7 + 2,5 = 6,7 g; 6,7 x 100 = 670. Se confirma la suma publicada por 100 g. Misma causa de escala que las otras dos alertas de BREAD (2157209). No se confirma el etiquetado físico del envase.
 
 #### Caso 30: ICED TEA& LEMONADE TEA BAGS, ICED TEA & LEMONADE
 
@@ -509,8 +574,8 @@ Fuente de verdad: `data/processed/validacion_manual.csv`.
 - **Fórmula del pipeline:** Algoritmo GS1 del dígito de control sobre el código
 - **Cálculo realizado:** codigo_barras=0723100023571
 - **Motivo de la alerta:** El dígito de control GS1 no coincide
-- **Valoración humana:** pendiente
-- **Observaciones:** *(rellenar al revisar)*
+- **Valoración humana:** correcta
+- **Observaciones:** Propuesta automática con evidencia de la API ya consultada, no de una captura. GTIN 0723100023571. Dígito GS1 esperado 0; el código termina en 1. Error comprobable del identificador.
 
 #### Caso 31: COOKIES
 
@@ -523,8 +588,8 @@ Fuente de verdad: `data/processed/validacion_manual.csv`.
 - **Fórmula del pipeline:** Algoritmo GS1 del dígito de control sobre el código
 - **Cálculo realizado:** codigo_barras=0217880161317
 - **Motivo de la alerta:** El dígito de control GS1 no coincide
-- **Valoración humana:** pendiente
-- **Observaciones:** *(rellenar al revisar)*
+- **Valoración humana:** correcta
+- **Observaciones:** Propuesta automática con evidencia de la API ya consultada, no de una captura. GTIN 0217880161317. Dígito GS1 esperado 2; el código termina en 7. Error comprobable del identificador.
 
 #### Caso 27: SODA
 
@@ -537,8 +602,8 @@ Fuente de verdad: `data/processed/validacion_manual.csv`.
 - **Fórmula del pipeline:** Longitud del código debe ser 8, 12, 13 o 14
 - **Cálculo realizado:** codigo=01115016442; longitud=11
 - **Motivo de la alerta:** Tiene 11 dígitos; un GTIN tiene 8, 12, 13 o 14
-- **Valoración humana:** pendiente
-- **Observaciones:** *(rellenar al revisar)*
+- **Valoración humana:** correcta
+- **Observaciones:** Propuesta automática con evidencia de la API ya consultada, no de una captura. GTIN 01115016442, 11 dígitos. Un cero a la izquierda tampoco cumple el dígito de control. Error comprobable de longitud.
 
 #### Caso 28: CHICKEN BROTH, CHICKEN
 
@@ -551,8 +616,8 @@ Fuente de verdad: `data/processed/validacion_manual.csv`.
 - **Fórmula del pipeline:** Longitud del código debe ser 8, 12, 13 o 14
 - **Cálculo realizado:** codigo=84279810309; longitud=11
 - **Motivo de la alerta:** Tiene 11 dígitos; un GTIN tiene 8, 12, 13 o 14
-- **Valoración humana:** pendiente
-- **Observaciones:** *(rellenar al revisar)*
+- **Valoración humana:** correcta
+- **Observaciones:** Propuesta automática con evidencia de la API ya consultada, no de una captura. GTIN 84279810309, 11 dígitos. Un cero a la izquierda tampoco cumple el dígito de control. Error comprobable de longitud.
 
 #### Caso 29: SOUP & OYSTER CRACKERS, SOUP & OYSTER
 
@@ -565,8 +630,8 @@ Fuente de verdad: `data/processed/validacion_manual.csv`.
 - **Fórmula del pipeline:** Longitud del código debe ser 8, 12, 13 o 14
 - **Cálculo realizado:** codigo=07203698297; longitud=11
 - **Motivo de la alerta:** Tiene 11 dígitos; un GTIN tiene 8, 12, 13 o 14
-- **Valoración humana:** pendiente
-- **Observaciones:** *(rellenar al revisar)*
+- **Valoración humana:** correcta
+- **Observaciones:** Propuesta automática con evidencia de la API ya consultada, no de una captura. GTIN 07203698297, 11 dígitos. Un cero a la izquierda tampoco cumple el dígito de control. Error comprobable de longitud.
 
 ### 3_grave — `kj_kcal_inconsistencia_grave` (anomalia_revision)
 
@@ -581,8 +646,8 @@ Fuente de verdad: `data/processed/validacion_manual.csv`.
 - **Fórmula del pipeline:** Si fuera de [3,9–4,5] y no imposible y diff%>15 → grave
 - **Cálculo realizado:** kcal=117.647; kJ=400; ratio=3.4000; esperado=492.24 kJ; diff%=18.74%; fuera_banda_3.9_4.5=True
 - **Motivo de la alerta:** Diferencia del 18.7% frente a 492 kJ esperados (ratio 3.40)
-- **Valoración humana:** pendiente
-- **Observaciones:** *(rellenar al revisar)*
+- **Valoración humana:** correcta
+- **Observaciones:** Tabla nutricional de Open Food Facts consultada el 2026-12-18: 117,65 kcal y 400 kJ por 100 g (ración 17 g: 20 kcal y 68 kJ), coinciden con el CSV. Ratio 3,40; diferencia 18,7 %. Se confirma la incoherencia en los datos publicados. No se confirma un error del etiquetado físico del envase.
 
 #### Caso 11: Tomato ketchup, tomato
 
@@ -595,8 +660,8 @@ Fuente de verdad: `data/processed/validacion_manual.csv`.
 - **Fórmula del pipeline:** Si fuera de [3,9–4,5] y no imposible y diff%>15 → grave
 - **Cálculo realizado:** kcal=183; kJ=902.2; ratio=4.9301; esperado=765.67 kJ; diff%=17.83%; fuera_banda_3.9_4.5=True
 - **Motivo de la alerta:** Diferencia del 17.8% frente a 766 kJ esperados (ratio 4.93)
-- **Valoración humana:** pendiente
-- **Observaciones:** *(rellenar al revisar)*
+- **Valoración humana:** correcta
+- **Observaciones:** Captura humana del 2026-12-18. La ficha publicada muestra 183 kcal y 902,2 kJ; cociente 4,93, diferencia 17,8 %. La alerta es correcta como detección de una incoherencia matemática. El corte del 15 % que la clasifica como grave sigue siendo experimental y no confirma por sí solo un error del etiquetado físico.
 
 #### Caso 12: Organic Bread 21 Whole Grains and Seeds
 
@@ -609,8 +674,8 @@ Fuente de verdad: `data/processed/validacion_manual.csv`.
 - **Fórmula del pipeline:** Si fuera de [3,9–4,5] y no imposible y diff%>15 → grave
 - **Cálculo realizado:** kcal=244; kJ=1252.1; ratio=5.1316; esperado=1020.90 kJ; diff%=22.65%; fuera_banda_3.9_4.5=True
 - **Motivo de la alerta:** Diferencia del 22.6% frente a 1021 kJ esperados (ratio 5.13)
-- **Valoración humana:** pendiente
-- **Observaciones:** *(rellenar al revisar)*
+- **Valoración humana:** correcta
+- **Observaciones:** Propuesta automática con evidencia de la API ya consultada, no de una captura. 244 kcal y 1252 kJ. energy y energy-kj coinciden. Cociente 5,13, diferencia 22,7 %. Incoherencia en la fuente.
 
 #### Caso 13: ORGANIC BREAD GOOD SEED THIN-SLICED
 
@@ -623,8 +688,8 @@ Fuente de verdad: `data/processed/validacion_manual.csv`.
 - **Fórmula del pipeline:** Si fuera de [3,9–4,5] y no imposible y diff%>15 → grave
 - **Cálculo realizado:** kcal=250; kJ=1316.07; ratio=5.2643; esperado=1046.00 kJ; diff%=25.82%; fuera_banda_3.9_4.5=True
 - **Motivo de la alerta:** Diferencia del 25.8% frente a 1046 kJ esperados (ratio 5.26)
-- **Valoración humana:** pendiente
-- **Observaciones:** *(rellenar al revisar)*
+- **Valoración humana:** indeterminada
+- **Observaciones:** Propuesta automática con evidencia de la API ya consultada, no de una captura. energy-kj vale 1316 y energy vale 1046, que sí cuadra con 250 kcal. No hay evidencia suficiente para confirmar el error ni un falso positivo.
 
 #### Caso 14: THIN-SLICED
 
@@ -637,8 +702,8 @@ Fuente de verdad: `data/processed/validacion_manual.csv`.
 - **Fórmula del pipeline:** Si fuera de [3,9–4,5] y no imposible y diff%>15 → grave
 - **Cálculo realizado:** kcal=214.3; kJ=1250.7; ratio=5.8362; esperado=896.63 kJ; diff%=39.49%; fuera_banda_3.9_4.5=True
 - **Motivo de la alerta:** Diferencia del 39.5% frente a 897 kJ esperados (ratio 5.84)
-- **Valoración humana:** pendiente
-- **Observaciones:** *(rellenar al revisar)*
+- **Valoración humana:** correcta
+- **Observaciones:** Propuesta automática con evidencia de la API ya consultada, no de una captura. 214,3 kcal y 1250,7 kJ. energy y energy-kj coinciden. Cociente 5,84, diferencia 39,5 %. Incoherencia en la fuente.
 
 #### Caso 7: Tomato Ketchup Simply
 
@@ -651,8 +716,8 @@ Fuente de verdad: `data/processed/validacion_manual.csv`.
 - **Fórmula del pipeline:** Si fuera de [3,9–4,5] y no imposible y diff%>15 → grave
 - **Cálculo realizado:** kcal=117.647; kJ=400; ratio=3.4000; esperado=492.24 kJ; diff%=18.74%; fuera_banda_3.9_4.5=True
 - **Motivo de la alerta:** Diferencia del 18.7% frente a 492 kJ esperados (ratio 3.40)
-- **Valoración humana:** pendiente
-- **Observaciones:** *(rellenar al revisar)*
+- **Valoración humana:** correcta
+- **Observaciones:** Propuesta automática con evidencia de la API ya consultada, no de una captura. 117,65 kcal y 400 kJ. energy y energy-kj coinciden. Cociente 3,40, diferencia 18,7 %. Incoherencia en la fuente, no solo el corte del 15 %.
 
 #### Caso 8: Tomato Ketchup Zero Sugar Added
 
@@ -665,8 +730,8 @@ Fuente de verdad: `data/processed/validacion_manual.csv`.
 - **Fórmula del pipeline:** Si fuera de [3,9–4,5] y no imposible y diff%>15 → grave
 - **Cálculo realizado:** kcal=62.5; kJ=106.25; ratio=1.7000; esperado=261.50 kJ; diff%=59.37%; fuera_banda_3.9_4.5=True
 - **Motivo de la alerta:** Diferencia del 59.4% frente a 262 kJ esperados (ratio 1.70)
-- **Valoración humana:** pendiente
-- **Observaciones:** *(rellenar al revisar)*
+- **Valoración humana:** indeterminada
+- **Observaciones:** Propuesta automática con evidencia de la API ya consultada, no de una captura. energy-kj vale 106,25 y energy vale 261, que sí cuadra con 62,5 kcal. No hay evidencia suficiente para confirmar el error ni un falso positivo.
 
 #### Caso 9: Heinz ketchup
 
@@ -679,8 +744,8 @@ Fuente de verdad: `data/processed/validacion_manual.csv`.
 - **Fórmula del pipeline:** Si fuera de [3,9–4,5] y no imposible y diff%>15 → grave
 - **Cálculo realizado:** kcal=117.647; kJ=400; ratio=3.4000; esperado=492.24 kJ; diff%=18.74%; fuera_banda_3.9_4.5=True
 - **Motivo de la alerta:** Diferencia del 18.7% frente a 492 kJ esperados (ratio 3.40)
-- **Valoración humana:** pendiente
-- **Observaciones:** *(rellenar al revisar)*
+- **Valoración humana:** correcta
+- **Observaciones:** Propuesta automática con evidencia de la API ya consultada, no de una captura. 117,65 kcal y 400 kJ. energy y energy-kj coinciden. Cociente 3,40, diferencia 18,7 %. Incoherencia en la fuente.
 
 ### 4_moderada — `kj_kcal_diferencia_moderada` (anomalia_revision)
 
@@ -695,8 +760,8 @@ Fuente de verdad: `data/processed/validacion_manual.csv`.
 - **Fórmula del pipeline:** Si fuera de [3,9–4,5] y no imposible y diff%≤15 → moderada
 - **Cálculo realizado:** kcal=593.75; kJ=2721.88; ratio=4.5842; esperado=2484.25 kJ; diff%=9.57%; fuera_banda_3.9_4.5=True
 - **Motivo de la alerta:** Diferencia del 9.6% frente a 2484 kJ esperados; puede deberse a redondeo o a métodos de cálculo distintos
-- **Valoración humana:** pendiente
-- **Observaciones:** *(rellenar al revisar)*
+- **Valoración humana:** correcta
+- **Observaciones:** Captura humana del 2026-12-18. La ficha publicada muestra 593,75 kcal y 2722 kJ; cociente 4,58, diferencia 9,6 %. La alerta es correcta como detección de una incoherencia matemática frente a 4,184. El corte 3,9-4,5 sigue siendo experimental y no confirma por sí solo un error del etiquetado físico.
 
 #### Caso 16: Crunchy Peanut Butter from unblanched peanuts Salted Stir
 
@@ -709,8 +774,8 @@ Fuente de verdad: `data/processed/validacion_manual.csv`.
 - **Fórmula del pipeline:** Si fuera de [3,9–4,5] y no imposible y diff%≤15 → moderada
 - **Cálculo realizado:** kcal=593.75; kJ=2721.88; ratio=4.5842; esperado=2484.25 kJ; diff%=9.57%; fuera_banda_3.9_4.5=True
 - **Motivo de la alerta:** Diferencia del 9.6% frente a 2484 kJ esperados; puede deberse a redondeo o a métodos de cálculo distintos
-- **Valoración humana:** pendiente
-- **Observaciones:** *(rellenar al revisar)*
+- **Valoración humana:** correcta
+- **Observaciones:** Captura humana del 2026-12-18. La ficha publicada muestra los mismos 593,75 kcal y 2722 kJ; cociente 4,58, diferencia 9,6 %. La alerta es correcta como detección de una incoherencia matemática frente a 4,184. El corte 3,9-4,5 sigue siendo experimental y no confirma por sí solo un error del etiquetado físico.
 
 #### Caso 17: 100% Cocoa Unsweetened Chocolate
 
@@ -723,8 +788,8 @@ Fuente de verdad: `data/processed/validacion_manual.csv`.
 - **Fórmula del pipeline:** Si fuera de [3,9–4,5] y no imposible y diff%≤15 → moderada
 - **Cálculo realizado:** kcal=560; kJ=2664; ratio=4.7571; esperado=2343.04 kJ; diff%=13.70%; fuera_banda_3.9_4.5=True
 - **Motivo de la alerta:** Diferencia del 13.7% frente a 2343 kJ esperados; puede deberse a redondeo o a métodos de cálculo distintos
-- **Valoración humana:** pendiente
-- **Observaciones:** *(rellenar al revisar)*
+- **Valoración humana:** correcta
+- **Observaciones:** Captura humana del 2026-12-18. La ficha publicada muestra 560 kcal y 2664 kJ; cociente 4,76, diferencia 13,7 %. La alerta es correcta como detección de una incoherencia matemática frente a 4,184. El corte 3,9-4,5 sigue siendo experimental y no confirma por sí solo un error del etiquetado físico.
 
 #### Caso 18: Pepsi Cola
 
@@ -737,8 +802,8 @@ Fuente de verdad: `data/processed/validacion_manual.csv`.
 - **Fórmula del pipeline:** Si fuera de [3,9–4,5] y no imposible y diff%≤15 → moderada
 - **Cálculo realizado:** kcal=41.6667; kJ=193.611; ratio=4.6467; esperado=174.33 kJ; diff%=11.06%; fuera_banda_3.9_4.5=True
 - **Motivo de la alerta:** Diferencia del 11.1% frente a 174 kJ esperados; puede deberse a redondeo o a métodos de cálculo distintos
-- **Valoración humana:** pendiente
-- **Observaciones:** *(rellenar al revisar)*
+- **Valoración humana:** correcta
+- **Observaciones:** Captura humana del 2026-12-18. La ficha publicada muestra 41,67 kcal y 194 kJ por 100 ml; cociente 4,65, diferencia 11,1 %. La alerta es correcta como detección de una incoherencia matemática frente a 4,184. El corte 3,9-4,5 sigue siendo experimental y no confirma por sí solo un error del etiquetado físico.
 
 #### Caso 19: Organic Bread Good Seed
 
@@ -751,8 +816,8 @@ Fuente de verdad: `data/processed/validacion_manual.csv`.
 - **Fórmula del pipeline:** Si fuera de [3,9–4,5] y no imposible y diff%≤15 → moderada
 - **Cálculo realizado:** kcal=279.07; kJ=1316.67; ratio=4.7181; esperado=1167.63 kJ; diff%=12.76%; fuera_banda_3.9_4.5=True
 - **Motivo de la alerta:** Diferencia del 12.8% frente a 1168 kJ esperados; puede deberse a redondeo o a métodos de cálculo distintos
-- **Valoración humana:** pendiente
-- **Observaciones:** *(rellenar al revisar)*
+- **Valoración humana:** indeterminada
+- **Observaciones:** Propuesta automática con evidencia de la API ya consultada, no de una captura. energy-kj vale 1317 y energy vale 1167, que sí cuadra con 279 kcal. No hay evidencia suficiente para confirmar el error ni un falso positivo.
 
 #### Caso 20: Organic Bread
 
@@ -765,8 +830,8 @@ Fuente de verdad: `data/processed/validacion_manual.csv`.
 - **Fórmula del pipeline:** Si fuera de [3,9–4,5] y no imposible y diff%≤15 → moderada
 - **Cálculo realizado:** kcal=275; kJ=1245; ratio=4.5273; esperado=1150.60 kJ; diff%=8.20%; fuera_banda_3.9_4.5=True
 - **Motivo de la alerta:** Diferencia del 8.2% frente a 1151 kJ esperados; puede deberse a redondeo o a métodos de cálculo distintos
-- **Valoración humana:** pendiente
-- **Observaciones:** *(rellenar al revisar)*
+- **Valoración humana:** correcta
+- **Observaciones:** Captura humana del 2026-12-18. La ficha publicada muestra 275 kcal y 1245 kJ; cociente 4,53, diferencia 8,2 %. La alerta es correcta como detección de una incoherencia matemática frente a 4,184. El corte 3,9-4,5 sigue siendo experimental y no confirma por sí solo un error del etiquetado físico.
 
 #### Caso 21: Organic Bagels Epic Everything
 
@@ -779,8 +844,8 @@ Fuente de verdad: `data/processed/validacion_manual.csv`.
 - **Fórmula del pipeline:** Si fuera de [3,9–4,5] y no imposible y diff%≤15 → moderada
 - **Cálculo realizado:** kcal=294.737; kJ=1393.68; ratio=4.7286; esperado=1233.18 kJ; diff%=13.02%; fuera_banda_3.9_4.5=True
 - **Motivo de la alerta:** Diferencia del 13.0% frente a 1233 kJ esperados; puede deberse a redondeo o a métodos de cálculo distintos
-- **Valoración humana:** pendiente
-- **Observaciones:** *(rellenar al revisar)*
+- **Valoración humana:** indeterminada
+- **Observaciones:** Propuesta automática con evidencia de la API ya consultada, no de una captura. energy-kj vale 1394 y energy vale 1233, que sí cuadra con 295 kcal. No hay evidencia suficiente para confirmar el error ni un falso positivo.
 
 #### Caso 22: Thin-Sliced Organic Bread Sprouted Whole Grains
 
@@ -793,8 +858,8 @@ Fuente de verdad: `data/processed/validacion_manual.csv`.
 - **Fórmula del pipeline:** Si fuera de [3,9–4,5] y no imposible y diff%≤15 → moderada
 - **Cálculo realizado:** kcal=250; kJ=1150; ratio=4.6000; esperado=1046.00 kJ; diff%=9.94%; fuera_banda_3.9_4.5=True
 - **Motivo de la alerta:** Diferencia del 9.9% frente a 1046 kJ esperados; puede deberse a redondeo o a métodos de cálculo distintos
-- **Valoración humana:** pendiente
-- **Observaciones:** *(rellenar al revisar)*
+- **Valoración humana:** correcta
+- **Observaciones:** Captura humana del 2026-12-18. La ficha publicada muestra 250 kcal y 1150 kJ; cociente 4,60, diferencia 9,9 %. La alerta es correcta como detección de una incoherencia matemática frente a 4,184. El corte 3,9-4,5 sigue siendo experimental y no confirma por sí solo un error del etiquetado físico.
 
 ### 5_anomalia — `energia_baja_vs_macros` (anomalia_revision)
 
@@ -809,8 +874,8 @@ Fuente de verdad: `data/processed/validacion_manual.csv`.
 - **Fórmula del pipeline:** E_min=9·grasas+4·proteinas+4·azucares; alerta si kcal < 0,7·E_min y (E_min-kcal) > 20
 - **Cálculo realizado:** G=32.1; P=17.9; A=0; E_min=360.50; 0,7·E_min=252.35; kcal=250; hueco=110.50
 - **Motivo de la alerta:** Energía declarada 250 kcal; solo grasas, proteínas y azúcares ya suman 360 kcal
-- **Valoración humana:** pendiente
-- **Observaciones:** *(rellenar al revisar)*
+- **Valoración humana:** correcta
+- **Observaciones:** Captura humana del 2026-12-18. La etiqueta publicada declara 70 kcal, 9 g de grasa y 5 g de proteína por ración; el valor por 100 g es 250 kcal frente a un mínimo de unas 360 kcal con grasa, proteína y azúcar. La alerta es correcta como detección de una anomalía justificada. Los coeficientes 9 y 4 y el factor 0,7 siguen siendo experimentales y no confirman por sí solos un error del etiquetado físico.
 
 #### Caso 32: ANIMAL CRACKERS
 
@@ -823,8 +888,8 @@ Fuente de verdad: `data/processed/validacion_manual.csv`.
 - **Fórmula del pipeline:** No se pudo inferir si los nutrientes son por 100 g o 100 ml
 - **Cálculo realizado:** base_nutrientes=NO DISPONIBLE; valor_observado=MG
 - **Motivo de la alerta:** No se puede saber si los nutrientes son por 100 g o por 100 ml
-- **Valoración humana:** pendiente
-- **Observaciones:** *(rellenar al revisar)*
+- **Valoración humana:** correcta
+- **Observaciones:** Propuesta automática con evidencia de la API ya consultada, no de una captura. La ración llega como 30 MG, no como g ni ml. La base 100 g no se puede asignar. Error comprobable de unidad.
 
 #### Caso 33: MILK CHOCOLATE, MILK
 
@@ -837,8 +902,8 @@ Fuente de verdad: `data/processed/validacion_manual.csv`.
 - **Fórmula del pipeline:** No se pudo inferir si los nutrientes son por 100 g o 100 ml
 - **Cálculo realizado:** base_nutrientes=NO DISPONIBLE; valor_observado=IU
 - **Motivo de la alerta:** No se puede saber si los nutrientes son por 100 g o por 100 ml
-- **Valoración humana:** pendiente
-- **Observaciones:** *(rellenar al revisar)*
+- **Valoración humana:** correcta
+- **Observaciones:** Propuesta automática con evidencia de la API ya consultada, no de una captura. La ración llega como IU, sin tamaño en g o ml. La base 100 g no se puede asignar. Error comprobable de unidad.
 
 ### 6_dato_faltante — `informacion_nutricional_incompleta` (dato_faltante)
 
@@ -853,8 +918,8 @@ Fuente de verdad: `data/processed/validacion_manual.csv`.
 - **Fórmula del pipeline:** Comprobación de presencia/ausencia del campo requerido
 - **Cálculo realizado:** campo=azucares; valor_observado=NO DISPONIBLE; G=0; P=0.3522; A=NO DISPONIBLE; kcal=3.522; kJ=NO DISPONIBLE
 - **Motivo de la alerta:** Faltan: azucares
-- **Valoración humana:** pendiente
-- **Observaciones:** *(rellenar al revisar)*
+- **Valoración humana:** indeterminada
+- **Observaciones:** Propuesta automática con evidencia de la API ya consultada, no de una captura. 3,52 kcal/100 ml y azúcar ausente. Puede ser un café sin azúcar. No basta para confirmar un error ni un falso positivo.
 
 #### Caso 34: OLIVE OIL
 
@@ -867,8 +932,8 @@ Fuente de verdad: `data/processed/validacion_manual.csv`.
 - **Fórmula del pipeline:** Comprobación de presencia/ausencia del campo requerido
 - **Cálculo realizado:** campo=azucares; valor_observado=NO DISPONIBLE; G=93.3; P=0; A=NO DISPONIBLE; kcal=800; kJ=NO DISPONIBLE
 - **Motivo de la alerta:** Faltan: azucares
-- **Valoración humana:** pendiente
-- **Observaciones:** *(rellenar al revisar)*
+- **Valoración humana:** indeterminada
+- **Observaciones:** Propuesta automática con evidencia de la API ya consultada, no de una captura. 800 kcal y 93,33 g de grasa por 100 ml, coherentes con 120 kcal y 14 g por 15 ml. El azúcar no viene. En un aceite puede ser una ausencia esperable.
 
 #### Caso 35: OLIVE OIL
 
@@ -881,8 +946,8 @@ Fuente de verdad: `data/processed/validacion_manual.csv`.
 - **Fórmula del pipeline:** Comprobación de presencia/ausencia del campo requerido
 - **Cálculo realizado:** campo=azucares; valor_observado=NO DISPONIBLE; G=93.3; P=0; A=NO DISPONIBLE; kcal=800; kJ=NO DISPONIBLE
 - **Motivo de la alerta:** Faltan: azucares
-- **Valoración humana:** pendiente
-- **Observaciones:** *(rellenar al revisar)*
+- **Valoración humana:** indeterminada
+- **Observaciones:** Propuesta automática con evidencia de la API ya consultada, no de una captura. Mismos 800 kcal y 93,33 g de grasa por 100 ml. El azúcar no viene. En un aceite puede ser una ausencia esperable.
 
 #### Caso 23: Yogurt blends snack
 
@@ -895,8 +960,8 @@ Fuente de verdad: `data/processed/validacion_manual.csv`.
 - **Fórmula del pipeline:** Comprobación de presencia/ausencia del campo requerido
 - **Cálculo realizado:** campo=ingredientes; valor_observado=NO DISPONIBLE; G=10.7; P=4.9; A=4; kcal=235; kJ=986
 - **Motivo de la alerta:** El producto no tiene lista de ingredientes
-- **Valoración humana:** pendiente
-- **Observaciones:** *(rellenar al revisar)*
+- **Valoración humana:** correcta
+- **Observaciones:** Propuesta automática con evidencia de la API ya consultada, no de una captura. ingredients_text vacío y la ficha sí trae nutrientes (235 kcal y 986 kJ). Dato incompleto confirmado en un snack compuesto.
 
 #### Caso 24: Classic Decaf
 
@@ -909,8 +974,8 @@ Fuente de verdad: `data/processed/validacion_manual.csv`.
 - **Fórmula del pipeline:** Comprobación de presencia/ausencia del campo requerido
 - **Cálculo realizado:** campo=ingredientes; valor_observado=NO DISPONIBLE; G=NO DISPONIBLE; P=NO DISPONIBLE; A=NO DISPONIBLE; kcal=NO DISPONIBLE; kJ=NO DISPONIBLE
 - **Motivo de la alerta:** El producto no tiene lista de ingredientes
-- **Valoración humana:** pendiente
-- **Observaciones:** *(rellenar al revisar)*
+- **Valoración humana:** indeterminada
+- **Observaciones:** Propuesta automática con evidencia de la API ya consultada, no de una captura. Sin ingredientes y también sin kcal ni kJ. No se distingue una ficha vacía de un café de un solo ingrediente.
 
 #### Caso 36: OLIVE OIL
 
@@ -923,8 +988,8 @@ Fuente de verdad: `data/processed/validacion_manual.csv`.
 - **Fórmula del pipeline:** Comprobación de presencia/ausencia del campo requerido
 - **Cálculo realizado:** campo=ingredientes; valor_observado=NO DISPONIBLE; G=93.3; P=0; A=NO DISPONIBLE; kcal=800; kJ=NO DISPONIBLE
 - **Motivo de la alerta:** El producto no tiene lista de ingredientes
-- **Valoración humana:** pendiente
-- **Observaciones:** *(rellenar al revisar)*
+- **Valoración humana:** indeterminada
+- **Observaciones:** Propuesta automática con evidencia de la API ya consultada, no de una captura. Lista de ingredientes vacía. En un aceite de un solo ingrediente puede ser una ausencia esperable. La grasa y las kcal sí cuadran.
 
 #### Caso 25: NO DISPONIBLE
 
@@ -937,7 +1002,7 @@ Fuente de verdad: `data/processed/validacion_manual.csv`.
 - **Fórmula del pipeline:** Comprobación de presencia/ausencia del campo requerido
 - **Cálculo realizado:** campo=nombre; valor_observado=NO DISPONIBLE; G=0; P=0; A=12; kcal=48; kJ=204
 - **Motivo de la alerta:** El producto no tiene nombre
-- **Valoración humana:** pendiente
-- **Observaciones:** *(rellenar al revisar)*
+- **Valoración humana:** correcta
+- **Observaciones:** Propuesta automática con evidencia de la API ya consultada, no de una captura. product_name vacío y la ficha sí trae nutrientes (48 kcal y 204 kJ). Dato incompleto confirmado.
 
 <!-- FIN_TABLA_REVISION_40 -->

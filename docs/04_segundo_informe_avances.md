@@ -2,7 +2,9 @@
 
 **Proyecto:** calidad y coincidencia de fichas alimentarias (USDA Branded Foods y Open Food Facts)  
 **Fecha del informe:** 2026-12-09  
-**Alcance:** documentar el estado actual del repositorio local. **No** se inventan resultados ni se modifican datos.
+**Alcance:** documentar el estado del repositorio en esa fecha. **No** se inventan resultados ni se modifican datos.
+
+Este archivo es el **segundo** informe. No describe el tercer avance. La validación de las 40 alertas, la muestra sin incidencias, el grafo ampliado y Airflow están en `README.md`, `docs/02_reglas_y_validacion_calidad.md` y `docs/03_arquitectura_tecnica.md`. La simulación de un tercer proveedor sigue pendiente.
 
 ### Cómo leer este informe
 

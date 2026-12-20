@@ -33,3 +33,13 @@ powerbi/*.pbix
 Thumbs.db
 Desktop.ini
 .DS_Store
+
+# Apache Airflow (local)
+airflow/logs/**
+!airflow/logs/.gitkeep
+airflow/plugins/**
+!airflow/plugins/.gitkeep
+airflow/.env
+
+# Copias de seguridad locales antes de ejecuciones Airflow
+data/backups/

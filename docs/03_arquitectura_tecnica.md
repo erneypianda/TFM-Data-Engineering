@@ -3,7 +3,7 @@
 Documento único de persistencia y visualización. **No** se fusionan fichas USDA y OFF.
 
 Scripts: `src/cargar_postgresql.py`, `src/cargar_postgresql.py vistas`, `src/cargar_neo4j.py`,
-`src/cargar_postgresql.py probar`, `src/cargar_neo4j.py probar`.
+`src/cargar_postgresql.py probar`, `src/cargar_neo4j.py probar`, `src/cargar_neo4j.py enriquecer`.
 SQL: `sql/01_crear_tablas.sql`, `sql/02_crear_vistas.sql`.
 Cypher: `cypher/01_restricciones.cypher`, `cypher/02_consultas_ejemplo.cypher`.
 
@@ -145,7 +145,7 @@ Aplicación: `python src/cargar_postgresql.py vistas`
 
 Las vistas **no modifican** tablas ni reglas de calidad.  
 **No fusionan** productos USDA y OFF.  
-Las alertas de `validacion_manual` siguen **pendientes**; estas vistas no las marcan como confirmadas.
+Las vistas no marcan las alertas como confirmadas. La revisión de las 40 alertas está en `data/processed/validacion_manual.csv` y en `docs/02`.
 
 ## Tablas base (9)
 
@@ -226,6 +226,8 @@ Estado tras la carga (`src/cargar_neo4j.py`):
 - Conexión OK
 - Base `neo4j` en instancia local `tfm_alimentos`
 - Carga verificada: 2700 Producto, 2 Fuente, 680 Incidencia, 1409 identidades
+- Ampliación verificada el 18/12/2026 y recuentos releídos el 20/12/2026: 8351 `Ingrediente`, 618 `Categoria`, 44158 `CONTIENE`, 3511 `CLASIFICADO_EN`
+- Se conservan 2409 `IngredienteTexto`. Producto sigue en 2700 e Incidencia en 680
 - Detalle de ejecución: sección 4 de este documento
 
 PostgreSQL aporta las fuentes de verdad: tablas + vistas (`v_identidad_comercial`, `v_incidencias_detalle`, etc.).
@@ -279,7 +281,9 @@ Canal real del detalle OFF (`origen_registro` en `consultas_gtin`, unido por GTI
 | `Producto` | `fuente`, `id_fuente`, `codigo_barras`, `nombre`, `estado_calidad`, … | `productos` (+ raw si se necesita) |
 | `Gtin` | `gtin14` | `productos.codigo_gtin14` / estudio |
 | `Marca` | `nombre` | `productos.marca` si no vacío |
-| `IngredienteTexto` | hash o texto | solo si `ingredientes` no vacío (texto completo, sin parsear listas inventadas) |
+| `IngredienteTexto` | hash o texto | solo si `ingredientes` no vacío (texto completo de la ficha) |
+| `Ingrediente` | `nombre` en minúsculas | cada trozo de la lista, compartido entre productos |
+| `Categoria` | `nombre` en minúsculas | USDA: `categoria`. OFF: cada nivel de `categorias_todas` |
 | `Incidencia` | `incidencia_uid`, `regla`, `tipo`, `campo`, `valor_observado` | `incidencias` |
 | `EvidenciaOff` | `gtin14`, `origen_registro`, campos OFF del estudio | `consultas_gtin` / comparación (para los 1.407 sin ficha OFF local) |
 | `ClaseIdentidad` | `nombre` (`compatible` / `dudosa` / `incompatible`) | opcional, o solo como tipo de relación |
@@ -294,6 +298,8 @@ Canal real del detalle OFF (`origen_registro` en `consultas_gtin`, unido por GTI
 | `IDENTIFICADO_POR` | `Producto` → `Gtin` | Puede haber 2 productos (USDA y OFF) al mismo `Gtin` |
 | `TIENE_MARCA` | `Producto` → `Marca` | Si marca no vacía |
 | `DECLARA_INGREDIENTES` | `Producto` → `IngredienteTexto` | Texto tal cual; no descomponer sin regla explícita |
+| `CONTIENE` | `Producto` → `Ingrediente` | Un ingrediente de la lista. `orden` es su posición |
+| `CLASIFICADO_EN` | `Producto` → `Categoria` | Categoría alimentaria compartida |
 | `TIENE_INCIDENCIA` | `Producto` → `Incidencia` | JOIN `(fuente, id_fuente)` |
 | `EVIDENCIA_OFF_PARA` | `EvidenciaOff` → `Gtin` | Detalle OFF del estudio B |
 | `IDENTIDAD_COMPATIBLE` | `Producto(USDA)` → `Producto(OFF)` **o** → `EvidenciaOff` | Solo si existe el par en `comparacion_identidad` |
@@ -309,7 +315,8 @@ Para las **1.407** restantes: relación `Producto(USDA)` → `EvidenciaOff` (no 
 
 - No fusionar por GTIN.
 - No crear nodos OFF “completos” sin fila en `productos` / raw.
-- No parsear ingredientes en tokens de marca inventados.
+- No inventar ingredientes que no estén en la lista de la ficha.
+- La separación de `Ingrediente` no corta por comas dentro de `()`, `[]` o `{}`.
 - No marcar incidencias como confirmadas automáticamente.
 - No borrar el grafo de producción sin backup.
 
@@ -322,8 +329,10 @@ Para las **1.407** restantes: relación `Producto(USDA)` → `EvidenciaOff` (no 
 3. `Incidencia` + `TIENE_INCIDENCIA`.
 4. `EvidenciaOff` desde consultas/comparación para GTIN sin OFF local.
 5. Relaciones de identidad según `clase_identidad` y disponibilidad de ficha OFF.
+6. `Ingrediente` + `CONTIENE` y `Categoria` + `CLASIFICADO_EN`, sin borrar `IngredienteTexto`.
 
 Script de carga: `src/cargar_neo4j.py` (implementado y verificado).
+La ampliación se ejecuta con `python src/cargar_neo4j.py enriquecer` o dentro de `cargar`.
 
 ---
 
@@ -337,15 +346,40 @@ cd ruta\al\proyecto   # carpeta TFM-Data-Engineering
 python src/cargar_neo4j.py
 # Segunda vez (idempotencia):
 python src/cargar_neo4j.py
+python src/cargar_neo4j.py enriquecer
+# Segunda vez de la ampliación:
+python src/cargar_neo4j.py enriquecer
 ```
 
 No modifica PostgreSQL ni los CSV. No imprime contraseñas.
+
+## Resultado de la ampliación (18/12/2026, releído el 20/12/2026)
+
+La primera y la segunda ejecución de `enriquecer` dejaron los mismos recuentos.
+
+| Elemento | Cantidad |
+|---|---:|
+| Producto | 2.700 |
+| Incidencia | 680 |
+| IngredienteTexto | 2.409 |
+| Ingrediente | 8.351 |
+| Categoria | 618 |
+| CONTIENE | 44.158 |
+| CLASIFICADO_EN | 3.511 |
+| Nodos totales | 20.145 |
+| Relaciones totales | 61.705 |
+
+Ejemplos reales de las consultas de `cypher/02_consultas_ejemplo.cypher`:
+
+- Ingredientes en más productos: SALT 1.227, SUGAR 1.130, WATER 917.
+- SALT aparece en las dos fuentes: Open Food Facts 315 productos y 112 incidencias; USDA 912 productos y 105 incidencias.
+- USDA `1996127`, YOGURT RAISINS, queda en 10 ingredientes sueltos: YOGURT COATING, SUGAR, PARTIALLY HYDROGENATED PALM KERNEL OIL, TITANIUM DIOXIDE, SALT, PURE VANILLA, NONFAT YOGURT, NONFAT DRY MILK YOGURT CULTURE, SOY LECITHIN, RAISINS.
 
 ## Archivos
 
 | Archivo | Uso |
 |---|---|
-| `src/cargar_neo4j.py` | Carga + VERIFY |
+| `src/cargar_neo4j.py` | Carga + VERIFY + ampliación `enriquecer` |
 | `cypher/01_restricciones.cypher` | Constraints / índices |
 | `cypher/02_consultas_ejemplo.cypher` | Consultas para Neo4j Browser |
 | Este documento §3 | Modelo conceptual |
@@ -375,3 +409,11 @@ No modifica PostgreSQL ni los CSV. No imprime contraseñas.
 | Verificación formal de cada visual vs VERIFY SQL | Pendiente / parcial |
 
 El `.pbix` puede cachear credenciales: permanece solo en disco local (`.gitignore`: `*.pbix`).
+
+---
+
+## 6. Airflow y tercer proveedor
+
+El DAG `tfm_calidad_pipeline` está en `airflow/`. Orquesta los scripts existentes con Docker Compose. La ejecución `manual_primera_20261210` del 10/12/2026 terminó las 9 tareas en SUCCESS y conservó 2.700 productos y 680 incidencias. Los logs quedan en `airflow/logs/` y no se publican. El detalle de arranque está en el `README.md`.
+
+La simulación de un tercer proveedor **no está hecha**. No hay dataset, extracción, carga ni reglas de una tercera fuente. El modelo `(fuente, id_fuente)` permitiría añadirla más adelante sin fusionar productos.

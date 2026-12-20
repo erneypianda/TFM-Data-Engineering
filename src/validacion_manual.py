@@ -16,6 +16,7 @@ No inventa valoraciones humanas.
 """
 
 from pathlib import Path
+import hashlib
 import sys
 
 import pandas as pd
@@ -398,10 +399,38 @@ def actualizar_doc(out: pd.DataFrame):
     print(f"Actualizado bloque tabla 40 en {RUTA_DOC02.relative_to(RAIZ)}")
 
 
+def muestra_sin_alertas():
+    """10 USDA + 10 OFF sin incidencias. Orden sha256(fuente|id_fuente), sin azar."""
+    productos = pd.read_csv(RUTA_PROD, dtype=str).fillna("")
+    incidencias = pd.read_csv(RUTA_INC, dtype=str).fillna("")
+    afectados = set(zip(incidencias["fuente"], incidencias["id_fuente"]))
+    sin = productos[
+        ~productos.apply(lambda r: (r["fuente"], r["id_fuente"]) in afectados, axis=1)
+    ].copy()
+    sin["orden"] = sin.apply(
+        lambda r: hashlib.sha256(f"{r['fuente']}|{r['id_fuente']}".encode()).hexdigest(),
+        axis=1,
+    )
+    sin = sin.sort_values(["fuente", "orden"], kind="mergesort")
+    partes = [sin[sin["fuente"] == fuente].head(10) for fuente in ("USDA", "OpenFoodFacts")]
+    muestra = pd.concat(partes, ignore_index=True)
+    columnas = [
+        c for c in (
+            "fuente", "id_fuente", "codigo_barras", "nombre", "categoria",
+            "estado_calidad", "orden",
+        ) if c in muestra.columns
+    ]
+    destino = RAIZ / "data" / "processed" / "muestra_sin_alertas.csv"
+    muestra[columnas].to_csv(destino, index=False, encoding="utf-8")
+    print(f"Muestra sin alertas: {destino.relative_to(RAIZ)} ({len(muestra)} filas)")
+    print(muestra["fuente"].value_counts().to_string())
+    return muestra
+
+
 def main(argv=None):
     argv = list(sys.argv[1:] if argv is None else argv)
     if not argv or argv[0] in ("-h", "--help", "help"):
-        print("Uso: python src/validacion_manual.py [preparar|enriquecer|todo]")
+        print("Uso: python src/validacion_manual.py [preparar|enriquecer|todo|sin_alertas]")
         sys.exit(0 if argv else 1)
     modo = argv[0].lower()
     if modo == "preparar":
@@ -411,6 +440,8 @@ def main(argv=None):
     elif modo == "todo":
         preparar()
         enriquecer()
+    elif modo == "sin_alertas":
+        muestra_sin_alertas()
     else:
         print(f"Modo desconocido: {modo}")
         sys.exit(1)

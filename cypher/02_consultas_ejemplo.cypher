@@ -73,3 +73,73 @@ MATCH (f:Fuente) WITH productos, count(f) AS fuentes
 MATCH (i:Incidencia) WITH productos, fuentes, count(i) AS incidencias
 MATCH ()-[r:IDENTIDAD_COMPATIBLE|IDENTIDAD_DUDOSA|IDENTIDAD_INCOMPATIBLE]->()
 RETURN productos, fuentes, incidencias, count(r) AS identidades;
+
+// ---------------------------------------------------------------------------
+// 9) Conteos de la ampliación: ingredientes, categorías y relaciones
+// Resultado releído el 20/12/2026:
+// Producto 2700, Incidencia 680, Ingrediente 8351, Categoria 618,
+// CONTIENE 44158, CLASIFICADO_EN 3511
+// ---------------------------------------------------------------------------
+MATCH (p:Producto) WITH count(p) AS productos
+MATCH (i:Incidencia) WITH productos, count(i) AS incidencias
+MATCH (ing:Ingrediente) WITH productos, incidencias, count(ing) AS ingredientes
+MATCH (c:Categoria) WITH productos, incidencias, ingredientes, count(c) AS categorias
+MATCH ()-[r:CONTIENE]->() WITH productos, incidencias, ingredientes, categorias, count(r) AS contiene
+MATCH ()-[s:CLASIFICADO_EN]->()
+RETURN productos, incidencias, ingredientes, categorias, contiene, count(s) AS clasificado_en;
+
+// ---------------------------------------------------------------------------
+// 10) Ingredientes compartidos por más productos
+// Ejemplo real: SALT 1227, SUGAR 1130, WATER 917
+// ---------------------------------------------------------------------------
+MATCH (p:Producto)-[:CONTIENE]->(i:Ingrediente)
+RETURN i.texto AS ingrediente, count(DISTINCT p) AS productos
+ORDER BY productos DESC
+LIMIT 8;
+
+// ---------------------------------------------------------------------------
+// 11) Ingredientes presentes en USDA y en Open Food Facts
+// ---------------------------------------------------------------------------
+MATCH (p:Producto)-[:CONTIENE]->(i:Ingrediente)
+WITH i, collect(DISTINCT p.fuente) AS fuentes, count(DISTINCT p) AS productos
+WHERE size(fuentes) = 2
+RETURN i.texto AS ingrediente, productos
+ORDER BY productos DESC
+LIMIT 8;
+
+// ---------------------------------------------------------------------------
+// 12) Categorías con más productos y cuántos tienen alguna incidencia
+// ---------------------------------------------------------------------------
+MATCH (p:Producto)-[:CLASIFICADO_EN]->(c:Categoria)
+OPTIONAL MATCH (p)-[:TIENE_INCIDENCIA]->(inc:Incidencia)
+WITH c, p, count(inc) AS n_inc
+RETURN c.texto AS categoria,
+       count(p) AS productos,
+       sum(CASE WHEN n_inc > 0 THEN 1 ELSE 0 END) AS con_alerta
+ORDER BY productos DESC
+LIMIT 8;
+
+// ---------------------------------------------------------------------------
+// 13) El ingrediente compartido más frecuente, por fuente
+// Ejemplo real: SALT | OpenFoodFacts 315 productos y 112 incidencias;
+// USDA 912 productos y 105 incidencias
+// ---------------------------------------------------------------------------
+MATCH (p:Producto)-[:CONTIENE]->(i:Ingrediente)
+WITH i, collect(DISTINCT p.fuente) AS fuentes, count(DISTINCT p) AS productos
+WHERE size(fuentes) = 2
+WITH i, productos
+ORDER BY productos DESC
+LIMIT 1
+MATCH (q:Producto)-[:CONTIENE]->(i)
+OPTIONAL MATCH (q)-[:TIENE_INCIDENCIA]->(inc:Incidencia)
+RETURN i.texto AS ingrediente, q.fuente AS fuente,
+       count(DISTINCT q) AS productos, count(DISTINCT inc) AS incidencias
+ORDER BY fuente;
+
+// ---------------------------------------------------------------------------
+// 14) Ingredientes sueltos de un producto con lista compuesta
+// Ejemplo real: USDA 1996127, YOGURT RAISINS, 10 ingredientes
+// ---------------------------------------------------------------------------
+MATCH (p:Producto {fuente:'USDA', id_fuente:'1996127'})-[r:CONTIENE]->(i:Ingrediente)
+RETURN r.orden AS orden, i.texto AS ingrediente
+ORDER BY r.orden;

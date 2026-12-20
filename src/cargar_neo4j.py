@@ -8,11 +8,13 @@ Carga el grafo Neo4j desde PostgreSQL (modelo: docs/03_arquitectura_tecnica.md).
 - Idempotente: MERGE + segunda ejecución sin duplicar.
 
 Modos (independientes):
-    python src/cargar_neo4j.py probar   # solo conexión
-    python src/cargar_neo4j.py cargar   # LOAD + VERIFY (por defecto)
+    python src/cargar_neo4j.py probar      # solo conexión
+    python src/cargar_neo4j.py cargar      # LOAD + VERIFY (por defecto)
+    python src/cargar_neo4j.py enriquecer  # ingredientes sueltos, categorías y consultas
 """
 
 
+import csv
 import hashlib
 import os
 import sys
@@ -521,6 +523,328 @@ def verificar(session):
     return ok
 
 
+def nombre_limpio(valor):
+    limpio = texto(valor)
+    for simbolo in "()[]{}":
+        limpio = limpio.replace(simbolo, " ")
+    return " ".join(limpio.replace(".", " ").split())
+
+
+# Notas de función, no ingredientes: "soja (as an emulsifier)".
+NOTAS_FUNCION = {
+    "color",
+    "colour",
+    "emulsifier",
+    "an emulsifier",
+    "as an emulsifier",
+    "as a emulsifier",
+    "preservative",
+    "a preservative",
+    "as a preservative",
+}
+
+
+def _partes_en_nivel_cero(bloque):
+    """Corta por comas que no están dentro de () [] {}. Un cierre suelto también separa."""
+    partes = []
+    actual = []
+    pares = {"(": ")", "[": "]", "{": "}"}
+    cierre = {")": "(", "]": "[", "}": "{"}
+    pila = []
+    cadena = texto(bloque)
+    i = 0
+    while i < len(cadena):
+        caracter = cadena[i]
+        if caracter in pares:
+            pila.append(caracter)
+            actual.append(caracter)
+        elif caracter in cierre:
+            if pila and pila[-1] == cierre[caracter]:
+                pila.pop()
+                actual.append(caracter)
+                if not pila:
+                    j = i + 1
+                    while j < len(cadena) and cadena[j] in " .;":
+                        j += 1
+                    if j < len(cadena) and cadena[j] not in ",;" and cadena[j] not in cierre:
+                        partes.append("".join(actual))
+                        actual = []
+            else:
+                if "".join(actual).strip():
+                    partes.append("".join(actual))
+                actual = []
+        elif caracter in ",;" and not pila:
+            partes.append("".join(actual))
+            actual = []
+        else:
+            actual.append(caracter)
+        i += 1
+    if actual:
+        partes.append("".join(actual))
+    return partes
+
+
+def _emitir_ingrediente(bloque, vistos, claves):
+    """Separa el compuesto de lo que va entre paréntesis y descarta notas de función."""
+    pendiente = [texto(bloque).strip(" .;")]
+    while pendiente:
+        pieza = pendiente.pop(0).strip(" .;")
+        if pieza == "":
+            continue
+        inicio = min(
+            (pieza.find(marca) for marca in "([{]" if marca in pieza),
+            default=-1,
+        )
+        if inicio == -1:
+            for trozo in _partes_en_nivel_cero(pieza):
+                for alternativa in trozo.replace(" AND/OR ", " AND ").split(" AND "):
+                    nombre = nombre_limpio(alternativa.strip(" .;"))
+                    clave = nombre.lower()
+                    if len(clave) < 2 or clave in NOTAS_FUNCION or clave in claves:
+                        continue
+                    claves.add(clave)
+                    vistos.append(nombre)
+            continue
+        cabeza = pieza[:inicio].strip(" .;")
+        if cabeza:
+            pendiente.append(cabeza)
+        abre = pieza[inicio]
+        if abre not in "([{":
+            plano = pieza
+            for simbolo in "()[]{}":
+                plano = plano.replace(simbolo, ",")
+            pendiente.extend(_partes_en_nivel_cero(plano))
+            continue
+        pares = {"(": ")", "[": "]", "{": "}"}
+        cierra = {")": "(", "]": "[", "}": "{"}
+        pila = [abre]
+        cierre = -1
+        for i, caracter in enumerate(pieza[inicio + 1:], start=inicio + 1):
+            if caracter in pares:
+                pila.append(caracter)
+            elif caracter in cierra and pila and cierra[caracter] == pila[-1]:
+                pila.pop()
+                if not pila:
+                    cierre = i
+                    break
+        if cierre == -1:
+            plano = pieza
+            for simbolo in "()[]{}":
+                plano = plano.replace(simbolo, ",")
+            pendiente.extend(_partes_en_nivel_cero(plano))
+            continue
+        interior = pieza[inicio + 1:cierre].strip()
+        resto = pieza[cierre + 1:].strip(" .;")
+        if interior:
+            pendiente.extend(_partes_en_nivel_cero(interior))
+        if resto:
+            pendiente.append(resto)
+
+
+def trocear_ingredientes(bloque):
+    """Parte la lista por comas fuera de paréntesis. La clave es el nombre en minúsculas."""
+    vistos = []
+    claves = set()
+    for parte in _partes_en_nivel_cero(bloque):
+        _emitir_ingrediente(parte, vistos, claves)
+    return vistos
+
+
+def leer_categorias_off():
+    """Jerarquía OFF que no está en PostgreSQL. Vacío si falta el CSV."""
+    ruta = RAIZ / "data" / "raw" / "openfoodfacts_1000.csv"
+    extra = {}
+    if not ruta.exists():
+        return extra
+    with ruta.open(encoding="utf-8", newline="") as fichero:
+        for fila in csv.DictReader(fichero):
+            extra[texto(fila.get("id_fuente"))] = texto(fila.get("categorias_todas"))
+    return extra
+
+
+def categorias_de(producto, extra_off):
+    if texto(producto.get("fuente")) == "USDA":
+        nombre = nombre_limpio(producto.get("categoria"))
+        return [nombre] if nombre else []
+    texto_cat = extra_off.get(texto(producto.get("id_fuente")), "")
+    vistos = []
+    claves = set()
+    for trozo in texto_cat.split(","):
+        nombre = nombre_limpio(trozo)
+        clave = nombre.lower()
+        if len(clave) < 2 or clave in claves:
+            continue
+        claves.add(clave)
+        vistos.append(nombre)
+    return vistos
+
+
+def enriquecer_en_sesion(session, productos):
+    """Añade Ingrediente y Categoria sin borrar IngredienteTexto."""
+    extra_off = leer_categorias_off()
+    nodos_ing = {}
+    rels_ing = []
+    nodos_cat = {}
+    rels_cat = []
+    for producto in productos:
+        fuente = texto(producto.get("fuente"))
+        id_fuente = texto(producto.get("id_fuente"))
+        for orden, nombre in enumerate(trocear_ingredientes(producto.get("ingredientes")), start=1):
+            clave = nombre.lower()
+            nodos_ing.setdefault(clave, nombre)
+            rels_ing.append({
+                "fuente": fuente,
+                "id_fuente": id_fuente,
+                "nombre": clave,
+                "orden": orden,
+            })
+        for nombre in categorias_de(producto, extra_off):
+            clave = nombre.lower()
+            nodos_cat.setdefault(clave, nombre)
+            rels_cat.append({
+                "fuente": fuente,
+                "id_fuente": id_fuente,
+                "nombre": clave,
+            })
+
+    for lote in lotes([{"nombre": k, "texto": v} for k, v in nodos_ing.items()]):
+        session.run(
+            """
+            UNWIND $filas AS fila
+            MERGE (i:Ingrediente {nombre: fila.nombre})
+            SET i.texto = fila.texto
+            """,
+            filas=lote,
+        )
+    for lote in lotes(rels_ing):
+        session.run(
+            """
+            UNWIND $filas AS fila
+            MATCH (p:Producto {fuente: fila.fuente, id_fuente: fila.id_fuente})
+            MATCH (i:Ingrediente {nombre: fila.nombre})
+            MERGE (p)-[r:CONTIENE]->(i)
+            SET r.orden = fila.orden
+            """,
+            filas=lote,
+        )
+    for lote in lotes([{"nombre": k, "texto": v} for k, v in nodos_cat.items()]):
+        session.run(
+            """
+            UNWIND $filas AS fila
+            MERGE (c:Categoria {nombre: fila.nombre})
+            SET c.texto = fila.texto
+            """,
+            filas=lote,
+        )
+    for lote in lotes(rels_cat):
+        session.run(
+            """
+            UNWIND $filas AS fila
+            MATCH (p:Producto {fuente: fila.fuente, id_fuente: fila.id_fuente})
+            MATCH (c:Categoria {nombre: fila.nombre})
+            MERGE (p)-[:CLASIFICADO_EN]->(c)
+            """,
+            filas=lote,
+        )
+    decir(
+        f"  Ingrediente: {len(nodos_ing)} | CONTIENE: {len(rels_ing)} | "
+        f"Categoria: {len(nodos_cat)} | CLASIFICADO_EN: {len(rels_cat)}"
+    )
+
+
+def consultas_enriquecidas(session):
+    """Cuatro lecturas didácticas sobre ingredientes, categorías e incidencias."""
+    decir("\n== Consultas")
+    decir("-- Ingredientes compartidos por más productos")
+    for fila in session.run(
+        """
+        MATCH (p:Producto)-[:CONTIENE]->(i:Ingrediente)
+        RETURN i.texto AS ingrediente, count(DISTINCT p) AS productos
+        ORDER BY productos DESC
+        LIMIT 8
+        """
+    ):
+        decir(f"  {fila['productos']:5}  {fila['ingrediente']}")
+
+    decir("-- Ingredientes presentes en USDA y en Open Food Facts")
+    for fila in session.run(
+        """
+        MATCH (p:Producto)-[:CONTIENE]->(i:Ingrediente)
+        WITH i, collect(DISTINCT p.fuente) AS fuentes, count(DISTINCT p) AS productos
+        WHERE size(fuentes) = 2
+        RETURN i.texto AS ingrediente, productos
+        ORDER BY productos DESC
+        LIMIT 8
+        """
+    ):
+        decir(f"  {fila['productos']:5}  {fila['ingrediente']}")
+
+    decir("-- Categorías con más productos y cuántos tienen alguna incidencia")
+    for fila in session.run(
+        """
+        MATCH (p:Producto)-[:CLASIFICADO_EN]->(c:Categoria)
+        OPTIONAL MATCH (p)-[:TIENE_INCIDENCIA]->(inc:Incidencia)
+        WITH c, p, count(inc) AS n_inc
+        RETURN c.texto AS categoria,
+               count(p) AS productos,
+               sum(CASE WHEN n_inc > 0 THEN 1 ELSE 0 END) AS con_alerta
+        ORDER BY productos DESC
+        LIMIT 8
+        """
+    ):
+        decir(
+            f"  {fila['productos']:5} productos, {fila['con_alerta']:4} con alerta  "
+            f"{fila['categoria']}"
+        )
+
+    decir("-- El ingrediente compartido más frecuente, por fuente")
+    for fila in session.run(
+        """
+        MATCH (p:Producto)-[:CONTIENE]->(i:Ingrediente)
+        WITH i, collect(DISTINCT p.fuente) AS fuentes, count(DISTINCT p) AS productos
+        WHERE size(fuentes) = 2
+        WITH i, productos
+        ORDER BY productos DESC
+        LIMIT 1
+        MATCH (q:Producto)-[:CONTIENE]->(i)
+        OPTIONAL MATCH (q)-[:TIENE_INCIDENCIA]->(inc:Incidencia)
+        RETURN i.texto AS ingrediente, q.fuente AS fuente,
+               count(DISTINCT q) AS productos, count(DISTINCT inc) AS incidencias
+        ORDER BY fuente
+        """
+    ):
+        decir(
+            f"  {fila['ingrediente']} | {fila['fuente']}: "
+            f"{fila['productos']} productos, {fila['incidencias']} incidencias"
+        )
+
+
+def enriquecer():
+    """Solo ingredientes individuales, categorías y consultas. No recarga el grafo."""
+    cargar_dotenv()
+    decir("== Lectura PostgreSQL (ingredientes y categoría)")
+    pg = conectar_postgres()
+    try:
+        productos = leer_tabla(
+            pg,
+            "SELECT fuente, id_fuente, ingredientes, categoria FROM productos",
+        )
+        decir(f"  productos={len(productos)}")
+    finally:
+        pg.close()
+
+    driver, database = conectar_neo4j()
+    decir(f"  database={database} (password oculta)")
+    try:
+        with driver.session(database=database) as session:
+            aplicar_restricciones(session)
+            decir("\n== ENRIQUECER")
+            enriquecer_en_sesion(session, productos)
+            consultas_enriquecidas(session)
+    finally:
+        driver.close()
+
+
 def main():
     cargar_dotenv()
     decir("== Lectura PostgreSQL")
@@ -567,6 +891,7 @@ def main():
             cargar_productos(session, productos)
             cargar_marcas(session, productos)
             cargar_ingredientes(session, productos)
+            enriquecer_en_sesion(session, productos)
             cargar_incidencias(session, incidencias)
             cargar_evidencias(session, evidencias)
             cargar_identidades(session, comparaciones, productos)
@@ -616,11 +941,13 @@ if __name__ == "__main__":
     if not args:
         main()
     elif args[0] in ("-h", "--help", "help"):
-        print("Uso: python src/cargar_neo4j.py [probar|cargar]")
+        print("Uso: python src/cargar_neo4j.py [probar|cargar|enriquecer]")
     elif args[0] == "probar":
         probar_conexion()
     elif args[0] == "cargar":
         main()
+    elif args[0] == "enriquecer":
+        enriquecer()
     else:
         print(f"Modo desconocido: {args[0]}")
         sys.exit(1)
